@@ -2,5 +2,7 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
+vite.config.d.ts
 .DS_Store
 /tmp
