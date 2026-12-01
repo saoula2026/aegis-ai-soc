@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-canvas: #f7f9fc;
+  --surface-panel: #ffffff;
+  --surface-subtle: #eff3f8;
+  --border-hairline: rgba(15, 23, 42, 0.1);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --accent-primary: #0284c7;
+  color-scheme: light;
+}
+
+.dark {
+  --surface-canvas: #060a13;
+  --surface-panel: #0d1526;
+  --surface-subtle: #111c33;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --accent-primary: #0ea5e9;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', 'Cairo', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  [dir='rtl'] {
+    font-family: 'Cairo', 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  /* Precision numeric alignment for SOC telemetry & slide indices */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slashed-zero {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+}
+
+/* Subtle architectural grid background (restrained, zero neon slop) */
+.aegis-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Scrollbar discipline */
+.aegis-scroll {
+  scrollbar-gutter: stable;
+}
+
+.aegis-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.aegis-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aegis-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+.aegis-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
