@@ -79,6 +79,8 @@ export interface TranslationContent {
     title: string;
     subtitle: string;
     pipelineTitle: string;
+    budgetLabel: string;
+    budgetSla: string;
     stages: Array<{
       step: string;
       name: string;
@@ -101,6 +103,7 @@ export interface TranslationContent {
       detail: string;
     }>;
     policyTitle: string;
+    policyBadge: string;
     tiers: Array<{
       tier: string;
       confidence: string;
@@ -120,6 +123,8 @@ export interface TranslationContent {
     title: string;
     subtitle: string;
     topTierLabel: string;
+    attackSurfaceLabel: string;
+    countermeasureLabel: string;
     topRisks: Array<{
       id: string;
       category: string;
@@ -142,6 +147,7 @@ export interface TranslationContent {
     title: string;
     subtitle: string;
     timelineTitle: string;
+    horizonLabel: string;
     stages: Array<{
       stage: string;
       tag: string;
@@ -167,13 +173,24 @@ export interface TranslationContent {
       reset: string;
       speed: string;
       injectAttack: string;
+      scenariosLabel: string;
+      scenarios: {
+        ssh_cryptojack: string;
+        dns_c2: string;
+        priv_esc: string;
+      };
     };
     kpis: {
       anomalyScore: string;
       anomalySub: string;
       eventsAnalyzed: string;
+      eventsSub: string;
       activeThreats: string;
+      activeThreatsSubCont: string;
+      activeThreatsSubWatch: string;
       mttr: string;
+      mttrSubCont: string;
+      mttrSubWatch: string;
       modelThreshold: string;
     };
     terminal: {
@@ -189,6 +206,7 @@ export interface TranslationContent {
       subtitle: string;
       autoencoderLabel: string;
       thresholdLabel: string;
+      sparklineLabel: string;
       classificationLabel: string;
       mitreLabel: string;
       shapTitle: string;
@@ -212,6 +230,44 @@ export interface TranslationContent {
       playbookLabel: string;
       targetLabel: string;
       auditLogTitle: string;
+      dismissAuditMsg: string;
+    };
+    matrix: {
+      title: string;
+      subtitle: string;
+      searchPlaceholder: string;
+      filters: {
+        all: string;
+        activeThreat: string;
+        contained: string;
+        watch: string;
+        nominal: string;
+      };
+      domains: {
+        all: string;
+        auth: string;
+        network: string;
+        process: string;
+        integrity: string;
+        ai_sec: string;
+        cloud: string;
+      };
+      columns: {
+        id: string;
+        domain: string;
+        probe: string;
+        target: string;
+        score: string;
+        status: string;
+        latency: string;
+      };
+      statuses: {
+        activeThreat: string;
+        contained: string;
+        watch: string;
+        nominal: string;
+      };
+      emptyState: string;
     };
   };
   reports: {
@@ -220,6 +276,7 @@ export interface TranslationContent {
     subtitle: string;
     statusBadge: string;
     plannedTitle: string;
+    schemaReady: string;
     formats: Array<{
       ext: string;
       name: string;
@@ -358,6 +415,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'Cliquez sur chaque étage du pipeline pour inspecter la formulation mathématique, la latence d’inférence et le rôle de l’explicabilité dans la prise de décision analytique.',
       pipelineTitle: 'Pipeline d’inférence temps réel (Télémétrie Linux → Décision)',
+      budgetLabel: 'Budget d’inférence bout-en-bout',
+      budgetSla: '28,4 ms < 50 ms SLA',
       stages: [
         {
           step: '01',
@@ -429,6 +488,7 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
       policyTitle: 'Politique d’arbitrage Autonome vs HITL',
+      policyBadge: 'Matrice de Gouvernance SOAR',
       tiers: [
         {
           tier: 'Niveau 1 · Faible Impact',
@@ -466,6 +526,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'Déployer l’IA en cybersécurité expose le défenseur à de nouveaux risques symétriques. La sûreté opérationnelle repose sur un socle unifié de transparence et de contrôle humain.',
       topTierLabel: 'Niveau Supérieur · Menaces Adversariales & Double Usage',
+      attackSurfaceLabel: 'Surface d’attaque',
+      countermeasureLabel: 'Contre-mesure',
       topRisks: [
         {
           id: 'RISK-01',
@@ -511,27 +573,28 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'Face à l’industrialisation des cyberattaques assistées par l’IA, l’intégration d’une défense explicable et gouvernée devient une nécessité structurelle.',
       timelineTitle: 'Progression stratégique en 3 horizons',
+      horizonLabel: 'Horizon',
       stages: [
         {
-          stage: 'Stage 01',
-          tag: 'Core Impact',
+          stage: 'Étape 01',
+          tag: 'Impact Principal',
           title: 'SOC Augmenté par l’IA',
           desc: 'Élimination de la fatigue d’alerte (-93 % de faux positifs) et compression du temps de réponse (MTTR) de plusieurs heures à quelques millisecondes.',
           metric: '4,5 h → 180 ms',
         },
         {
-          stage: 'Stage 02',
-          tag: 'Market Imperative',
+          stage: 'Étape 02',
+          tag: 'Impératif Marché',
           title: 'Combattre l’IA par l’IA',
           desc: 'Avec l’essor des applications générées par IA et la découverte automatisée de vulnérabilités, seule une défense intelligente égale la vélocité des attaquants.',
-          metric: 'Machine-Speed Defense',
+          metric: 'Défense vitesse machine',
         },
         {
-          stage: 'Stage 03',
-          tag: 'Next Frontier',
+          stage: 'Étape 03',
+          tag: 'Prochaine Frontière',
           title: 'SOC Agentique Autonome & Résilience Post-Quantique',
           desc: 'Apprentissage fédéré inter-organisations, sondes noyau eBPF à faible empreinte et télémétrie signée résistante aux menaces post-quantiques.',
-          metric: 'Federated + PQC',
+          metric: 'Fédéré + PQC',
         },
       ],
       ctaDashboard: 'Lancer la Démo Live (/dashboard)',
@@ -544,7 +607,7 @@ export const translations: Record<Language, TranslationContent> = {
       backToDeck: 'Retour à la présentation',
       exportSnapshot: 'Exporter l’état JSON',
       exportedToast: 'Instantané forensique exporté (JSON)',
-      scenarioTitle: 'Scénario actif : SSH Brute-Force → Escalade & Cryptojacking (xmrig)',
+      scenarioTitle: 'Labo Télémétrie 36 Sondes • SSH Brute-Force, C2 & Cryptojacking',
       controls: {
         play: 'Démarrer',
         pause: 'Pause',
@@ -552,13 +615,24 @@ export const translations: Record<Language, TranslationContent> = {
         reset: 'Réinitialiser',
         speed: 'Vitesse',
         injectAttack: 'Injecter Pic d’Attaque',
+        scenariosLabel: 'Scénarios d’attaque :',
+        scenarios: {
+          ssh_cryptojack: 'SSH + Cryptojacking',
+          dns_c2: 'Tunnel DNS + Balise C2',
+          priv_esc: 'Escalade de Privilèges',
+        },
       },
       kpis: {
         anomalyScore: 'Score d’anomalie Autoencoder',
         anomalySub: 'Seuil critique τ = 0.720',
         eventsAnalyzed: 'Événements analysés',
+        eventsSub: 'Flux /var/log/auth.log · auditd',
         activeThreats: 'Menaces actives',
+        activeThreatsSubCont: 'Neutralisées via SOAR',
+        activeThreatsSubWatch: 'MITRE T1110 / T1496 / T1055',
         mttr: 'Latence détection → action',
+        mttrSubCont: 'Playbook #PB-1496 exécuté',
+        mttrSubWatch: 'SLA d’inférence < 50 ms',
         modelThreshold: 'Seuil décisionnel τ',
       },
       terminal: {
@@ -574,6 +648,7 @@ export const translations: Record<Language, TranslationContent> = {
         subtitle: 'Reconstruction Autoencoder + Attribution locale SHAP',
         autoencoderLabel: 'Erreur de reconstruction (MSE normalisée)',
         thresholdLabel: 'Seuil τ',
+        sparklineLabel: 'Trajectoire MSE',
         classificationLabel: 'Classification comportementale',
         mitreLabel: 'Techniques MITRE ATT&CK',
         shapTitle: 'Poids des caractéristiques SHAP (Contribution au risque)',
@@ -597,6 +672,44 @@ export const translations: Record<Language, TranslationContent> = {
         playbookLabel: 'Playbook proposé',
         targetLabel: 'Cibles identifiées',
         auditLogTitle: 'Journal d’audit SOAR',
+        dismissAuditMsg: 'Alerte d’anomalie classée comme faux positif par l’analyste',
+      },
+      matrix: {
+        title: 'Matrice de Télémétrie SOC en Direct (36 Sondes)',
+        subtitle: 'Cliquez sur une sonde pour inspecter ses poids SHAP dans le moteur XAI',
+        searchPlaceholder: 'Filtrer par ID, sonde, cible ou MITRE…',
+        filters: {
+          all: 'Toutes (36)',
+          activeThreat: 'Menaces Actives',
+          contained: 'Isolées par IA',
+          watch: 'Surveillance',
+          nominal: 'Nominales',
+        },
+        domains: {
+          all: 'Tous Domaines',
+          auth: 'Auth & Identité',
+          network: 'Réseau & Périmètre',
+          process: 'Processus & Syscalls',
+          integrity: 'Intégrité Noyau',
+          ai_sec: 'Sécurité de l’IA',
+          cloud: 'Conteneurs & Cloud',
+        },
+        columns: {
+          id: 'ID',
+          domain: 'Domaine',
+          probe: 'Sonde de Sécurité',
+          target: 'Nœud / Port Cible',
+          score: 'Score AE',
+          status: 'Statut',
+          latency: 'Latence',
+        },
+        statuses: {
+          activeThreat: 'MENACE ACTIVE',
+          contained: 'ISOLÉ PAR IA',
+          watch: 'SOUS SURVEILLANCE',
+          nominal: 'NOMINAL',
+        },
+        emptyState: 'Aucune sonde ne correspond aux filtres sélectionnés.',
       },
     },
     reports: {
@@ -606,6 +719,7 @@ export const translations: Record<Language, TranslationContent> = {
         'Espace réservé à l’exportation cryptographiquement signée des journaux d’incidents, preuves SHAP et annexes LaTeX pour l’audit SOC et la documentation académique.',
       statusBadge: 'Feuille de route v2.0 • En cours de spécification',
       plannedTitle: 'Formats d’exportation prévus',
+      schemaReady: 'Schéma prêt',
       formats: [
         {
           ext: 'PDF / A-2b',
@@ -760,6 +874,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'Select each stage of the inference pipeline to inspect its mathematical formulation, latency budget, and how XAI bridges model output to SOC analyst trust.',
       pipelineTitle: 'Real-time inference pipeline (Linux Telemetry → Decision)',
+      budgetLabel: 'Total End-to-End Inference Budget',
+      budgetSla: '28.4 ms < 50 ms SLA',
       stages: [
         {
           step: '01',
@@ -831,6 +947,7 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
       policyTitle: 'Autonomous vs. HITL Decision Policy',
+      policyBadge: 'SOAR Governance Matrix',
       tiers: [
         {
           tier: 'Tier 1 · Low Blast Radius',
@@ -868,6 +985,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'Deploying defensive AI introduces symmetric adversarial risks. Operational safety demands a unified architectural foundation of human oversight and explainable transparency.',
       topTierLabel: 'Top Tier · Adversarial & Dual-Use Threats',
+      attackSurfaceLabel: 'Attack Surface',
+      countermeasureLabel: 'Countermeasure',
       topRisks: [
         {
           id: 'RISK-01',
@@ -913,6 +1032,7 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'As AI-accelerated software and automated offensive tooling proliferate, explainable and human-governed AI defense becomes a foundational necessity.',
       timelineTitle: '3-Stage Strategic Progression',
+      horizonLabel: 'Horizon',
       stages: [
         {
           stage: 'Stage 01',
@@ -946,7 +1066,7 @@ export const translations: Record<Language, TranslationContent> = {
       backToDeck: 'Back to Presentation',
       exportSnapshot: 'Export JSON Snapshot',
       exportedToast: 'Forensic state snapshot exported (JSON)',
-      scenarioTitle: 'Active Scenario: SSH Brute-Force → Payload Drop & Cryptojacking (xmrig)',
+      scenarioTitle: '36-Probe Telemetry Lab • SSH Brute-Force, C2 & Cryptojacking',
       controls: {
         play: 'Play Stream',
         pause: 'Pause',
@@ -954,13 +1074,24 @@ export const translations: Record<Language, TranslationContent> = {
         reset: 'Reset',
         speed: 'Speed',
         injectAttack: 'Inject Attack Spike',
+        scenariosLabel: 'Attack Scenarios:',
+        scenarios: {
+          ssh_cryptojack: 'SSH + Cryptojacking',
+          dns_c2: 'DNS Tunnel + C2 Beacon',
+          priv_esc: 'Privilege Escalation',
+        },
       },
       kpis: {
         anomalyScore: 'Autoencoder Anomaly Score',
         anomalySub: 'Critical threshold τ = 0.720',
         eventsAnalyzed: 'Events Analyzed',
+        eventsSub: '/var/log/auth.log · auditd stream',
         activeThreats: 'Active Threats',
+        activeThreatsSubCont: 'Mitigated via SOAR',
+        activeThreatsSubWatch: 'MITRE T1110 / T1496 / T1055',
         mttr: 'Detect → Contain Latency',
+        mttrSubCont: 'Playbook #PB-1496 executed',
+        mttrSubWatch: 'Inference SLA < 50 ms',
         modelThreshold: 'Decision Threshold τ',
       },
       terminal: {
@@ -976,6 +1107,7 @@ export const translations: Record<Language, TranslationContent> = {
         subtitle: 'Autoencoder Reconstruction Error + Local SHAP Weights',
         autoencoderLabel: 'Reconstruction Error (Normalized MSE)',
         thresholdLabel: 'Threshold τ',
+        sparklineLabel: 'MSE Trajectory',
         classificationLabel: 'Behavioral Classification',
         mitreLabel: 'MITRE ATT&CK Mapping',
         shapTitle: 'SHAP Feature Attribution Weights',
@@ -999,6 +1131,44 @@ export const translations: Record<Language, TranslationContent> = {
         playbookLabel: 'Staged Playbook',
         targetLabel: 'Identified Targets',
         auditLogTitle: 'SOAR Audit Trail',
+        dismissAuditMsg: 'Analyst marked anomaly alert as dismissed / suppressed',
+      },
+      matrix: {
+        title: 'Live SOC Telemetry Matrix (36 Security Probes)',
+        subtitle: 'Click any probe row to inspect its live SHAP breakdown in the XAI engine',
+        searchPlaceholder: 'Filter by ID, probe, target, or MITRE…',
+        filters: {
+          all: 'All 36 Probes',
+          activeThreat: 'Active Threats',
+          contained: 'AI Contained',
+          watch: 'Monitoring',
+          nominal: 'Nominal',
+        },
+        domains: {
+          all: 'All Domains',
+          auth: 'Auth & Identity',
+          network: 'Network & Perimeter',
+          process: 'Process & Syscall',
+          integrity: 'File & Kernel Integrity',
+          ai_sec: 'AI & Model Security',
+          cloud: 'Container & Cloud',
+        },
+        columns: {
+          id: 'Probe ID',
+          domain: 'Domain',
+          probe: 'Security Probe',
+          target: 'Target Node / Port',
+          score: 'AE Score',
+          status: 'Status',
+          latency: 'Latency',
+        },
+        statuses: {
+          activeThreat: 'ACTIVE THREAT',
+          contained: 'AI CONTAINED',
+          watch: 'ANOMALY WATCH',
+          nominal: 'NOMINAL',
+        },
+        emptyState: 'No telemetry probes match the selected filter.',
       },
     },
     reports: {
@@ -1008,6 +1178,7 @@ export const translations: Record<Language, TranslationContent> = {
         'Reserved workspace for cryptographically signed incident exports, SHAP evidence bundles, and reproducible LaTeX appendices.',
       statusBadge: 'Roadmap v2.0 • Specification Phase',
       plannedTitle: 'Planned export pipelines',
+      schemaReady: 'Schema Ready',
       formats: [
         {
           ext: 'PDF / A-2b',
@@ -1092,19 +1263,19 @@ export const translations: Record<Language, TranslationContent> = {
       archLayers: [
         {
           layer: 'L1',
-          title: 'Telemetry & Logs',
+          title: 'القياس والسجلات',
           detail: 'تدفق /var/log/auth.log و auditd ومجسات النواة eBPF',
-          badge: '1.2 ms ingest',
+          badge: '1.2 ms استيعاب',
         },
         {
           layer: 'L2',
-          title: 'Unsupervised AI + SHAP',
+          title: 'ذكاء غير مُشرف + SHAP',
           detail: 'شبكة Autoencoder (MSE > τ) + تفسير الأوزان SHAP φᵢ',
           badge: 'τ = 0.720',
         },
         {
           layer: 'L3',
-          title: 'SOAR Containment',
+          title: 'الاحتواء الذكي SOAR',
           detail: 'بروتوكولات iptables و SIGKILL ضمن حوكمة HITL',
           badge: '< 200 ms',
         },
@@ -1120,28 +1291,28 @@ export const translations: Record<Language, TranslationContent> = {
       causalMappings: [
         {
           id: 'V-01',
-          attackTitle: 'Zero-Day Exploits (No Signatures)',
+          attackTitle: 'استغلال اليوم الصفر (دون تواقيع مسبقة)',
           attackDetail:
             'ثغرات وحمولات مستحدثة أو متعددة الأشكال غير مرئية تماماً لقوائم بصمات SHA-256 وقواعد YARA.',
-          fixTitle: 'Unsupervised Autoencoder (Detects behavioral deviation)',
+          fixTitle: 'نموذج Autoencoder غير خاضع للإشراف (رصد الانحراف السلوكي)',
           fixDetail:
             'يتعلم السلوك الطبيعي للخادم فقط ويرصد أي انحراف هيكلي فورياً عبر المعادلة L(x, x̂) > τ.',
         },
         {
           id: 'V-02',
-          attackTitle: 'Distributed SSH Brute-Force',
+          attackTitle: 'هجوم SSH موزع بالقوة الغاشمة',
           attackDetail:
             'هجمات بطيئة وموزعة تتجاوز العتبات الثابتة وتُغرق المحللين بالإنذارات الكاذبة.',
-          fixTitle: 'Temporal Entropy Analysis (Spots bot timing & cuts 85% false positives)',
+          fixTitle: 'تحليل الإنتروبيا الزمنية (كشف توقيت الروبوتات وخفض 85% من الإنذارات الكاذبة)',
           fixDetail:
             'قياس الإنتروبيا الزمنية بين المحاولات وربطها بمخطط المصادر لفرز الأتمتة الخبيثة بدقة.',
         },
         {
           id: 'V-03',
-          attackTitle: 'Stealth Cryptojacking (Port 3333 / LotL)',
+          attackTitle: 'التعدين الخفي (منفذ 3333 / LotL)',
           attackDetail:
             'تشغيل خفي لبرمجية التعدين (/tmp/.sysd/xmrig) عبر أدوات نظام شرعية والاتصال بمجمع Stratum.',
-          fixTitle: 'LSTM + SHAP Attribution (Isolates rogue process in milliseconds)',
+          fixTitle: 'شبكة LSTM + إسناد SHAP (عزل العملية الخبيثة في أجزاء من الثانية)',
           fixDetail:
             'تتبع تسلسل العمليات الأب-الابن وتقديم تفسير SHAP قبل إنهاء العملية الخبيثة خلال أجزاء من الثانية.',
         },
@@ -1162,6 +1333,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'انقر على كل مرحلة في خط المعالجة لاستعراض الصياغة الرياضية وزمن الاستدلال ودور التفسير في بناء ثقة المحلل الأمني.',
       pipelineTitle: 'خط الاستدلال اللحظي (سجلات لينكس ← القرار الأمني)',
+      budgetLabel: 'ميزانية زمن الاستدلال الشامل',
+      budgetSla: '28.4 ms < 50 ms SLA',
       stages: [
         {
           step: '01',
@@ -1233,6 +1406,7 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
       policyTitle: 'سياسة التحكيم: تلقائي مقابل موافقة بشرية',
+      policyBadge: 'مصفوفة حوكمة SOAR',
       tiers: [
         {
           tier: 'المستوى 1 · تأثير محدود',
@@ -1270,6 +1444,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'يفتح توظيف الذكاء الاصطناعي الدفاعي سطح هجوم متماثلاً. لذا ترتكز السلامة التشغيلية على قاعدة معمارية موحدة تجمع بين الرقابة البشرية والشفافية.',
       topTierLabel: 'المستوى العلوي · المخاطر العدائية والاستخدام المزدوج',
+      attackSurfaceLabel: 'سطح الهجوم',
+      countermeasureLabel: 'التدبير المضاد',
       topRisks: [
         {
           id: 'RISK-01',
@@ -1315,27 +1491,28 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'مع التسارع الهائل في التطبيقات المبنية بالذكاء الاصطناعي واكتشاف الثغرات آلياً، يصبح الدفاع الذكي القابل للتفسير ضرورة حتمية.',
       timelineTitle: 'مسار التطور الاستراتيجي عبر 3 مراحل',
+      horizonLabel: 'الأفق',
       stages: [
         {
-          stage: 'Stage 01',
+          stage: 'المرحلة 01',
           tag: 'الأثر الجوهري',
           title: 'مركز عمليات أمني معزز بالذكاء (AI-Augmented SOC)',
           desc: 'القضاء على إرهاق التنبيهات (-93% إنذارات كاذبة) وتقليص زمن الاستجابة (MTTR) من ساعات إلى أجزاء من الثانية.',
-          metric: '4.5 h → 180 ms',
+          metric: '4.5 ساعة ← 180 ms',
         },
         {
-          stage: 'Stage 02',
+          stage: 'المرحلة 02',
           tag: 'حتمية السوق',
           title: 'مواجهة الذكاء الاصطناعي بالذكاء الاصطناعي',
           desc: 'مع طفرة البرمجيات المولدة بالذكاء الاصطناعي واكتشاف الثغرات آلياً، لا يمكن مجاراة سرعة المهاجمين إلا بدفاع ذكي مماثل.',
-          metric: 'Machine-Speed Defense',
+          metric: 'دفاع بسرعة الآلة',
         },
         {
-          stage: 'Stage 03',
+          stage: 'المرحلة 03',
           tag: 'الأفق القادم',
           title: 'SOC الوكيل المستقل والصمود ما بعد الكمّي',
           desc: 'تعلم فيدرالي آمن بين المؤسسات، مجسات نواة eBPF خفيفة الوزن، وتدقيق جنائي مقاوم للحوسبة الكمومية.',
-          metric: 'Federated + PQC',
+          metric: 'تعلّم فيدرالي + PQC',
         },
       ],
       ctaDashboard: 'تشغيل العرض التفاعلي (/dashboard)',
@@ -1348,7 +1525,7 @@ export const translations: Record<Language, TranslationContent> = {
       backToDeck: 'العودة إلى العرض',
       exportSnapshot: 'تصدير الحالة (JSON)',
       exportedToast: 'تم تصدير اللقطة الجنائية بنجاح (JSON)',
-      scenarioTitle: 'السيناريو النشط: هجوم SSH Brute-Force ثم زرع برنامج التعدين (xmrig)',
+      scenarioTitle: 'مختبر القياس الأمني (36 مجساً) • SSH Brute-Force و C2 والتعدين الخفي',
       controls: {
         play: 'تشغيل',
         pause: 'إيقاف مؤقت',
@@ -1356,13 +1533,24 @@ export const translations: Record<Language, TranslationContent> = {
         reset: 'إعادة ضبط',
         speed: 'السرعة',
         injectAttack: 'حقن ذروة هجوم',
+        scenariosLabel: 'سيناريوهات الهجوم:',
+        scenarios: {
+          ssh_cryptojack: 'SSH + تعدين خفي',
+          dns_c2: 'نفق DNS + إشارة C2',
+          priv_esc: 'تصعيد الصلاحيات',
+        },
       },
       kpis: {
         anomalyScore: 'درجة شذوذ Autoencoder',
         anomalySub: 'العتبة الحرجة τ = 0.720',
         eventsAnalyzed: 'الأحداث المحللة',
+        eventsSub: 'تدفق /var/log/auth.log · auditd',
         activeThreats: 'التهديدات النشطة',
+        activeThreatsSubCont: 'تم احتواؤها عبر SOAR',
+        activeThreatsSubWatch: 'MITRE T1110 / T1496 / T1055',
         mttr: 'زمن الكشف ← الاحتواء',
+        mttrSubCont: 'تنفيذ البروتوكول #PB-1496',
+        mttrSubWatch: 'سقف الاستدلال < 50 ms',
         modelThreshold: 'عتبة القرار τ',
       },
       terminal: {
@@ -1378,6 +1566,7 @@ export const translations: Record<Language, TranslationContent> = {
         subtitle: 'خطأ إعادة البناء Autoencoder + أوزان SHAP المحلية',
         autoencoderLabel: 'خطأ إعادة البناء (MSE المعياري)',
         thresholdLabel: 'العتبة τ',
+        sparklineLabel: 'مسار خطأ MSE',
         classificationLabel: 'التصنيف السلوكي',
         mitreLabel: 'تصنيف MITRE ATT&CK',
         shapTitle: 'أوزان مساهمة الخصائص (SHAP)',
@@ -1401,6 +1590,44 @@ export const translations: Record<Language, TranslationContent> = {
         playbookLabel: 'بروتوكول الاستجابة المقترح',
         targetLabel: 'الأهداف المرصودة',
         auditLogTitle: 'سجل تدقيق SOAR',
+        dismissAuditMsg: 'صنّف المحلل التنبيه على أنه إنذار كاذب وتم تجاهله',
+      },
+      matrix: {
+        title: 'مصفوفة القياس الأمني الحية (36 مجسّ مراقبة)',
+        subtitle: 'انقر على أي مجسّ لعرض تفاصيل أوزان SHAP الخاصة به في محرك التفسير XAI',
+        searchPlaceholder: 'تصفية حسب المعرّف، المجس، الهدف أو MITRE…',
+        filters: {
+          all: 'الكل (36)',
+          activeThreat: 'تهديدات نشطة',
+          contained: 'معزولة بالذكاء',
+          watch: 'قيد المراقبة',
+          nominal: 'طبيعية',
+        },
+        domains: {
+          all: 'كل المجالات',
+          auth: 'المصادقة والهوية',
+          network: 'الشبكة والمحيط',
+          process: 'العمليات ونداءات النظام',
+          integrity: 'سلامة الملفات والنواة',
+          ai_sec: 'أمن نماذج الذكاء',
+          cloud: 'الحاويات والسحابة',
+        },
+        columns: {
+          id: 'المعرّف',
+          domain: 'المجال',
+          probe: 'المجسّ الأمني',
+          target: 'العقدة / المنفذ الهدف',
+          score: 'درجة AE',
+          status: 'الحالة',
+          latency: 'الكمون',
+        },
+        statuses: {
+          activeThreat: 'تهديد نشط',
+          contained: 'معزول بالذكاء',
+          watch: 'مراقبة شذوذ',
+          nominal: 'طبيعي',
+        },
+        emptyState: 'لا توجد مجسات مطابقة لمعايير التصفية الحالية.',
       },
     },
     reports: {
@@ -1410,6 +1637,7 @@ export const translations: Record<Language, TranslationContent> = {
         'مساحة مخصصة لتصدير تقارير الحوادث الموقعة رقمياً، وأدلة SHAP، وملاحق LaTeX للبحث الأكاديمي والتدقيق الأمني.',
       statusBadge: 'خارطة الطريق v2.0 • قيد التوصيف',
       plannedTitle: 'صيغ التصدير المخطط لها',
+      schemaReady: 'المخطط جاهز',
       formats: [
         {
           ext: 'PDF / A-2b',

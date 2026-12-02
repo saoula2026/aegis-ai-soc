@@ -57,7 +57,7 @@ export function Slide6_Challenges() {
                 <div className="rounded-lg border border-rose-500/20 bg-rose-500/5 dark:bg-rose-500/10 p-3">
                   <p className="flex items-center gap-1.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
                     <AlertOctagon className="h-3.5 w-3.5 shrink-0" />
-                    <span>Attack Surface</span>
+                    <span>{t.slide6.attackSurfaceLabel}</span>
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                     {risk.threat}
@@ -67,7 +67,7 @@ export function Slide6_Challenges() {
                 <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10 p-3">
                   <p className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                     <Shield className="h-3.5 w-3.5 shrink-0" />
-                    <span>Countermeasure</span>
+                    <span>{t.slide6.countermeasureLabel}</span>
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                     {risk.defense}

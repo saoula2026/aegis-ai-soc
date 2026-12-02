@@ -2,13 +2,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TOTAL_SLIDES, useApp } from '../../context/AppContext';
 
 export function SlideNavigation() {
-  const { activeSlide, goToSlide, nextSlide, prevSlide, dir, t } = useApp();
+  const { activeSlide, goToSlide, nextSlide, prevSlide, t } = useApp();
 
   const currentMeta = t.slidesMeta[activeSlide];
   const progressPercent = ((activeSlide + 1) / TOTAL_SLIDES) * 100;
-
-  const PrevIcon = dir === 'rtl' ? ChevronRight : ChevronLeft;
-  const NextIcon = dir === 'rtl' ? ChevronLeft : ChevronRight;
 
   return (
     <footer className="sticky bottom-0 z-30 border-t border-slate-200/90 dark:border-slate-800/80 bg-white/90 dark:bg-obsidian-950/90 backdrop-blur-md">
@@ -67,7 +64,7 @@ export function SlideNavigation() {
             aria-label={t.nav.prevSlide}
             className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
           >
-            <PrevIcon className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
           </button>
           <button
             type="button"
@@ -76,7 +73,7 @@ export function SlideNavigation() {
             aria-label={t.nav.nextSlide}
             className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
           >
-            <NextIcon className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4 rtl:rotate-180" />
           </button>
         </div>
       </div>

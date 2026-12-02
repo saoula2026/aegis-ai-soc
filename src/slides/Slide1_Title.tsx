@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowRight,
   BookOpen,
   Cpu,
@@ -17,8 +16,7 @@ import { useApp } from '../context/AppContext';
 const LAYER_ICONS = [Database, Cpu, ShieldCheck] as const;
 
 export function Slide1_Title() {
-  const { t, nextSlide, dir } = useApp();
-  const ForwardArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
+  const { t, nextSlide } = useApp();
 
   return (
     <div className="mx-auto flex h-full w-full max-w-[1340px] flex-col justify-center px-4 py-6 sm:px-8">
@@ -99,7 +97,7 @@ export function Slide1_Title() {
               className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 active:scale-[0.99] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-obsidian-950"
             >
               <span>{t.slide1.startDeckBtn}</span>
-              <ForwardArrow className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </button>
 
             <Link

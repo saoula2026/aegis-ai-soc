@@ -1,15 +1,13 @@
 import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Download, Server } from 'lucide-react';
+import { ArrowLeft, Check, Download, Server } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { SocSnapshot, SocWorkspace } from '../components/soc/SocWorkspace';
 
 export function StandaloneDashboard() {
-  const { t, dir } = useApp();
+  const { t } = useApp();
   const snapshotGetterRef = useRef<(() => SocSnapshot) | null>(null);
   const [exported, setExported] = useState(false);
-
-  const BackArrow = dir === 'rtl' ? ArrowRight : ArrowLeft;
 
   const registerSnapshotGetter = useCallback((getter: () => SocSnapshot) => {
     snapshotGetterRef.current = getter;
@@ -48,7 +46,7 @@ export function StandaloneDashboard() {
             to="/"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
           >
-            <BackArrow className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
             <span>{t.soc.backToDeck}</span>
           </Link>
 
