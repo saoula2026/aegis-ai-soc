@@ -114,9 +114,9 @@ export function Slide3_Detection() {
               {/* Micro-latency budget bar */}
               <div className="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80">
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
-                  <span>Total End-to-End Inference Budget</span>
+                  <span>{t.slide3.budgetLabel}</span>
                   <span dir="ltr" className="font-mono font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
-                    28.4 ms &lt; 50 ms SLA
+                    {t.slide3.budgetSla}
                   </span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-porcelain-100 dark:bg-obsidian-800 flex gap-0.5">

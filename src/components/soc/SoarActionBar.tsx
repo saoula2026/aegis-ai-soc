@@ -190,8 +190,9 @@ export function SoarActionBar({
                     {item.action}
                   </span>
                 </div>
-                <span dir="ltr" className="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
-                  {item.timestamp} · {item.mode.toUpperCase()}
+                <span className="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+                  <span dir="ltr">{item.timestamp}</span> ·{' '}
+                  {item.mode === 'hitl' ? t.soc.soar.modeHitl : t.soc.soar.modeAuto}
                 </span>
               </li>
             ))}

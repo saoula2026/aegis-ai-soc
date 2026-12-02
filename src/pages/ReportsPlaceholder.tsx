@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, FileCode2, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Clock, FileCode2, FileText, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export function ReportsPlaceholder() {
-  const { t, dir } = useApp();
-  const BackArrow = dir === 'rtl' ? ArrowRight : ArrowLeft;
+  const { t } = useApp();
 
   return (
     <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 space-y-8">
@@ -59,7 +58,7 @@ export function ReportsPlaceholder() {
               </div>
               <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400 dark:text-slate-500">
                 <FileCode2 className="h-3.5 w-3.5" />
-                <span>Schema Ready</span>
+                <span>{t.reports.schemaReady}</span>
               </div>
             </div>
           ))}
@@ -108,7 +107,7 @@ export function ReportsPlaceholder() {
           to="/"
           className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
         >
-          <BackArrow className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
           <span>{t.reports.backDeck}</span>
         </Link>
       </div>
