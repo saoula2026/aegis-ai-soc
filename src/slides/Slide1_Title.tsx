@@ -1,35 +1,98 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowLeft, BookOpen, GraduationCap, ShieldCheck, Terminal, User } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Cpu,
+  Database,
+  HelpCircle,
+  ShieldCheck,
+  Terminal,
+  User,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
+
+const LAYER_ICONS = [Database, Cpu, ShieldCheck] as const;
 
 export function Slide1_Title() {
   const { t, nextSlide, dir } = useApp();
   const ForwardArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[1320px] flex-col justify-center gap-8 px-4 py-6 sm:px-8">
+    <div className="mx-auto flex h-full w-full max-w-[1340px] flex-col justify-center px-4 py-6 sm:px-8">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        {/* Left/Start 7 columns: Editorial Academic Thesis Hero */}
+        {/* Left/Main Zone (~65% = 8 columns): Executive Cover */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7 space-y-5"
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-8 space-y-5"
         >
-          <p className="font-mono text-xs font-medium tracking-wider text-sky-600 dark:text-sky-400">
-            {t.slide1.kicker}
-          </p>
+          {/* University Header + Prominent w-20 h-20 Crest */}
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white p-2 ring-1 ring-slate-200 dark:ring-slate-700/80 shadow-sm">
+              <img
+                src="/assets/univ-tissemsilt-logo.png"
+                alt={t.meta.university}
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div className="space-y-0.5 min-w-0">
+              <p className="font-mono text-xs font-medium tracking-wider text-sky-600 dark:text-sky-400">
+                {t.slide1.kicker}
+              </p>
+              <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-100 sm:text-lg">
+                {t.meta.university}
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                {t.meta.faculty} · {t.meta.academicYear}
+              </p>
+            </div>
+          </div>
 
-          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl lg:text-[52px] lg:leading-[1.08] text-balance">
-            {t.slide1.title}
-          </h1>
+          {/* Bold Thesis Headline & Subtitle */}
+          <div className="space-y-3">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl lg:text-[50px] lg:leading-[1.08] text-balance">
+              {t.slide1.title}
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+              {t.slide1.subtitle}
+            </p>
+          </div>
 
-          <p className="max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-            {t.slide1.subtitle}
-          </p>
+          {/* Single-Language Author & Course Metadata Strip */}
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-obsidian-900 px-3.5 py-2 shadow-sm">
+              <User className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+              <span className="text-slate-500 dark:text-slate-400">{t.slide1.authorLabel}:</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-100">
+                {t.meta.author}
+              </span>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-obsidian-900 px-3.5 py-2 shadow-sm">
+              <BookOpen className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+              <span className="font-medium text-slate-700 dark:text-slate-200">
+                {t.meta.course}
+              </span>
+            </div>
+          </div>
+
+          {/* Core Problématique Callout */}
+          <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-obsidian-900/85 p-4 border-s-4 border-s-sky-500 shadow-sm">
+            <div className="flex items-center gap-2 text-xs font-semibold text-sky-600 dark:text-sky-400">
+              <HelpCircle className="h-4 w-4 shrink-0" />
+              <span>{t.slide1.problematiqueLabel}</span>
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm">
+              {t.slide1.problematiqueText}
+            </p>
+          </div>
+
+          {/* CTAs */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
               onClick={nextSlide}
@@ -49,96 +112,92 @@ export function Slide1_Title() {
           </div>
         </motion.div>
 
-        {/* Right/End 5 columns: Academic Credential Dossier */}
+        {/* Right/Visual Zone (~35% = 4 columns): Vertical 3-Layer System Architecture Stack */}
         <motion.aside
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-obsidian-900/90 p-6 shadow-sm"
+          className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-obsidian-900/90 p-5 shadow-sm"
         >
-          <div className="flex items-center gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 ring-1 ring-slate-200 dark:ring-slate-700 shadow-sm">
-              <img
-                src="/assets/univ-tissemsilt-logo.png"
-                alt={t.meta.university}
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {t.slide1.institutionLabel}
-              </p>
-              <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
-                {t.meta.university}
-              </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                {t.meta.faculty}
-              </p>
-            </div>
-          </div>
-
-          <dl className="mt-5 space-y-4 text-sm">
-            <div className="flex items-start gap-3">
-              <User className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
-              <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">{t.slide1.authorLabel}</dt>
-                <dd className="font-semibold text-slate-900 dark:text-slate-100">
-                  {t.meta.author}
-                </dd>
-                <dd className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  {t.meta.authorNative}
-                </dd>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
-              <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">{t.meta.degree}</dt>
-                <dd className="font-medium text-slate-800 dark:text-slate-200">
-                  {t.meta.academicYear}
-                </dd>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
-              <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">{t.slide1.courseLabel}</dt>
-                <dd className="font-medium text-slate-800 dark:text-slate-200">{t.meta.course}</dd>
-              </div>
-            </div>
-          </dl>
-
-          <div className="mt-5 flex items-center justify-between rounded-lg bg-porcelain-100 dark:bg-obsidian-850 px-3.5 py-2.5 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-              AEGIS AI-SOC Engine v1.0
-            </span>
-            <span className="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
-              Ubuntu 24.04 · XAI · SOAR
-            </span>
-          </div>
-        </motion.aside>
-      </div>
-
-      {/* Bottom architectural strip: 3 Research Pillars */}
-      <div className="grid grid-cols-1 divide-y divide-slate-200/80 dark:divide-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-obsidian-900/70 md:grid-cols-3 md:divide-x md:divide-y-0 rtl:md:divide-x-reverse">
-        {t.slide1.pillars.map((pillar) => (
-          <div key={pillar.title} className="p-4 sm:p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
-                {pillar.title}
-              </h3>
-              <span dir="ltr" className="font-mono text-xs font-semibold tabular-nums text-sky-600 dark:text-sky-400">
-                {pillar.metric}
-              </span>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              {pillar.desc}
+          <div className="border-b border-slate-200/80 dark:border-slate-800 pb-3.5">
+            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+              {t.slide1.archStackTitle}
+            </h3>
+            <p dir="ltr" className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              {t.slide1.archStackSubtitle}
             </p>
           </div>
-        ))}
+
+          <div className="mt-4 flex flex-col">
+            {t.slide1.archLayers.map((layer, idx) => {
+              const Icon = LAYER_ICONS[idx] ?? Cpu;
+              const isMiddle = idx === 1;
+              return (
+                <div key={layer.layer} className="flex flex-col items-center">
+                  <div
+                    className={`w-full rounded-xl border p-4 transition-colors ${
+                      isMiddle
+                        ? 'border-sky-500/45 bg-sky-500/8 dark:bg-sky-500/12'
+                        : 'border-slate-200/80 dark:border-slate-800 bg-porcelain-50/75 dark:bg-obsidian-850/70'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span
+                          dir="ltr"
+                          className={`inline-flex h-6 w-6 items-center justify-center rounded-md font-mono text-[11px] font-bold ${
+                            isMiddle
+                              ? 'bg-sky-600 text-white'
+                              : 'bg-slate-200 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300'
+                          }`}
+                        >
+                          {layer.layer}
+                        </span>
+                        <Icon
+                          className={`h-4 w-4 ${
+                            idx === 2
+                              ? 'text-emerald-500'
+                              : 'text-sky-600 dark:text-sky-400'
+                          }`}
+                        />
+                        <span className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                          {layer.title}
+                        </span>
+                      </div>
+                      <span
+                        dir="ltr"
+                        className="font-mono text-[11px] font-semibold tabular-nums text-sky-600 dark:text-sky-400"
+                      >
+                        {layer.badge}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      {layer.detail}
+                    </p>
+                  </div>
+
+                  {/* Animated vertical connector line between layers */}
+                  {idx < t.slide1.archLayers.length - 1 && (
+                    <div className="relative flex h-7 w-full items-center justify-center">
+                      <div className="h-full w-px bg-slate-300 dark:bg-slate-700" />
+                      <motion.span
+                        animate={{ y: [-8, 8], opacity: [0.3, 1, 0.3] }}
+                        transition={{
+                          duration: 1.6,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                          delay: idx * 0.35,
+                        }}
+                        className="absolute h-2 w-2 rounded-full bg-sky-500"
+                      />
+                      <ArrowDown className="absolute -bottom-1 h-3 w-3 text-slate-400 dark:text-slate-500" />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </motion.aside>
       </div>
     </div>
   );
