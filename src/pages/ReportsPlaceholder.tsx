@@ -88,8 +88,8 @@ export function ReportsPlaceholder() {
         >
 {`{
   "manifest_version": "aegis-audit/1.0",
-  "institution": "University of Tissemsilt — Master 1 AI",
-  "author": "Saoula Youcef Abderrazak",
+  "institution": "${t.meta.university} — ${t.meta.degree}",
+  "author": "${t.meta.author}",
   "incident_id": "INC-2026-1201-XMRIG",
   "mitre_techniques": ["T1110", "T1059.004", "T1496"],
   "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

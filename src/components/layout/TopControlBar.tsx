@@ -36,7 +36,7 @@ export function TopControlBar() {
           to="/"
           className="flex items-center gap-2.5 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
         >
-          <div className="flex h-8 w-9 shrink-0 items-center justify-center rounded-md bg-white p-0.5 ring-1 ring-slate-200 dark:ring-slate-700/80 shadow-sm">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white p-0.5 ring-1 ring-slate-200 dark:ring-slate-700/80 shadow-sm">
             <img
               src="/assets/univ-tissemsilt-logo.png"
               alt={t.meta.university}

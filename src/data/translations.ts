@@ -14,7 +14,6 @@ export interface TranslationContent {
     degree: string;
     course: string;
     author: string;
-    authorNative: string;
     presentationTitle: string;
     presentationSubtitle: string;
     academicYear: string;
@@ -40,32 +39,39 @@ export interface TranslationContent {
     authorLabel: string;
     courseLabel: string;
     institutionLabel: string;
+    problematiqueLabel: string;
+    problematiqueText: string;
     startDeckBtn: string;
     openSocBtn: string;
-    pillars: Array<{
+    archStackTitle: string;
+    archStackSubtitle: string;
+    archLayers: Array<{
+      layer: string;
       title: string;
-      metric: string;
-      desc: string;
+      detail: string;
+      badge: string;
     }>;
   };
   slide2: {
     kicker: string;
     title: string;
     subtitle: string;
+    treeAttackHeader: string;
+    treeFixHeader: string;
+    causalMappings: Array<{
+      id: string;
+      attackTitle: string;
+      attackDetail: string;
+      fixTitle: string;
+      fixDetail: string;
+    }>;
+    comparisonTitle: string;
     modeLegacy: string;
     modeAi: string;
-    metrics: Array<{
+    comparisonMetrics: Array<{
       label: string;
       legacyValue: string;
       aiValue: string;
-      delta: string;
-    }>;
-    vectorsTitle: string;
-    vectors: Array<{
-      code: string;
-      name: string;
-      legacyGap: string;
-      aiAdvantage: string;
     }>;
   };
   slide3: {
@@ -113,28 +119,35 @@ export interface TranslationContent {
     kicker: string;
     title: string;
     subtitle: string;
-    challenges: Array<{
+    topTierLabel: string;
+    topRisks: Array<{
       id: string;
       category: string;
       title: string;
       riskLevel: string;
-      problem: string;
-      mitigation: string;
+      threat: string;
+      defense: string;
+    }>;
+    foundationLabel: string;
+    foundationTitle: string;
+    foundationSubtitle: string;
+    foundationPillars: Array<{
+      title: string;
+      badge: string;
+      desc: string;
     }>;
   };
   slide7: {
     kicker: string;
     title: string;
     subtitle: string;
-    takeaways: Array<{
+    timelineTitle: string;
+    stages: Array<{
+      stage: string;
+      tag: string;
       title: string;
-      body: string;
-    }>;
-    roadmapTitle: string;
-    roadmap: Array<{
-      horizon: string;
-      item: string;
-      impact: string;
+      desc: string;
+      metric: string;
     }>;
     ctaDashboard: string;
     ctaReports: string;
@@ -230,7 +243,6 @@ export const translations: Record<Language, TranslationContent> = {
       degree: 'Master 1 Intelligence Artificielle',
       course: 'Module : Technologies Émergentes',
       author: 'Saoula Youcef Abderrazak',
-      authorNative: 'صولة يوسف عبد الرزاق',
       presentationTitle: 'Systèmes de Cybersécurité Améliorés par l’IA',
       presentationSubtitle:
         'De la détection comportementale non supervisée (Autoencoders & XAI) à l’orchestration autonome SOAR avec supervision humaine.',
@@ -262,83 +274,82 @@ export const translations: Record<Language, TranslationContent> = {
       kicker: 'Soutenance Académique • Master 1 Intelligence Artificielle',
       title: 'Systèmes de Cybersécurité Améliorés par l’IA',
       subtitle:
-        'Conception d’un Centre d’Opérations de Sécurité (SOC) nouvelle génération combinant apprentissage profond non supervisé, explicabilité SHAP et confinement SOAR hybride.',
+        'Conception d’un Centre d’Opérations de Sécurité (SOC) combinant détection comportementale non supervisée, explicabilité SHAP et confinement SOAR sous supervision humaine.',
       authorLabel: 'Présenté par',
-      courseLabel: 'Module académique',
+      courseLabel: 'Module',
       institutionLabel: 'Établissement',
+      problematiqueLabel: 'Problématique de recherche',
+      problematiqueText:
+        'Comment dépasser l’aveuglement aux attaques Zero-Day et l’asphyxie par faux positifs (≈ 70 %) des SOC statiques, tout en garantissant l’auditabilité XAI et la maîtrise humaine des actions de confinement ?',
       startDeckBtn: 'Explorer la présentation',
       openSocBtn: 'Lancer le Simulateur SOC',
-      pillars: [
+      archStackTitle: 'Architecture du système en 3 couches',
+      archStackSubtitle: 'Pipeline temps réel · Ubuntu 24.04 LTS',
+      archLayers: [
         {
-          title: 'Détection Zero-Day',
-          metric: 'MSE > τ',
-          desc: 'Autoencodeurs profonds et Isolation Forest modélisant la ligne de base comportementale sans signatures.',
+          layer: 'L1',
+          title: 'Telemetry & Logs',
+          detail: 'Flux /var/log/auth.log, auditd & sondes noyau eBPF',
+          badge: '1.2 ms ingest',
         },
         {
-          title: 'IA Explicable (XAI)',
-          metric: 'SHAP φᵢ',
-          desc: 'Attribution transparente des poids de caractéristiques pour éliminer l’effet boîte noire en SOC.',
+          layer: 'L2',
+          title: 'Unsupervised AI + SHAP',
+          detail: 'Deep Autoencoder (MSE > τ) + attribution locale SHAP φᵢ',
+          badge: 'τ = 0.720',
         },
         {
-          title: 'SOAR Hybride (HITL)',
-          metric: '< 200 ms',
-          desc: 'Playbooks de confinement gradués : isolation autonome à faible risque et validation humaine critique.',
+          layer: 'L3',
+          title: 'SOAR Containment',
+          detail: 'Playbooks iptables & SIGKILL sous gouvernance HITL',
+          badge: '< 200 ms',
         },
       ],
     },
     slide2: {
-      kicker: 'Analyse Comparative • Limites des SOC Traditionnels',
-      title: 'Paysage des Menaces & Fatigue d’Alerte',
+      kicker: 'Analyse Causale • Vecteurs d’Attaque → Réponse IA',
+      title: 'Paysage des Menaces & Rupture par l’IA',
       subtitle:
-        'Les architectures SIEM/IDS basées uniquement sur des règles statiques échouent face aux menaces polymorphes, au Living-off-the-Land (LotL) et au volume exponentiel de télémétrie.',
-      modeLegacy: 'SOC Traditionnel (Règles & Signatures)',
-      modeAi: 'SOC Augmenté par l’IA (AEGIS)',
-      metrics: [
+        'Les architectures SIEM/IDS à signatures statiques échouent face aux menaces sans empreinte connue. L’IA relie directement chaque vecteur critique à un mécanisme de neutralisation comportementale.',
+      treeAttackHeader: 'Vecteur d’attaque critique',
+      treeFixHeader: 'Contre-mesure IA & Résolution',
+      causalMappings: [
         {
-          label: 'Taux de faux positifs',
-          legacyValue: '68 % – 74 %',
-          aiValue: '4,2 %',
-          delta: '-93 % de bruit d’alerte',
+          id: 'V-01',
+          attackTitle: 'Zero-Day Exploits (No Signatures)',
+          attackDetail:
+            'Charges utiles inédites ou polymorphes totalement invisibles aux listes de hachage SHA-256 et règles YARA.',
+          fixTitle: 'Unsupervised Autoencoder (Detects behavioral deviation)',
+          fixDetail:
+            'Modélise exclusivement la ligne de base nominale et signale toute déviation structurelle via L(x, x̂) > τ.',
         },
         {
-          label: 'Temps moyen de détection (MTTD)',
-          legacyValue: '19,4 heures',
-          aiValue: '1,8 sec',
-          delta: 'Corrélation temps réel',
+          id: 'V-02',
+          attackTitle: 'Distributed SSH Brute-Force',
+          attackDetail:
+            'Balayages lents et distribués (low-and-slow) contournant les seuils fixes et saturant les analystes de faux positifs.',
+          fixTitle: 'Temporal Entropy Analysis (Spots bot timing & cuts 85% false positives)',
+          fixDetail:
+            'Mesure l’entropie des intervalles inter-paquets et corrèle les graphes ASN pour isoler les automates.',
         },
         {
-          label: 'Temps moyen de réponse (MTTR)',
-          legacyValue: '4,5 heures',
-          aiValue: '180 ms',
-          delta: 'Playbook SOAR automatisé',
-        },
-        {
-          label: 'Couverture attaques Zero-Day',
-          legacyValue: '~12 %',
-          aiValue: '94,6 %',
-          delta: 'Modèle comportemental UEBA',
+          id: 'V-03',
+          attackTitle: 'Stealth Cryptojacking (Port 3333 / LotL)',
+          attackDetail:
+            'Exécution dissimulée (/tmp/.sysd/xmrig) via outils système légitimes (curl, bash) vers des pools Stratum.',
+          fixTitle: 'LSTM + SHAP Attribution (Isolates rogue process in milliseconds)',
+          fixDetail:
+            'Corrèle la chaîne d’appels parent-enfant et attribue un score explicable avant confinement ciblé du PID.',
         },
       ],
-      vectorsTitle: 'Vecteurs d’attaque critiques étudiés',
-      vectors: [
-        {
-          code: 'T1110',
-          name: 'Force Brute SSH & Credential Stuffing',
-          legacyGap: 'Seuils fixes facilement contournés par attaques distribuées lentes (low-and-slow).',
-          aiAdvantage: 'Détection par entropie temporelle inter-paquets et graphe de provenance IP.',
-        },
-        {
-          code: 'T1496',
-          name: 'Cryptojacking furtif (xmrig / eBPF)',
-          legacyGap: 'Binaire renommé (ex. kworker) invisible aux listes de hachage SHA-256.',
-          aiAdvantage: 'Autoencodeur sur séquences d’appels système (syscalls) et dérive CPU/stratum.',
-        },
-        {
-          code: 'T1059',
-          name: 'Living-off-the-Land (LotL)',
-          legacyGap: 'Usage légitime de curl, bash ou systemd générant peu d’alertes isolées.',
-          aiAdvantage: 'Analyse séquentielle Transformer des chaînes d’exécution parent-enfant.',
-        },
+      comparisonTitle: 'Synthèse opérationnelle : Règles Statiques vs Défense IA',
+      modeLegacy: 'Règles Statiques (Legacy SOC)',
+      modeAi: 'Défense Augmentée par l’IA (AEGIS)',
+      comparisonMetrics: [
+        { label: 'Faux positifs', legacyValue: '68 % – 74 %', aiValue: '4,2 % (-93 %)' },
+        { label: 'MTTD (Détection)', legacyValue: '19,4 heures', aiValue: '1,8 sec' },
+        { label: 'MTTR (Confinement)', legacyValue: '4,5 heures', aiValue: '180 ms' },
+        { label: 'Couverture Zero-Day', legacyValue: '~12 %', aiValue: '94,6 %' },
       ],
     },
     slide3: {
@@ -450,93 +461,82 @@ export const translations: Record<Language, TranslationContent> = {
       expandBtn: 'Ouvrir en mode Console Autonome (/dashboard)',
     },
     slide6: {
-      kicker: 'Analyse Critique • Risques, Limites & Conformité',
-      title: 'Défis Adversariaux, Dérive & Éthique de l’IA',
+      kicker: 'Gouvernance & Risques • Architecture à Deux Niveaux',
+      title: 'Défis Adversariaux & Bouclier de Gouvernance Humaine',
       subtitle:
-        'Un système d’IA défensif devient lui-même une surface d’attaque. Une évaluation rigoureuse impose d’anticiper l’évasion adversariale, la dérive et la confidentialité.',
-      challenges: [
+        'Déployer l’IA en cybersécurité expose le défenseur à de nouveaux risques symétriques. La sûreté opérationnelle repose sur un socle unifié de transparence et de contrôle humain.',
+      topTierLabel: 'Niveau Supérieur · Menaces Adversariales & Double Usage',
+      topRisks: [
         {
-          id: 'ADV-01',
-          category: 'Sécurité de l’IA',
-          title: 'Attaques Adversariales & Empoisonnement',
+          id: 'RISK-01',
+          category: 'Surface d’attaque ML',
+          title: 'Évasion Adversariale & Empoisonnement des Données',
           riskLevel: 'Critique',
-          problem:
-            'Des attaquants injectent des perturbations subtiles (padding de paquets, temporisation) ou empoisonnent la phase d’apprentissage pour masquer le cryptojacking.',
-          mitigation:
-            'Entraînement adversarial (PGD), ensembles multi-modèles et validation cryptographique des journaux d’entraînement.',
+          threat:
+            'Des attaquants injectent du bruit calibré (padding, temporisation) ou empoisonnent les journaux d’entraînement pour déplacer le seuil τ.',
+          defense:
+            'Entraînement adversarial (PGD), surveillance de dérive PSI et validation cryptographique des jeux nominaux.',
         },
         {
-          id: 'DRF-02',
-          category: 'Fiabilité ML',
-          title: 'Concept Drift & Évolution Infrastructure',
+          id: 'RISK-02',
+          category: 'Asymétrie Offensive',
+          title: 'Militarisation de l’IA Offensive (Dual-Use)',
           riskLevel: 'Élevé',
-          problem:
-            'Les mises à jour système ou nouveaux déploiements modifient la distribution nominale, dégradant le seuil τ de l’Autoencoder.',
-          mitigation:
-            'Surveillance PSI (Population Stability Index) et ré-entraînement incrémental validé par jeu de référence.',
+          threat:
+            'Les adversaires utilisent des LLM et agents autonomes pour découvrir des failles et générer des charges polymorphes à l’échelle industrielle.',
+          defense:
+            'Détection comportementale agnostique à la syntaxe et ensembles multi-modèles corrélant syscalls et flux réseau.',
+        },
+      ],
+      foundationLabel: 'Socle Architectural · Le Bouclier de Gouvernance',
+      foundationTitle: 'Supervision Human-in-the-Loop & Transparence SHAP',
+      foundationSubtitle:
+        'L’IA compresse la fatigue d’alerte et accélère le diagnostic sans jamais se substituer au jugement stratégique de l’analyste.',
+      foundationPillars: [
+        {
+          title: 'Supervision Human-in-the-Loop (HITL)',
+          badge: 'Zéro Self-DoS',
+          desc: 'Toute action à fort rayon d’impact (isolation de nœud critique, révocation root) exige une validation explicite avec rollback en un clic.',
         },
         {
-          id: 'OPS-03',
-          category: 'Sûreté Opérationnelle',
-          title: 'Risque de Faux Confinement (Self-DoS)',
-          riskLevel: 'Critique',
-          problem:
-            'Un faux positif bloquant un administrateur légitime ou un service critique provoque une indisponibilité majeure.',
-          mitigation:
-            'Garde-fous HITL sur comptes root/DB, listes d’autorisation strictes et mécanisme de rollback en un clic.',
-        },
-        {
-          id: 'ETH-04',
-          category: 'Droit & Éthique',
-          title: 'Vie Privée & Souveraineté (Loi 18-07 / RGPD)',
-          riskLevel: 'Modéré',
-          problem:
-            'L’inspection approfondie des journaux expose des identifiants personnels et comportements employés.',
-          mitigation:
-            'Pseudonymisation à la source par hachage salé, rétention minimale et inférence locale sans fuite cloud.',
+          title: 'Transparence & Auditabilité SHAP',
+          badge: 'Conformité Loi 18-07 / RGPD',
+          desc: 'Chaque score d’anomalie est décomposé en facteurs techniques vérifiables, avec pseudonymisation locale des identifiants personnels.',
         },
       ],
     },
     slide7: {
-      kicker: 'Synthèse & Perspectives • Master 1 IA',
-      title: 'Conclusion & Feuille de Route de Recherche',
+      kicker: 'Synthèse Stratégique • Trajectoire Évolutive',
+      title: 'Conclusion & Feuille de Route Stratégique',
       subtitle:
-        'L’IA ne remplace pas l’analyste de cybersécurité : elle amplifie sa capacité cognitive en comprimant le bruit opérationnel et en accélérant le confinement vérifiable.',
-      takeaways: [
+        'Face à l’industrialisation des cyberattaques assistées par l’IA, l’intégration d’une défense explicable et gouvernée devient une nécessité structurelle.',
+      timelineTitle: 'Progression stratégique en 3 horizons',
+      stages: [
         {
-          title: 'Synergie Homme-Machine',
-          body: 'La détection non supervisée capture l’inconnu tandis que l’analyste conserve l’autorité stratégique sur les décisions critiques.',
+          stage: 'Stage 01',
+          tag: 'Core Impact',
+          title: 'SOC Augmenté par l’IA',
+          desc: 'Élimination de la fatigue d’alerte (-93 % de faux positifs) et compression du temps de réponse (MTTR) de plusieurs heures à quelques millisecondes.',
+          metric: '4,5 h → 180 ms',
         },
         {
-          title: 'Explicabilité par Conception',
-          body: 'L’intégration native de SHAP réduit la fatigue d’alerte en livrant immédiatement la cause racine technique.',
+          stage: 'Stage 02',
+          tag: 'Market Imperative',
+          title: 'Combattre l’IA par l’IA',
+          desc: 'Avec l’essor des applications générées par IA et la découverte automatisée de vulnérabilités, seule une défense intelligente égale la vélocité des attaquants.',
+          metric: 'Machine-Speed Defense',
         },
         {
-          title: 'Architecture Modulaire & Portabilité',
-          body: 'Pipeline léger compatible avec l’inférence sur serveur Linux Ubuntu via télémétrie standard auth.log et eBPF.',
-        },
-      ],
-      roadmapTitle: 'Perspectives de recherche (Master 2 & Déploiement)',
-      roadmap: [
-        {
-          horizon: 'Phase T+1',
-          item: 'Apprentissage Fédéré inter-universitaire',
-          impact: 'Partage de signatures d’anomalies sans exposer les journaux bruts locaux.',
-        },
-        {
-          horizon: 'Phase T+2',
-          item: 'Sondes noyau eBPF & Corrélation Graphe',
-          impact: 'Visibilité niveau syscall avec surcharge CPU inférieure à 1,5 %.',
-        },
-        {
-          horizon: 'Phase T+3',
-          item: 'Copilote RAG pour rapports d’incidents',
-          impact: 'Génération automatique de synthèses forensiques signées (PDF/LaTeX).',
+          stage: 'Stage 03',
+          tag: 'Next Frontier',
+          title: 'SOC Agentique Autonome & Résilience Post-Quantique',
+          desc: 'Apprentissage fédéré inter-organisations, sondes noyau eBPF à faible empreinte et télémétrie signée résistante aux menaces post-quantiques.',
+          metric: 'Federated + PQC',
         },
       ],
-      ctaDashboard: 'Explorer la Console AI-SOC',
-      ctaReports: 'Module Rapports Académiques',
-      defenseBadge: 'Prêt pour Questions & Discussion du Jury',
+      ctaDashboard: 'Lancer la Démo Live (/dashboard)',
+      ctaReports: 'Module Rapports',
+      defenseBadge: 'Prêt pour Questions & Démo Jury',
     },
     soc: {
       headerTitle: 'AEGIS AI-SOC • Console Autonome de Réponse',
@@ -645,7 +645,6 @@ export const translations: Record<Language, TranslationContent> = {
       degree: 'Master 1 Artificial Intelligence',
       course: 'Course: Emerging Technologies',
       author: 'Saoula Youcef Abderrazak',
-      authorNative: 'صولة يوسف عبد الرزاق',
       presentationTitle: 'AI-Enhanced Cybersecurity Systems',
       presentationSubtitle:
         'From unsupervised behavioral anomaly detection (Autoencoders & XAI) to autonomous SOAR containment with Human-in-the-Loop governance.',
@@ -677,83 +676,82 @@ export const translations: Record<Language, TranslationContent> = {
       kicker: 'Academic Defense • Master 1 Artificial Intelligence',
       title: 'AI-Enhanced Cybersecurity Systems',
       subtitle:
-        'Engineering a next-generation Security Operations Center (SOC) combining unsupervised deep anomaly detection, SHAP explainability, and risk-tiered SOAR containment.',
+        'Engineering a next-generation Security Operations Center (SOC) combining unsupervised behavioral anomaly detection, SHAP explainability, and Human-in-the-Loop SOAR containment.',
       authorLabel: 'Presented by',
       courseLabel: 'Course Module',
       institutionLabel: 'Institution',
-      startDeckBtn: 'Start Presentation',
+      problematiqueLabel: 'Core Research Question (Problématique)',
+      problematiqueText:
+        'How can we overcome Zero-Day blindness and ~70% false-positive alert fatigue in static rule-based SOCs while preserving XAI auditability and human authority over critical containment?',
+      startDeckBtn: 'Explore Presentation',
       openSocBtn: 'Launch Live SOC Simulator',
-      pillars: [
+      archStackTitle: '3-Layer System Architecture',
+      archStackSubtitle: 'Real-time Pipeline · Ubuntu 24.04 LTS',
+      archLayers: [
         {
-          title: 'Zero-Day Detection',
-          metric: 'MSE > τ',
-          desc: 'Deep Autoencoders and Isolation Forests modeling behavioral baselines without static signatures.',
+          layer: 'L1',
+          title: 'Telemetry & Logs',
+          detail: 'Live /var/log/auth.log, auditd & eBPF kernel probes',
+          badge: '1.2 ms ingest',
         },
         {
-          title: 'Explainable AI (XAI)',
-          metric: 'SHAP φᵢ',
-          desc: 'Transparent feature-level attribution eliminating black-box mistrust inside Tier-2 SOC workflows.',
+          layer: 'L2',
+          title: 'Unsupervised AI + SHAP',
+          detail: 'Deep Autoencoder (MSE > τ) + local SHAP φᵢ attribution',
+          badge: 'τ = 0.720',
         },
         {
-          title: 'Hybrid SOAR (HITL)',
-          metric: '< 200 ms',
-          desc: 'Risk-tiered playbooks: autonomous low-blast containment paired with human approval on critical assets.',
+          layer: 'L3',
+          title: 'SOAR Containment',
+          detail: 'iptables & SIGKILL playbooks under HITL governance',
+          badge: '< 200 ms',
         },
       ],
     },
     slide2: {
-      kicker: 'Comparative Analysis • Legacy SOC Bottlenecks',
-      title: 'Evolving Threat Landscape & Alert Fatigue',
+      kicker: 'Causal Mapping • Attack Vectors → AI Countermeasures',
+      title: 'Threat Landscape & Causal AI Defense',
       subtitle:
-        'Rule-based SIEM and signature IDS/IPS architectures break down against polymorphic payloads, Living-off-the-Land (LotL) binaries, and high-velocity telemetry.',
-      modeLegacy: 'Legacy Rule-Based SOC',
-      modeAi: 'AI-Augmented SOC (AEGIS)',
-      metrics: [
+        'Static signature-based SIEM/IDS stacks collapse against unseen payloads. AEGIS directly maps each high-risk attack vector to a targeted behavioral AI countermeasure.',
+      treeAttackHeader: 'Specific Attack Vector',
+      treeFixHeader: 'AI Countermeasure & Fix',
+      causalMappings: [
         {
-          label: 'False positive rate',
-          legacyValue: '68% – 74%',
-          aiValue: '4.2%',
-          delta: '-93% analyst alert noise',
+          id: 'V-01',
+          attackTitle: 'Zero-Day Exploits (No Signatures)',
+          attackDetail:
+            'Novel or polymorphic payloads completely invisible to static SHA-256 blocklists and legacy YARA rules.',
+          fixTitle: 'Unsupervised Autoencoder (Detects behavioral deviation)',
+          fixDetail:
+            'Models nominal server behavior exclusively and surfaces structural anomalies when L(x, x̂) > τ.',
         },
         {
-          label: 'Mean Time to Detect (MTTD)',
-          legacyValue: '19.4 hours',
-          aiValue: '1.8 sec',
-          delta: 'Real-time log correlation',
+          id: 'V-02',
+          attackTitle: 'Distributed SSH Brute-Force',
+          attackDetail:
+            'Low-and-slow distributed probes that evade fixed rate thresholds and flood analysts with false alerts.',
+          fixTitle: 'Temporal Entropy Analysis (Spots bot timing & cuts 85% false positives)',
+          fixDetail:
+            'Quantifies inter-arrival packet entropy and ASN provenance graphs to isolate automated credential sprays.',
         },
         {
-          label: 'Mean Time to Respond (MTTR)',
-          legacyValue: '4.5 hours',
-          aiValue: '180 ms',
-          delta: 'Automated SOAR playbook',
-        },
-        {
-          label: 'Zero-Day recall coverage',
-          legacyValue: '~12%',
-          aiValue: '94.6%',
-          delta: 'UEBA behavioral baseline',
+          id: 'V-03',
+          attackTitle: 'Stealth Cryptojacking (Port 3333 / LotL)',
+          attackDetail:
+            'Hidden binary execution (/tmp/.sysd/xmrig) staged via legitimate tools (curl, bash) to Stratum mining pools.',
+          fixTitle: 'LSTM + SHAP Attribution (Isolates rogue process in milliseconds)',
+          fixDetail:
+            'Correlates parent-child syscall chains and delivers SHAP root-cause weights before targeted PID kill.',
         },
       ],
-      vectorsTitle: 'Primary adversarial attack vectors examined',
-      vectors: [
-        {
-          code: 'T1110',
-          name: 'SSH Brute-Force & Credential Stuffing',
-          legacyGap: 'Static rate limits are trivially evaded by low-and-slow distributed probes.',
-          aiAdvantage: 'Inter-arrival entropy analysis combined with temporal IP provenance graphs.',
-        },
-        {
-          code: 'T1496',
-          name: 'Stealth Cryptojacking (xmrig / eBPF)',
-          legacyGap: 'Renamed binaries (e.g., kworker) bypass static SHA-256 hash blocklists.',
-          aiAdvantage: 'Autoencoder trained on syscall sequences, Stratum traffic, and CPU drift.',
-        },
-        {
-          code: 'T1059',
-          name: 'Living-off-the-Land (LotL)',
-          legacyGap: 'Legitimate tools (curl, bash, systemd) trigger few isolated signature rules.',
-          aiAdvantage: 'Sequence modeling over parent-child process execution lineages.',
-        },
+      comparisonTitle: 'Operational Benchmark: Legacy Static Rules vs. AI-Driven Defense',
+      modeLegacy: 'Legacy Static Rules',
+      modeAi: 'AI-Driven Defense (AEGIS)',
+      comparisonMetrics: [
+        { label: 'False positive rate', legacyValue: '68% – 74%', aiValue: '4.2% (-93%)' },
+        { label: 'MTTD (Detection)', legacyValue: '19.4 hours', aiValue: '1.8 sec' },
+        { label: 'MTTR (Containment)', legacyValue: '4.5 hours', aiValue: '180 ms' },
+        { label: 'Zero-Day coverage', legacyValue: '~12%', aiValue: '94.6%' },
       ],
     },
     slide3: {
@@ -865,93 +863,82 @@ export const translations: Record<Language, TranslationContent> = {
       expandBtn: 'Open Standalone Console (/dashboard)',
     },
     slide6: {
-      kicker: 'Critical Evaluation • Risks, Limits & Ethics',
-      title: 'Adversarial AI, Drift & Ethical Governance',
+      kicker: 'Governance & Risk • Two-Tier Architecture',
+      title: 'Adversarial Risks & Human Governance Shield',
       subtitle:
-        'Defensive AI introduces its own attack surface. Rigorous deployment requires explicit defenses against evasion, distribution drift, and privacy leakage.',
-      challenges: [
+        'Deploying defensive AI introduces symmetric adversarial risks. Operational safety demands a unified architectural foundation of human oversight and explainable transparency.',
+      topTierLabel: 'Top Tier · Adversarial & Dual-Use Threats',
+      topRisks: [
         {
-          id: 'ADV-01',
-          category: 'AI Security',
+          id: 'RISK-01',
+          category: 'ML Attack Surface',
           title: 'Adversarial Evasion & Data Poisoning',
           riskLevel: 'Critical',
-          problem:
-            'Attackers craft low-entropy padding or poison baseline logs to shift the Autoencoder decision boundary and hide cryptojacking.',
-          mitigation:
-            'Adversarial training (PGD), multi-model ensembles, and integrity-verified training log pipelines.',
+          threat:
+            'Attackers craft low-entropy padding or poison baseline logs to shift the Autoencoder boundary τ and evade detection.',
+          defense:
+            'Adversarial training (PGD), PSI concept-drift monitoring, and cryptographically verified nominal training sets.',
         },
         {
-          id: 'DRF-02',
-          category: 'ML Reliability',
-          title: 'Concept Drift & Infrastructure Churn',
+          id: 'RISK-02',
+          category: 'Offensive Asymmetry',
+          title: 'Offensive AI Weaponization (Dual-Use)',
           riskLevel: 'High',
-          problem:
-            'Routine OS patches or workload shifts alter nominal distributions, inflating false positives around threshold τ.',
-          mitigation:
-            'Continuous PSI (Population Stability Index) drift monitoring with gated incremental retraining.',
+          threat:
+            'Threat actors leverage LLMs and autonomous agents for rapid vulnerability discovery and polymorphic payload synthesis.',
+          defense:
+            'Syntax-agnostic behavioral detection and multi-model ensembles correlating kernel syscalls with network flows.',
+        },
+      ],
+      foundationLabel: 'Foundation Tier · The Governance Shield',
+      foundationTitle: 'Human-in-the-Loop Oversight & SHAP Transparency',
+      foundationSubtitle:
+        'AI dramatically reduces analyst workload and alert fatigue without ever replacing human strategic judgment.',
+      foundationPillars: [
+        {
+          title: 'Human-in-the-Loop Oversight (HITL)',
+          badge: 'Zero Self-DoS',
+          desc: 'High-blast-radius containment (critical node isolation, root revocation) requires explicit operator approval with one-click rollback.',
         },
         {
-          id: 'OPS-03',
-          category: 'Operational Safety',
-          title: 'False Containment Risk (Self-DoS)',
-          riskLevel: 'Critical',
-          problem:
-            'Blocking a legitimate admin IP or core daemon under a false positive can cause severe service downtime.',
-          mitigation:
-            'Mandatory HITL gates for privileged assets, strict allowlists, and one-click playbook rollback.',
-        },
-        {
-          id: 'ETH-04',
-          category: 'Law & Ethics',
-          title: 'Privacy & Sovereignty (Law 18-07 / GDPR)',
-          riskLevel: 'Moderate',
-          problem:
-            'Deep log analytics expose personally identifiable usernames, IP histories, and operator behavior.',
-          mitigation:
-            'Edge salted-hash pseudonymization, strict retention bounds, and on-premise local inference.',
+          title: 'SHAP Transparency & Privacy Compliance',
+          badge: 'Law 18-07 / GDPR',
+          desc: 'Every anomaly score exposes verifiable mathematical attributions alongside edge pseudonymization of user identifiers.',
         },
       ],
     },
     slide7: {
-      kicker: 'Synthesis & Outlook • Master 1 AI',
-      title: 'Conclusion & Future Research Roadmap',
+      kicker: 'Strategic Synthesis • Horizon Timeline',
+      title: 'Conclusion & Ascending Strategic Roadmap',
       subtitle:
-        'AI does not replace the cybersecurity analyst—it amplifies human judgment by compressing telemetry noise into verifiable, explainable containment actions.',
-      takeaways: [
+        'As AI-accelerated software and automated offensive tooling proliferate, explainable and human-governed AI defense becomes a foundational necessity.',
+      timelineTitle: '3-Stage Strategic Progression',
+      stages: [
         {
-          title: 'Human-AI Synergy',
-          body: 'Unsupervised ML surfaces unknown threats in milliseconds while operators retain strategic control over high-impact containment.',
+          stage: 'Stage 01',
+          tag: 'Core Impact',
+          title: 'AI-Augmented SOC',
+          desc: 'Eliminating alert fatigue (-93% false positives) and compressing incident response time (MTTR) from hours to milliseconds.',
+          metric: '4.5 h → 180 ms',
         },
         {
-          title: 'Explainability by Design',
-          body: 'Native SHAP attribution eliminates alert ambiguity by surfacing exact root-cause indicators alongside every score.',
+          stage: 'Stage 02',
+          tag: 'Market Imperative',
+          title: 'Fighting AI with AI',
+          desc: 'With the surge of AI-built applications and AI-powered vulnerability discovery, intelligent defense is mandatory to match attacker speed.',
+          metric: 'Machine-Speed Defense',
         },
         {
-          title: 'Lightweight Modular Stack',
-          body: 'Designed for practical edge inference over standard Linux auth.log, auditd, and kernel eBPF telemetry.',
-        },
-      ],
-      roadmapTitle: 'Research trajectory (Master 2 & Production)',
-      roadmap: [
-        {
-          horizon: 'Phase T+1',
-          item: 'Cross-Campus Federated Threat Learning',
-          impact: 'Share anomaly weights across institutions without exposing raw private logs.',
-        },
-        {
-          horizon: 'Phase T+2',
-          item: 'eBPF Kernel Probes & Graph Correlation',
-          impact: 'Syscall-level provenance tracking with under 1.5% CPU overhead.',
-        },
-        {
-          horizon: 'Phase T+3',
-          item: 'RAG Incident Forensics Copilot',
-          impact: 'Automated generation of cryptographically signed PDF/LaTeX audit reports.',
+          stage: 'Stage 03',
+          tag: 'Next Frontier',
+          title: 'Autonomous Agentic SOC & Post-Quantum Resilience',
+          desc: 'Cross-campus federated threat learning, low-overhead eBPF kernel probes, and post-quantum signed forensic telemetry.',
+          metric: 'Federated + PQC',
         },
       ],
-      ctaDashboard: 'Open Standalone AI-SOC',
-      ctaReports: 'Academic Reports Module',
-      defenseBadge: 'Ready for Jury Questions & Discussion',
+      ctaDashboard: 'Launch Live Q&A Demo (/dashboard)',
+      ctaReports: 'Academic Reports',
+      defenseBadge: 'Ready for Jury Questions & Live Demo',
     },
     soc: {
       headerTitle: 'AEGIS AI-SOC • Autonomous Response Console',
@@ -1060,7 +1047,6 @@ export const translations: Record<Language, TranslationContent> = {
       degree: 'ماستر 1 ذكاء اصطناعي',
       course: 'المقياس: التكنولوجيات الناشئة',
       author: 'صولة يوسف عبد الرزاق',
-      authorNative: 'Saoula Youcef Abderrazak',
       presentationTitle: 'أنظمة الأمن السيبراني المعززة بالذكاء الاصطناعي',
       presentationSubtitle:
         'من الكشف السلوكي غير الخاضع للإشراف (Autoencoders و XAI) إلى الاستجابة المؤتمتة SOAR مع الرقابة البشرية.',
@@ -1092,83 +1078,82 @@ export const translations: Record<Language, TranslationContent> = {
       kicker: 'عرض أكاديمي • ماستر 1 ذكاء اصطناعي',
       title: 'أنظمة الأمن السيبراني المعززة بالذكاء الاصطناعي',
       subtitle:
-        'تصميم مركز عمليات أمني (SOC) من الجيل الجديد يدمج التعلم العميق غير الخاضع للإشراف، والذكاء الاصطناعي القابل للتفسير (SHAP)، والاحتواء الذكي SOAR.',
+        'تصميم مركز عمليات أمني (SOC) يجمع بين الكشف السلوكي غير الخاضع للإشراف، والذكاء القابل للتفسير (SHAP)، والاحتواء المؤتمت SOAR تحت الرقابة البشرية.',
       authorLabel: 'إعداد الطالب',
-      courseLabel: 'المقياس الدراسي',
+      courseLabel: 'المقياس',
       institutionLabel: 'المؤسسة الجامعية',
+      problematiqueLabel: 'إشكالية البحث',
+      problematiqueText:
+        'كيف يمكن تجاوز العمى تجاه هجمات اليوم الصفر (Zero-Day) وإرهاق الإنذارات الكاذبة (≈ 70%) في الأنظمة التقليدية، مع ضمان شفافية التفسير XAI والسيادة البشرية على قرارات العزل؟',
       startDeckBtn: 'استعراض البحث',
       openSocBtn: 'تشغيل محاكي SOC',
-      pillars: [
+      archStackTitle: 'معمارية النظام من 3 طبقات',
+      archStackSubtitle: 'معالجة لحظية · Ubuntu 24.04 LTS',
+      archLayers: [
         {
-          title: 'كشف هجمات اليوم الصفر',
-          metric: 'MSE > τ',
-          desc: 'شبكات الترميز التلقائي (Autoencoders) وغابات العزل لنمذجة السلوك الطبيعي دون تواقيع مسبقة.',
+          layer: 'L1',
+          title: 'Telemetry & Logs',
+          detail: 'تدفق /var/log/auth.log و auditd ومجسات النواة eBPF',
+          badge: '1.2 ms ingest',
         },
         {
-          title: 'الذكاء القابل للتفسير (XAI)',
-          metric: 'SHAP φᵢ',
-          desc: 'تفكيك أوزان الخصائص بشفافية لإزالة غموض الصندوق الأسود أمام محلل الأمن السيبراني.',
+          layer: 'L2',
+          title: 'Unsupervised AI + SHAP',
+          detail: 'شبكة Autoencoder (MSE > τ) + تفسير الأوزان SHAP φᵢ',
+          badge: 'τ = 0.720',
         },
         {
-          title: 'استجابة هجينة (HITL)',
-          metric: '< 200 ms',
-          desc: 'بروتوكولات احتواء متدرجة المخاطر: عزل تلقائي فوري مع بوابة موافقة بشرية للأصول الحساسة.',
+          layer: 'L3',
+          title: 'SOAR Containment',
+          detail: 'بروتوكولات iptables و SIGKILL ضمن حوكمة HITL',
+          badge: '< 200 ms',
         },
       ],
     },
     slide2: {
-      kicker: 'تحليل مقارن • قصور الأنظمة التقليدية',
-      title: 'تطور التهديدات السيبرانية وإرهاق التنبيهات',
+      kicker: 'تحليل سببي • نواقل الهجوم ← الحل الذكي',
+      title: 'مشهد التهديدات والرد السلوكي بالذكاء الاصطناعي',
       subtitle:
-        'تعجز أنظمة SIEM و IDS المعتمدة على القواعد الثابتة أمام البرمجيات الخبيثة متعددة الأشكال وهجمات Living-off-the-Land وتدفق السجلات الهائل.',
-      modeLegacy: 'SOC تقليدي (قواعد وتواقيع)',
-      modeAi: 'SOC معزز بالذكاء الاصطناعي (AEGIS)',
-      metrics: [
+        'تنهار الأنظمة التقليدية المعتمدة على التواقيع أمام الهجمات غير المعروفة؛ حيث يربط AEGIS كل ناقل هجوم بآلية كشف وعزل ذكية مخصصة.',
+      treeAttackHeader: 'ناقل الهجوم الحرج',
+      treeFixHeader: 'المعالجة والرد بالذكاء الاصطناعي',
+      causalMappings: [
         {
-          label: 'معدل الإنذارات الكاذبة',
-          legacyValue: '68% – 74%',
-          aiValue: '4.2%',
-          delta: 'خفض الضوضاء بنسبة 93%',
+          id: 'V-01',
+          attackTitle: 'Zero-Day Exploits (No Signatures)',
+          attackDetail:
+            'ثغرات وحمولات مستحدثة أو متعددة الأشكال غير مرئية تماماً لقوائم بصمات SHA-256 وقواعد YARA.',
+          fixTitle: 'Unsupervised Autoencoder (Detects behavioral deviation)',
+          fixDetail:
+            'يتعلم السلوك الطبيعي للخادم فقط ويرصد أي انحراف هيكلي فورياً عبر المعادلة L(x, x̂) > τ.',
         },
         {
-          label: 'متوسط زمن الكشف (MTTD)',
-          legacyValue: '19.4 ساعة',
-          aiValue: '1.8 ثانية',
-          delta: 'ربط لحظي للسجلات',
+          id: 'V-02',
+          attackTitle: 'Distributed SSH Brute-Force',
+          attackDetail:
+            'هجمات بطيئة وموزعة تتجاوز العتبات الثابتة وتُغرق المحللين بالإنذارات الكاذبة.',
+          fixTitle: 'Temporal Entropy Analysis (Spots bot timing & cuts 85% false positives)',
+          fixDetail:
+            'قياس الإنتروبيا الزمنية بين المحاولات وربطها بمخطط المصادر لفرز الأتمتة الخبيثة بدقة.',
         },
         {
-          label: 'متوسط زمن الاستجابة (MTTR)',
-          legacyValue: '4.5 ساعة',
-          aiValue: '180 مللي ثانية',
-          delta: 'تنفيذ آلي عبر SOAR',
-        },
-        {
-          label: 'تغطية هجمات Zero-Day',
-          legacyValue: '~12%',
-          aiValue: '94.6%',
-          delta: 'تحليل سلوكي UEBA',
+          id: 'V-03',
+          attackTitle: 'Stealth Cryptojacking (Port 3333 / LotL)',
+          attackDetail:
+            'تشغيل خفي لبرمجية التعدين (/tmp/.sysd/xmrig) عبر أدوات نظام شرعية والاتصال بمجمع Stratum.',
+          fixTitle: 'LSTM + SHAP Attribution (Isolates rogue process in milliseconds)',
+          fixDetail:
+            'تتبع تسلسل العمليات الأب-الابن وتقديم تفسير SHAP قبل إنهاء العملية الخبيثة خلال أجزاء من الثانية.',
         },
       ],
-      vectorsTitle: 'أبرز نواقل الهجوم المدروسة',
-      vectors: [
-        {
-          code: 'T1110',
-          name: 'كسر كلمات مرور SSH بالقوة الغاشمة',
-          legacyGap: 'تتجاوز الهجمات البطيئة الموزعة حدود العتبات الزمنية الثابتة بسهولة.',
-          aiAdvantage: 'رصد عبر الإنتروبيا الزمنية بين المحاولات ورسم بياني لمصادر العناوين.',
-        },
-        {
-          code: 'T1496',
-          name: 'التعدين الخفي للعملات (xmrig / eBPF)',
-          legacyGap: 'إعادة تسمية الملف التنفيذي (مثل kworker) يتخطى قوائم بصمات SHA-256.',
-          aiAdvantage: 'شبكة Autoencoder تراقب تسلسل نداءات النظام وانحراف المعالج واتصالات Stratum.',
-        },
-        {
-          code: 'T1059',
-          name: 'استغلال أدوات النظام (LotL)',
-          legacyGap: 'استخدام أدوات شرعية مثل curl و bash لا يولد إنذارات منفردة عالية الخطورة.',
-          aiAdvantage: 'نماذج تسلسلية تتبع شجرة العمليات الأب-الابن وسياق التنفيذ.',
-        },
+      comparisonTitle: 'مقارنة تشغيلية: القواعد الثابتة مقابل الدفاع المعزز بالذكاء الاصطناعي',
+      modeLegacy: 'القواعد الثابتة (Legacy SOC)',
+      modeAi: 'الدفاع الذكي (AEGIS AI-SOC)',
+      comparisonMetrics: [
+        { label: 'الإنذارات الكاذبة', legacyValue: '68% – 74%', aiValue: '4.2% (-93%)' },
+        { label: 'متوسط زمن الكشف (MTTD)', legacyValue: '19.4 ساعة', aiValue: '1.8 ثانية' },
+        { label: 'متوسط زمن العزل (MTTR)', legacyValue: '4.5 ساعة', aiValue: '180 ms' },
+        { label: 'تغطية Zero-Day', legacyValue: '~12%', aiValue: '94.6%' },
       ],
     },
     slide3: {
@@ -1280,93 +1265,82 @@ export const translations: Record<Language, TranslationContent> = {
       expandBtn: 'فتح المنصة المستقلة (/dashboard)',
     },
     slide6: {
-      kicker: 'التقييم النقدي • المخاطر والحدود والأخلاقيات',
-      title: 'الهجمات العدائية، انحراف البيانات والأخلاقيات',
+      kicker: 'الحوكمة والمخاطر • معمارية ثنائية المستويات',
+      title: 'التحديات العدائية ودرع الحوكمة البشرية',
       subtitle:
-        'تصبح أنظمة الذكاء الاصطناعي الدفاعية نفسها هدفاً للمهاجمين، مما يفرض التحصين ضد التهرب العدائي وانجراف التوزيع وحماية الخصوصية.',
-      challenges: [
+        'يفتح توظيف الذكاء الاصطناعي الدفاعي سطح هجوم متماثلاً. لذا ترتكز السلامة التشغيلية على قاعدة معمارية موحدة تجمع بين الرقابة البشرية والشفافية.',
+      topTierLabel: 'المستوى العلوي · المخاطر العدائية والاستخدام المزدوج',
+      topRisks: [
         {
-          id: 'ADV-01',
-          category: 'أمن الذكاء الاصطناعي',
-          title: 'الهجمات العدائية وتسميم البيانات',
+          id: 'RISK-01',
+          category: 'أمن نماذج التعلم',
+          title: 'التهرب العدائي وتسميم البيانات',
           riskLevel: 'حرج',
-          problem:
-            'يحاول المهاجمون التلاعب بتوقيت الحزم أو تسميم بيانات التدريب لتغيير عتبة الكشف وإخفاء نشاط التعدين.',
-          mitigation:
-            'التدريب العدائي (PGD)، استخدام نماذج مجمعة، والتحقق من سلامة سجلات التدريب.',
+          threat:
+            'يحاول المهاجمون حقن تشويش محسوب في التوقيت أو تسميم بيانات التدريب لتغيير عتبة الكشف τ.',
+          defense:
+            'التدريب العدائي (PGD)، ومراقبة انحراف التوزيع (PSI)، والتحقق التشفيري من سجلات الأساس.',
         },
         {
-          id: 'DRF-02',
-          category: 'موثوقية النماذج',
-          title: 'انجراف المفهوم (Concept Drift)',
+          id: 'RISK-02',
+          category: 'عدم التماثل الهجومي',
+          title: 'تسليح الذكاء الاصطناعي الهجومي (Dual-Use)',
           riskLevel: 'عالٍ',
-          problem:
-            'تؤدي تحديثات النظام الدورية إلى تغيير السلوك الطبيعي، مما يرفع الإنذارات الكاذبة حول العتبة τ.',
-          mitigation:
-            'مراقبة مؤشر استقرار السكان (PSI) وإعادة التدريب التدريجي المضبوط.',
+          threat:
+            'يستخدم المهاجمون النماذج اللغوية والوكلاء الذكيين لاكتشاف الثغرات وتوليد برمجيات خبيثة متغيرة آلياً.',
+          defense:
+            'كشف سلوكي مستقل عن البصمة النصية ونماذج مجمعة تربط نداءات النواة بتدفقات الشبكة.',
+        },
+      ],
+      foundationLabel: 'القاعدة التأسيسية · درع الحوكمة',
+      foundationTitle: 'إشراف الإنسان في الحلقة (HITL) وشفافية SHAP',
+      foundationSubtitle:
+        'يقلص الذكاء الاصطناعي عبء العمل وإرهاق التنبيهات عن المحلل دون أن يحل محل الحكم البشري الاستراتيجي.',
+      foundationPillars: [
+        {
+          title: 'الرقابة البشرية في الحلقة (HITL)',
+          badge: 'منع التعطيل الذاتي',
+          desc: 'أي إجراء واسع التأثير (عزل خادم حرج أو تعطيل حساب امتيازات) يتطلب مصادقة المحلل مع إمكانية التراجع الفوري.',
         },
         {
-          id: 'OPS-03',
-          category: 'السلامة التشغيلية',
-          title: 'مخاطر الاحتواء الخاطئ (Self-DoS)',
-          riskLevel: 'حرج',
-          problem:
-            'قد يؤدي خطأ في التصنيف إلى حظر مدير نظام شرعي أو إيقاف خدمة حيوية في الإنتاج.',
-          mitigation:
-            'بوابات HITL الإلزامية للحسابات الحساسة، قوائم السماح، وإمكانية التراجع الفوري.',
-        },
-        {
-          id: 'ETH-04',
-          category: 'القانون والخصوصية',
-          title: 'حماية المعطيات (القانون 18-07 / GDPR)',
-          riskLevel: 'متوسط',
-          problem:
-            'يكشف التحليل المعمق للسجلات عن هويات المستخدمين وسلوكهم التشغيلي.',
-          mitigation:
-            'تعمية المعرفات عند المصدر، تقليص مدة الاحتفاظ، والاستدلال المحلي دون تسريب سحابي.',
+          title: 'شفافية SHAP والامتثال للخصوصية',
+          badge: 'القانون 18-07 / GDPR',
+          desc: 'كل درجة شذوذ مرفقة بتفكيك رياضي واضح للمؤشرات، مع تعمية معرفات المستخدمين محلياً دون تسريب سحابي.',
         },
       ],
     },
     slide7: {
-      kicker: 'الخلاصة والآفاق • ماستر 1 ذكاء اصطناعي',
-      title: 'النتائج وخارطة طريق البحث المستقبلي',
+      kicker: 'الخلاصة الاستراتيجية • خط التطور الزمني',
+      title: 'الخاتمة وخارطة الطريق الاستراتيجية',
       subtitle:
-        'لا يستبدل الذكاء الاصطناعي محلل الأمن السيبراني، بل يضاعف قدرته التحليلية عبر تحويل ضجيج السجلات إلى قرارات احتواء قابلة للتفسير.',
-      takeaways: [
+        'مع التسارع الهائل في التطبيقات المبنية بالذكاء الاصطناعي واكتشاف الثغرات آلياً، يصبح الدفاع الذكي القابل للتفسير ضرورة حتمية.',
+      timelineTitle: 'مسار التطور الاستراتيجي عبر 3 مراحل',
+      stages: [
         {
-          title: 'التكامل بين الإنسان والآلة',
-          body: 'يكتشف التعلم غير الخاضع للإشراف التهديدات غير المعروفة بينما يحتفظ المحلل بالقرار الاستراتيجي.',
+          stage: 'Stage 01',
+          tag: 'الأثر الجوهري',
+          title: 'مركز عمليات أمني معزز بالذكاء (AI-Augmented SOC)',
+          desc: 'القضاء على إرهاق التنبيهات (-93% إنذارات كاذبة) وتقليص زمن الاستجابة (MTTR) من ساعات إلى أجزاء من الثانية.',
+          metric: '4.5 h → 180 ms',
         },
         {
-          title: 'الشفافية بالتصميم',
-          body: 'تدمج أوزان SHAP التفسير التقني مباشرة مع كل إنذار لتسريع التحقق وتقليص الإرهاق.',
+          stage: 'Stage 02',
+          tag: 'حتمية السوق',
+          title: 'مواجهة الذكاء الاصطناعي بالذكاء الاصطناعي',
+          desc: 'مع طفرة البرمجيات المولدة بالذكاء الاصطناعي واكتشاف الثغرات آلياً، لا يمكن مجاراة سرعة المهاجمين إلا بدفاع ذكي مماثل.',
+          metric: 'Machine-Speed Defense',
         },
         {
-          title: 'بنية معيارية خفيفة',
-          body: 'قابلة للتشغيل الفعلي على خوادم لينكس عبر سجلات auth.log القياسية ومجسات eBPF.',
-        },
-      ],
-      roadmapTitle: 'آفاق البحث (ماستر 2 والتطبيق الميداني)',
-      roadmap: [
-        {
-          horizon: 'المرحلة T+1',
-          item: 'التعلم الفيدرالي بين الجامعات',
-          impact: 'مشاركة أوزان الكشف دون تبادل السجلات الحساسة الخام.',
-        },
-        {
-          horizon: 'المرحلة T+2',
-          item: 'مجسات النواة eBPF والربط البياني',
-          impact: 'تتبع نداءات النظام باستهلاك معالج أقل من 1.5%.',
-        },
-        {
-          horizon: 'المرحلة T+3',
-          item: 'مساعد RAG للتقارير الجنائية',
-          impact: 'توليد تقارير حوادث موقعة رقمياً بصيغ PDF و LaTeX.',
+          stage: 'Stage 03',
+          tag: 'الأفق القادم',
+          title: 'SOC الوكيل المستقل والصمود ما بعد الكمّي',
+          desc: 'تعلم فيدرالي آمن بين المؤسسات، مجسات نواة eBPF خفيفة الوزن، وتدقيق جنائي مقاوم للحوسبة الكمومية.',
+          metric: 'Federated + PQC',
         },
       ],
-      ctaDashboard: 'استكشاف منصة AI-SOC',
-      ctaReports: 'وحدة التقارير الأكاديمية',
-      defenseBadge: 'جاهز لمناقشة وأسئلة اللجنة العلمية',
+      ctaDashboard: 'تشغيل العرض التفاعلي (/dashboard)',
+      ctaReports: 'وحدة التقارير',
+      defenseBadge: 'جاهز لمناقشة اللجنة والعرض المباشر',
     },
     soc: {
       headerTitle: 'AEGIS AI-SOC • منصة الاستجابة الذكية المستقلة',
