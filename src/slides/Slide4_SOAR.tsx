@@ -61,7 +61,7 @@ export function Slide4_SOAR() {
               {t.slide4.policyTitle}
             </h3>
             <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              SOAR Governance Matrix
+              {t.slide4.policyBadge}
             </span>
           </div>
 

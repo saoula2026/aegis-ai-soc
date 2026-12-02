@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Award, FileText, Terminal } from 'lucide-react';
+import { ArrowRight, Award, FileText, Terminal } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export function Slide7_Conclusion() {
-  const { t, dir } = useApp();
-  const ForwardArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
+  const { t } = useApp();
 
   return (
     <div className="mx-auto flex h-full w-full max-w-[1340px] flex-col justify-center gap-6 px-4 py-6 sm:px-8">
@@ -73,7 +72,7 @@ export function Slide7_Conclusion() {
                     </div>
 
                     {idx < 2 && (
-                      <ForwardArrow className="hidden lg:block h-4 w-4 text-sky-500/70 shrink-0" />
+                      <ArrowRight className="hidden lg:block h-4 w-4 text-sky-500/70 shrink-0 rtl:rotate-180" />
                     )}
                   </div>
 
@@ -88,7 +87,7 @@ export function Slide7_Conclusion() {
 
                   <div className="border-t border-slate-200/70 dark:border-slate-800 pt-2.5 flex items-center justify-between">
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Horizon {idx + 1}/3
+                      {t.slide7.horizonLabel} {idx + 1}/3
                     </span>
                     <span
                       dir="ltr"

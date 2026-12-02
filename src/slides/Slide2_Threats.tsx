@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { AlertTriangle, ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export function Slide2_Threats() {
   const { t, dir } = useApp();
   const [activeRow, setActiveRow] = useState<number>(0);
-  const FlowArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
   return (
     <div className="mx-auto flex h-full w-full max-w-[1340px] flex-col justify-center gap-5 px-4 py-5 sm:px-8">
@@ -96,7 +95,7 @@ export function Slide2_Threats() {
                       className="hidden lg:block absolute h-2 w-2 rounded-full bg-sky-500 shadow-sm"
                     />
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-sky-600 dark:text-sky-400 shadow-sm z-10">
-                      <FlowArrow className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                     </span>
                   </div>
                 </div>
