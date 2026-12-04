@@ -304,7 +304,7 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
   }, []);
 
   const handleInjectAttackSpike = useCallback(() => {
-    triggerScenario('ssh_cryptojack');
+    triggerScenario('ssh_polymorphic');
   }, [triggerScenario]);
 
   useEffect(() => {
@@ -349,7 +349,7 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
     (selectedProbe ? selectedProbe.status === 'ACTIVE THREAT' : activeThreatsCount > 0);
 
   const scenarios: { id: AttackScenarioId; label: string }[] = [
-    { id: 'ssh_cryptojack', label: t.soc.controls.scenarios.ssh_cryptojack },
+    { id: 'ssh_polymorphic', label: t.soc.controls.scenarios.ssh_polymorphic },
     { id: 'dns_c2', label: t.soc.controls.scenarios.dns_c2 },
     { id: 'priv_esc', label: t.soc.controls.scenarios.priv_esc },
   ];

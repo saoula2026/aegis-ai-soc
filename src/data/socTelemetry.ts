@@ -17,7 +17,7 @@ export type ProbeStatus =
 
 export type ProbeSeverity = 'critical' | 'high' | 'medium' | 'low';
 
-export type AttackScenarioId = 'ssh_cryptojack' | 'dns_c2' | 'priv_esc';
+export type AttackScenarioId = 'ssh_polymorphic' | 'dns_c2' | 'priv_esc';
 
 export type HitlTier = 'hitl_mandatory' | 'soar_auto_eligible';
 
@@ -237,31 +237,31 @@ export const INITIAL_PROBES: SecurityProbe[] = [
     id: 'PRB-07',
     domain: 'network',
     name: {
-      fr: 'Minage Stratum Port 3333',
-      en: 'Port 3333 Stratum Mining',
-      ar: 'تعدين Stratum عبر المنفذ 3333',
+      fr: 'Canal C2 Chiffré (:8443)',
+      en: 'Encrypted C2 Egress (:8443)',
+      ar: 'قناة تحكم مشفرة C2 (:8443)',
     },
-    target: 'egress:194.169.175.88:3333',
+    target: 'egress:194.169.175.88:8443',
     score: 0.97,
     status: 'ACTIVE THREAT',
     latencyMs: 4.1,
-    mitre: 'T1496',
+    mitre: 'T1071.001',
     shapFeatures: [
-      { feature: 'outbound_stratum_port', value: ':3333', weight: 0.44 },
-      { feature: 'json_rpc_mining_submit', value: 'detected', weight: 0.31 },
-      { feature: 'cpu_nice_drift', value: '98.4%', weight: 0.19 },
+      { feature: 'outbound_c2_tls_beacon', value: ':8443', weight: 0.44 },
+      { feature: 'ja4_untrusted_c2_fp', value: 'anomalous', weight: 0.31 },
+      { feature: 'polymorphic_elf_entropy', value: '7.84 bits/B', weight: 0.19 },
     ],
     reasoning: {
-      fr: 'Flux TCP sortant persistant vers pool Stratum (:3333) avec trames mining.submit.',
-      en: 'Persistent outbound TCP socket to Stratum mining pool (:3333) carrying mining.submit frames.',
-      ar: 'اتصال TCP صادر مستمر نحو مجمع تعدين عبر المنفذ 3333 يحمل حزم mining.submit.',
+      fr: 'Flux TCP chiffré persistant vers hôte C2 externe (:8443) avec empreinte TLS atypique.',
+      en: 'Persistent encrypted outbound TCP channel to external C2 host (:8443) with anomalous TLS fingerprint.',
+      ar: 'اتصال TCP مشفر مستمر نحو خادم تحكم خارجي (:8443) ببصمة TLS شاذة.',
     },
     playbook: {
       command:
-        'iptables -I OUTPUT -d 194.169.175.88 -p tcp --dport 3333 -j DROP && kill -9 48219',
+        'iptables -I OUTPUT -d 194.169.175.88 -p tcp --dport 8443 -j DROP && kill -9 48219',
       targetIp: '194.169.175.88',
       targetPid: '48219',
-      targetBinary: '/tmp/.sysd/xmrig',
+      targetBinary: '/tmp/.sysd/poly_agent',
     },
   },
   {
@@ -413,9 +413,9 @@ export const INITIAL_PROBES: SecurityProbe[] = [
     id: 'PRB-14',
     domain: 'process',
     name: {
-      fr: 'Masquage Binaire xmrig',
-      en: 'xmrig Binary Masking',
-      ar: 'تمويه الملف التنفيذي xmrig',
+      fr: 'Masquage Binaire Polymorphe',
+      en: 'Polymorphic Binary Masquerading',
+      ar: 'تمويه الملف التنفيذي متعدد الأشكال',
     },
     target: 'pid-48219:comm=kworker',
     score: 0.96,
@@ -423,49 +423,49 @@ export const INITIAL_PROBES: SecurityProbe[] = [
     latencyMs: 7.4,
     mitre: 'T1036.005',
     shapFeatures: [
-      { feature: 'argv0_comm_mismatch', value: 'xmrig!=kworker', weight: 0.41 },
+      { feature: 'argv0_comm_mismatch', value: 'poly_agent!=kworker', weight: 0.41 },
       { feature: 'syscall_entropy_shift', value: '3.92σ', weight: 0.29 },
-      { feature: 'cpu_saturation_nice19', value: '98.4%', weight: 0.22 },
+      { feature: 'polymorphic_elf_entropy', value: '7.84 bits/B', weight: 0.22 },
     ],
     reasoning: {
-      fr: 'Discordance entre le nom de processus affiché (kworker) et le binaire ELF réel (/tmp/.sysd/xmrig).',
-      en: 'Process masquerading detected: comm spoofed as kworker while backing ELF maps to xmrig.',
-      ar: 'رصد تمويه عملية: انتحال اسم نواة kworker بينما الملف الفعلي هو أداة التعدين xmrig.',
+      fr: 'Discordance entre le nom affiché (kworker) et le binaire polymorphe réel (/tmp/.sysd/poly_agent).',
+      en: 'Process masquerading detected: comm spoofed as kworker while backing ELF maps to polymorphic agent.',
+      ar: 'رصد تمويه عملية: انتحال اسم نواة kworker بينما الملف الفعلي هو حمولة متعددة الأشكال.',
     },
     playbook: {
-      command: 'kill -9 48219 && rm -f /tmp/.sysd/xmrig',
+      command: 'kill -9 48219 && rm -f /tmp/.sysd/poly_agent',
       targetIp: '185.220.101.47',
       targetPid: '48219',
-      targetBinary: '/tmp/.sysd/xmrig',
+      targetBinary: '/tmp/.sysd/poly_agent',
     },
   },
   {
     id: 'PRB-15',
     domain: 'process',
     name: {
-      fr: 'Dépôt Exécutable dans /tmp',
-      en: '/tmp Executable Drop',
-      ar: 'زرع ملف تنفيذي في /tmp',
+      fr: 'Dépôt Zero-Day dans /tmp',
+      en: '/tmp Zero-Day Payload Drop',
+      ar: 'زرع حمولة Zero-Day في /tmp',
     },
-    target: '/tmp/.sysd/xmrig',
+    target: '/tmp/.sysd/poly_agent',
     score: 0.89,
     status: 'ACTIVE THREAT',
     latencyMs: 5.0,
-    mitre: 'T1105',
+    mitre: 'T1027',
     shapFeatures: [
       { feature: 'exec_from_tmp_hidden', value: '/tmp/.sysd/', weight: 0.39 },
       { feature: 'elf_chmod_x_velocity', value: '+x in 0.4s', weight: 0.26 },
     ],
     reasoning: {
-      fr: 'Création et exécution immédiate d’un binaire ELF dans un répertoire caché sous /tmp.',
-      en: 'ELF binary written to hidden /tmp/.sysd directory and marked executable immediately.',
-      ar: 'إنشاء ملف تنفيذي ELF داخل مجلد مخفي في /tmp وتشغيله فوراً.',
+      fr: 'Création et exécution immédiate d’un binaire obfusqué sans signature dans /tmp/.sysd.',
+      en: 'Zero-signature obfuscated ELF binary written to hidden /tmp/.sysd directory and executed immediately.',
+      ar: 'إنشاء ملف تنفيذي مموّه دون توقيع مسبق داخل مجلد مخفي في /tmp وتشغيله فوراً.',
     },
     playbook: {
       command: 'rm -rf /tmp/.sysd && mount -o remount,noexec /tmp',
       targetIp: '127.0.0.1',
       targetPid: '48219',
-      targetBinary: '/tmp/.sysd/xmrig',
+      targetBinary: '/tmp/.sysd/poly_agent',
     },
   },
   {
@@ -941,13 +941,13 @@ export const INITIAL_PROBES: SecurityProbe[] = [
 ];
 
 export const SCENARIO_TARGET_PROBES: Record<AttackScenarioId, string[]> = {
-  ssh_cryptojack: ['PRB-01', 'PRB-07', 'PRB-13', 'PRB-14', 'PRB-15'],
+  ssh_polymorphic: ['PRB-01', 'PRB-07', 'PRB-13', 'PRB-14', 'PRB-15'],
   dns_c2: ['PRB-09', 'PRB-10', 'PRB-12', 'PRB-17', 'PRB-33', 'PRB-35'],
   priv_esc: ['PRB-03', 'PRB-16', 'PRB-19', 'PRB-20', 'PRB-21', 'PRB-24', 'PRB-31', 'PRB-36'],
 };
 
 export const SCENARIO_STREAM_LOGS: Record<AttackScenarioId, LogEvent[]> = {
-  ssh_cryptojack: [
+  ssh_polymorphic: [
     {
       id: 'sc-ssh-1',
       timestamp: '08:15:01',
@@ -968,10 +968,10 @@ export const SCENARIO_STREAM_LOGS: Record<AttackScenarioId, LogEvent[]> = {
       source: 'auditd',
       severity: 'critical',
       rawLog:
-        'type=EXECVE msg=audit(1733127303.118:1042): a0="/tmp/.sysd/xmrig" a1="-o" a2="pool.minexmr.com:3333" [PRB-07/PRB-14]',
+        'type=EXECVE msg=audit(1733127303.118:1042): a0="/tmp/.sysd/poly_agent" a1="--obfuscate=aes" a2="--c2=194.169.175.88:8443" [PRB-07/PRB-14]',
       anomalyScore: 0.97,
       stage: 'critical',
-      mitreTags: ['T1496 · Cryptojacking', 'PRB-07', 'PRB-14'],
+      mitreTags: ['T1027 · Polymorphic Zero-Day', 'PRB-07', 'PRB-14'],
       shapFeatures: INITIAL_PROBES[6].shapFeatures,
       reasoning: INITIAL_PROBES[6].reasoning,
       playbook: INITIAL_PROBES[6].playbook,
@@ -1102,25 +1102,25 @@ export const INITIAL_HITL_QUEUE: HitlQueueItem[] = [
     tier: 'hitl_mandatory',
     severity: 'critical',
     title: {
-      fr: 'Isolation du serveur critique (prod-ai-tissemsilt-01 · xmrig :3333)',
-      en: 'Critical Server Isolation (prod-ai-tissemsilt-01 · xmrig :3333)',
-      ar: 'عزل الخادم الحرج (prod-ai-tissemsilt-01 · xmrig :3333)',
+      fr: 'Isolation du serveur critique (prod-ai-tissemsilt-01 · charge polymorphe)',
+      en: 'Critical Server Isolation (prod-ai-tissemsilt-01 · Polymorphic C2)',
+      ar: 'عزل الخادم الحرج (prod-ai-tissemsilt-01 · حمولة متعددة الأشكال)',
     },
     riskReason: {
-      fr: 'Exécution /tmp/.sysd/xmrig (CPU 98,4 %) avec socket sortant Stratum :3333.',
-      en: '/tmp/.sysd/xmrig execution (98.4% CPU) paired with outbound Stratum :3333 socket.',
-      ar: 'تشغيل /tmp/.sysd/xmrig (استهلاك 98.4% للمعالج) مع اتصال Stratum عبر المنفذ 3333.',
+      fr: 'Exécution /tmp/.sysd/poly_agent (entropie 7,84 bits/B) avec canal C2 sortant :8443.',
+      en: 'Obfuscated /tmp/.sysd/poly_agent execution (7.84 bits/B) paired with outbound C2 :8443 socket.',
+      ar: 'تشغيل /tmp/.sysd/poly_agent (إنتروبيا 7.84) مع اتصال تحكم صادر عبر المنفذ 8443.',
     },
-    target: 'prod-ai-tissemsilt-01 · PID 48219 (:3333)',
+    target: 'prod-ai-tissemsilt-01 · PID 48219 (:8443)',
     command:
-      'iptables -I OUTPUT -d 194.169.175.88 -p tcp --dport 3333 -j DROP && kill -9 48219 && rm -rf /tmp/.sysd',
+      'iptables -I OUTPUT -d 194.169.175.88 -p tcp --dport 8443 -j DROP && kill -9 48219 && rm -rf /tmp/.sysd',
     timestamp: '08:14:31',
     status: 'pending',
   },
 ];
 
 export const SCENARIO_HITL_ITEMS: Record<AttackScenarioId, HitlQueueItem[]> = {
-  ssh_cryptojack: INITIAL_HITL_QUEUE,
+  ssh_polymorphic: INITIAL_HITL_QUEUE,
   dns_c2: [
     {
       id: 'hitl-dns-c2-egress',
