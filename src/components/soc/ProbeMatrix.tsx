@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Activity, Search, ShieldCheck, UserCheck, Zap } from 'lucide-react';
+import { Activity, CheckCircle2, Play, Search, ShieldCheck, UserCheck, Zap } from 'lucide-react';
 import {
   getProbeSeverity,
   ProbeDomain,
@@ -15,14 +15,20 @@ type DomainFilter = 'ALL' | ProbeDomain;
 interface ProbeMatrixProps {
   probes: SecurityProbe[];
   selectedProbeId: string | null;
+  testedProbeIds: Set<string>;
+  activeScanProbeId: string | null;
   onSelectProbe: (probe: SecurityProbe) => void;
+  onRunProbeTest: (probe: SecurityProbe) => void;
   compact?: boolean;
 }
 
 export function ProbeMatrix({
   probes,
   selectedProbeId,
+  testedProbeIds,
+  activeScanProbeId,
   onSelectProbe,
+  onRunProbeTest,
   compact = false,
 }: ProbeMatrixProps) {
   const { t, language } = useApp();
@@ -150,7 +156,7 @@ export function ProbeMatrix({
       aria-label={t.soc.matrix.title}
       className="rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 shadow-sm overflow-hidden"
     >
-      {/* Matrix Header, Live Counter Badge & Search */}
+      {/* Matrix Header, Synced Tested/Lab Counters & Search */}
       <div className="border-b border-slate-200 dark:border-slate-800 p-4 space-y-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -169,6 +175,20 @@ export function ProbeMatrix({
                 {filtered.length} / {probes.length}
               </span>
               <span>{t.soc.matrix.probeCounterUnit}</span>
+            </span>
+
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs font-bold tabular-nums ${
+                testedProbeIds.size >= probes.length
+                  ? 'border-emerald-500/45 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300'
+                  : 'border-amber-500/45 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+              }`}
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span dir="ltr">
+                {testedProbeIds.size} / {probes.length}
+              </span>
+              <span>{t.soc.matrix.testedCounterUnit}</span>
             </span>
           </div>
 
@@ -278,6 +298,8 @@ export function ProbeMatrix({
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800/80">
               {filtered.map((probe) => {
                 const isSelected = probe.id === selectedProbeId;
+                const isTested = testedProbeIds.has(probe.id);
+                const isScanning = activeScanProbeId === probe.id;
                 const sm = statusMeta(probe.status);
                 const sev = severityMeta(getProbeSeverity(probe));
                 const highRisk = probe.score >= 0.72 && probe.status !== 'AI CONTAINED';
@@ -294,16 +316,38 @@ export function ProbeMatrix({
                       }
                     }}
                     className={`cursor-pointer transition-colors duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500 ${
-                      isSelected
-                        ? 'bg-sky-500/10 dark:bg-sky-500/15 border-s-2 border-s-sky-500'
-                        : 'hover:bg-porcelain-50 dark:hover:bg-obsidian-850/80 border-s-2 border-s-transparent'
+                      isScanning
+                        ? 'bg-sky-500/15 dark:bg-sky-500/20 border-s-2 border-s-sky-500'
+                        : isSelected
+                          ? 'bg-sky-500/10 dark:bg-sky-500/15 border-s-2 border-s-sky-500'
+                          : 'hover:bg-porcelain-50 dark:hover:bg-obsidian-850/80 border-s-2 border-s-transparent'
                     }`}
                   >
-                    <td
-                      dir="ltr"
-                      className="px-3 py-2 font-mono text-[11px] font-bold slashed-zero text-sky-700 dark:text-sky-400 whitespace-nowrap text-start"
-                    >
-                      {probe.id}
+                    <td className="px-3 py-2 whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <span
+                          dir="ltr"
+                          className="font-mono text-[11px] font-bold slashed-zero text-sky-700 dark:text-sky-400 text-start"
+                        >
+                          {probe.id}
+                        </span>
+                        <span
+                          title={isScanning ? t.soc.matrix.scanningBadge : isTested ? t.soc.matrix.testedBadge : t.soc.matrix.queuedBadge}
+                          className={`inline-flex items-center rounded px-1 py-0.5 font-mono text-[9px] font-bold ${
+                            isScanning
+                              ? 'bg-sky-600 text-white animate-pulse'
+                              : isTested
+                                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                : 'bg-slate-200/80 dark:bg-obsidian-800 text-slate-600 dark:text-slate-400'
+                          }`}
+                        >
+                          {isScanning
+                            ? t.soc.matrix.scanningBadge
+                            : isTested
+                              ? t.soc.matrix.testedBadge
+                              : t.soc.matrix.queuedBadge}
+                        </span>
+                      </div>
                     </td>
                     <td className="px-3 py-2 font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       {domainLabel(probe.domain)}
@@ -368,11 +412,27 @@ export function ProbeMatrix({
                         </span>
                       )}
                     </td>
-                    <td
-                      dir="ltr"
-                      className="px-3 py-2 font-mono text-[11px] font-medium tabular-nums text-slate-700 dark:text-slate-300 text-end whitespace-nowrap"
-                    >
-                      {probe.latencyMs.toFixed(1)} ms
+                    <td className="px-3 py-2 whitespace-nowrap text-end">
+                      <div className="inline-flex items-center justify-end gap-2">
+                        <span
+                          dir="ltr"
+                          className="font-mono text-[11px] font-medium tabular-nums text-slate-700 dark:text-slate-300"
+                        >
+                          {probe.latencyMs.toFixed(1)} ms
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onRunProbeTest(probe);
+                          }}
+                          title={`${t.soc.matrix.runTestTooltip} (${probe.id})`}
+                          aria-label={`${t.soc.matrix.runTestTooltip} (${probe.id})`}
+                          className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-300/90 dark:border-slate-700 bg-porcelain-50 dark:bg-obsidian-850 text-sky-700 dark:text-sky-400 hover:border-sky-500 hover:bg-sky-500/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                        >
+                          <Play className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

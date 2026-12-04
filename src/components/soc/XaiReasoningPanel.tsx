@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Activity, Brain, Info, ShieldCheck } from 'lucide-react';
+import { Activity, Brain, Info, Radio, ShieldCheck } from 'lucide-react';
 import { ANOMALY_THRESHOLD, LogEvent } from '../../data/simulationLogs';
 import { getProbeSeverity, SecurityProbe } from '../../data/socTelemetry';
 import { useApp } from '../../context/AppContext';
@@ -10,6 +10,7 @@ interface XaiReasoningPanelProps {
   selectedProbe: SecurityProbe | null;
   scoreHistory: number[];
   isContained: boolean;
+  onClearSelectedProbe?: () => void;
 }
 
 export function XaiReasoningPanel({
@@ -17,6 +18,7 @@ export function XaiReasoningPanel({
   selectedProbe,
   scoreHistory,
   isContained,
+  onClearSelectedProbe,
 }: XaiReasoningPanelProps) {
   const { t, language } = useApp();
   const shouldReduceMotion = useReducedMotion();
@@ -65,6 +67,8 @@ export function XaiReasoningPanel({
   }[stage];
 
   const points = scoreHistory.length > 0 ? scoreHistory : [0.08];
+  const prevScore = !selectedProbe && points.length >= 2 ? points[points.length - 2] : null;
+  const scoreDelta = prevScore !== null ? score - prevScore : null;
   const width = 180;
   const height = 36;
   const coords = points.map((val, idx) => {
@@ -112,6 +116,16 @@ export function XaiReasoningPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {selectedProbe && onClearSelectedProbe && (
+            <button
+              type="button"
+              onClick={onClearSelectedProbe}
+              className="inline-flex items-center gap-1 rounded border border-sky-500/40 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 hover:bg-sky-500/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+            >
+              <Radio className="h-3 w-3 animate-pulse shrink-0" aria-hidden="true" />
+              <span>{t.soc.xai.followLiveLabel}</span>
+            </button>
+          )}
           {stage === 'contained' && selectedSeverity && (selectedSeverity === 'critical' || selectedSeverity === 'high') && (
             <span className="inline-flex items-center rounded border border-rose-500/35 bg-rose-500/8 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300">
               {t.soc.xai.severityBadgePrefix}: {t.soc.matrix.severities[selectedSeverity]}
@@ -141,12 +155,26 @@ export function XaiReasoningPanel({
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
               {t.soc.xai.autoencoderLabel}
             </span>
-            <span
-              dir="ltr"
-              className={`font-mono text-2xl font-bold tabular-nums tracking-tight ${statusMeta.textClass}`}
-            >
-              {score.toFixed(3)}
-            </span>
+            <div className="flex items-baseline gap-2">
+              {scoreDelta !== null && Math.abs(scoreDelta) >= 0.005 && (
+                <span
+                  dir="ltr"
+                  className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
+                    scoreDelta > 0
+                      ? 'bg-rose-500/12 text-rose-700 dark:text-rose-300'
+                      : 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  }`}
+                >
+                  {scoreDelta > 0 ? `▲ +${scoreDelta.toFixed(3)}` : `▼ ${scoreDelta.toFixed(3)}`}
+                </span>
+              )}
+              <span
+                dir="ltr"
+                className={`font-mono text-2xl font-bold tabular-nums tracking-tight ${statusMeta.textClass}`}
+              >
+                {score.toFixed(3)}
+              </span>
+            </div>
           </div>
 
           <div dir="ltr" className="relative h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">

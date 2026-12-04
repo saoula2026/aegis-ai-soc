@@ -60,6 +60,7 @@ export interface TranslationContent {
     objectivesTitle: string;
     objectives: Array<{
       step: string;
+      badge: string;
       title: string;
       tags: string[];
     }>;
@@ -70,29 +71,24 @@ export interface TranslationContent {
       tag: string;
       metric: string;
     }>;
-    ctaNext: string;
-    ctaDashboard: string;
+    bridgePill: string;
   };
   slide3: {
     kicker: string;
     title: string;
     subtitle: string;
-    treeRootLabel: string;
-    treeBranches: Array<{
-      threat: string;
-      legacyGap: string;
-      aiFix: string;
-    }>;
-    tableTitle: string;
     tableHeaders: {
-      dimension: string;
+      vector: string;
       legacy: string;
       ai: string;
     };
-    comparisonRows: Array<{
-      dimension: string;
-      legacy: string;
-      ai: string;
+    rows: Array<{
+      id: string;
+      vector: string;
+      legacyMetric: string;
+      legacyNote: string;
+      aiMetric: string;
+      aiNote: string;
     }>;
   };
   slide4: {
@@ -102,6 +98,7 @@ export interface TranslationContent {
     pipelineTitle: string;
     budgetLabel: string;
     budgetSla: string;
+    waterfallTitle: string;
     stages: Array<{
       step: string;
       name: string;
@@ -110,6 +107,7 @@ export interface TranslationContent {
       inputTag: string;
       outputTag: string;
       latency: string;
+      sharePct: number;
     }>;
     shapVisualTitle: string;
     shapVisualSubtitle: string;
@@ -118,31 +116,49 @@ export interface TranslationContent {
       weight: number;
       tag: string;
     }>;
+    bridgePill: string;
   };
   slide5: {
     kicker: string;
     title: string;
     subtitle: string;
-    definitions: Array<{
-      acronym: string;
-      fullName: string;
-    }>;
-    inputNodeLabel: string;
-    inputNodeTag: string;
-    gateQuestion: string;
-    soarBranch: {
-      condition: string;
-      action: string;
-      examples: string[];
-      command: string;
-      latency: string;
+    concepts: {
+      soar: {
+        acronym: string;
+        badge: string;
+        letters: Array<{ letter: string; word: string }>;
+        whyWhen: string;
+      };
+      hitl: {
+        acronym: string;
+        badge: string;
+        letters: Array<{ letter: string; word: string }>;
+        whyWhen: string;
+      };
     };
-    hitlBranch: {
+    flowTitle: string;
+    inputNode: {
+      label: string;
+      tag: string;
+    };
+    decisionGate: {
+      title: string;
+      criteria: string;
+    };
+    pathA: {
+      badge: string;
       condition: string;
-      gate: string;
-      examples: string[];
+      latency: string;
+      title: string;
+      examples: [string, string];
+    };
+    pathB: {
+      badge: string;
+      condition: string;
+      title: string;
+      examples: [string, string];
       outcomes: [string, string];
-      command: string;
+      bridgeCta: string;
     };
   };
   slide6: {
@@ -157,16 +173,36 @@ export interface TranslationContent {
     kicker: string;
     title: string;
     subtitle: string;
-    riskHeader: string;
-    safeguardHeader: string;
-    matrixRows: Array<{
-      id: string;
-      riskTitle: string;
-      riskTag: string;
-      safeguardTitle: string;
-      safeguardTag: string;
-    }>;
-    anchorPill: string;
+    pillar1: {
+      tag: string;
+      title: string;
+      offensiveLabel: string;
+      offensiveItems: string[];
+      defensiveLabel: string;
+      defensiveItems: string[];
+      integrityTags: [string, string];
+      promptNote: string;
+    };
+    pillar2: {
+      tag: string;
+      title: string;
+      subtitle: string;
+      rawLabel: string;
+      filterLabel: string;
+      cleanLabel: string;
+      droppedItems: string[];
+      keptItems: string[];
+    };
+    pillar3: {
+      tag: string;
+      title: string;
+      triad: Array<{
+        step: string;
+        label: string;
+        sub: string;
+      }>;
+      principle: string;
+    };
   };
   soc: {
     headerTitle: string;
@@ -195,6 +231,9 @@ export interface TranslationContent {
       anomalySub: string;
       eventsAnalyzed: string;
       eventsSub: string;
+      eventsScanningSub: string;
+      eventsCompletedSub: string;
+      runSweepBtn: string;
       activeThreats: string;
       activeThreatsSubCont: string;
       activeThreatsSubWatch: string;
@@ -228,6 +267,7 @@ export interface TranslationContent {
       criticalState: string;
       containedState: string;
       severityBadgePrefix: string;
+      followLiveLabel: string;
       fallbackDiagnostic: string;
     };
     soar: {
@@ -258,6 +298,11 @@ export interface TranslationContent {
       title: string;
       subtitle: string;
       probeCounterUnit: string;
+      testedCounterUnit: string;
+      testedBadge: string;
+      queuedBadge: string;
+      scanningBadge: string;
+      runTestTooltip: string;
       searchPlaceholder: string;
       resetFilters: string;
       filters: {
@@ -382,16 +427,19 @@ export const translations: Record<Language, TranslationContent> = {
       objectives: [
         {
           step: '01',
-          title: 'Limites Statiques',
+          badge: 'Angle Mort Statique',
+          title: 'Limites des Signatures',
           tags: ['Zero-Day', 'Malware Polymorphe'],
         },
         {
           step: '02',
+          badge: 'Détection Temps Réel',
           title: 'Pipeline IA Unifié',
           tags: ['DL · Autoencoder', 'NLP + LSTM + XAI'],
         },
         {
           step: '03',
+          badge: 'Réponse Encadrée',
           title: 'SOAR + Gouvernance HITL',
           tags: ['Confinement Rapide', 'Validation Humaine'],
         },
@@ -417,57 +465,57 @@ export const translations: Record<Language, TranslationContent> = {
           metric: 'Fédéré + PQC',
         },
       ],
-      ctaNext: 'Voir l’arbre des menaces',
-      ctaDashboard: 'Ouvrir le Labo SOC',
+      bridgePill: 'Transition → Preuve Quantitative Axe 1 (Slide 3)',
     },
     slide3: {
-      kicker: 'Axe 1 • Limites Classiques vs Défense IA',
-      title: 'Arbre des Menaces & Comparatif Opérationnel',
-      subtitle: 'Pourquoi les signatures fixes échouent face aux charges inédites.',
-      treeRootLabel: 'Menaces Avancées',
-      treeBranches: [
-        {
-          threat: 'Exploits Zero-Day',
-          legacyGap: 'Signatures Statiques (Angle Mort)',
-          aiFix: 'Autoencoder (Déviation)',
-        },
-        {
-          threat: 'Malwares Polymorphes',
-          legacyGap: 'Hachage SHA-256 Obsolète',
-          aiFix: 'Analyse Comportementale DL',
-        },
-        {
-          threat: 'Force Brute & LotL',
-          legacyGap: 'Seuils Fixes (Faux Positifs)',
-          aiFix: 'Entropie Temporelle + LSTM',
-        },
-      ],
-      tableTitle: 'Comparaison : Règles Statiques vs SOC Amélioré par l’IA',
+      kicker: 'Axe 1 • Évolution des menaces & limites des défenses traditionnelles',
+      title: 'Preuve Quantitative : Défenses Classiques vs SOC IA',
+      subtitle: 'Pourquoi les règles statiques échouent face aux charges modernes sans signature.',
       tableHeaders: {
-        dimension: 'Critère',
-        legacy: 'Règles Statiques (Legacy)',
-        ai: 'SOC Augmenté par l’IA (AEGIS)',
+        vector: 'Indicateur / Vecteur d’attaque',
+        legacy: 'Défenses Traditionnelles (Signatures)',
+        ai: 'SOC Amélioré par l’IA (AEGIS)',
       },
-      comparisonRows: [
+      rows: [
         {
-          dimension: 'Couverture Zero-Day / Polymorphe',
-          legacy: '~12 % (Signatures)',
-          ai: '94,6 % (Comportemental)',
+          id: '01',
+          vector: 'Exploits Zero-Day',
+          legacyMetric: '0 %',
+          legacyNote: 'Aucune signature initiale connue',
+          aiMetric: '94,6 %',
+          aiNote: 'Détection d’anomalies par Deep Learning',
         },
         {
-          dimension: 'Latence d’investigation',
-          legacy: 'Heures (19,4 h / 4,5 h)',
-          ai: 'Secondes (1,8 s / 180 ms)',
+          id: '02',
+          vector: 'Malwares Polymorphes',
+          legacyMetric: '0 – 12 %',
+          legacyNote: 'Évasion de signature à chaque mutation',
+          aiMetric: 'MSE > τ',
+          aiNote: 'Analyse comportementale à l’exécution',
         },
         {
-          dimension: 'Bruit de faux positifs',
-          legacy: 'Élevé (68 % – 74 %)',
-          ai: 'Filtré (4,2 % · -93 %)',
+          id: '03',
+          vector: 'Force Brute / Entropie Temporelle',
+          legacyMetric: 'Contournée',
+          legacyNote: 'Invisible sous seuils de débit fixes',
+          aiMetric: '< 1 s',
+          aiNote: 'Déviation d’entropie temporelle H(Δt)',
         },
         {
-          dimension: 'Adaptabilité',
-          legacy: 'Mise à jour manuelle',
-          ai: 'Apprentissage continu',
+          id: '04',
+          vector: 'Délai Détection & Confinement (MTTD / MTTR)',
+          legacyMetric: 'Heures (19,4 h / 4,5 h)',
+          legacyNote: 'Corrélation manuelle de journaux dispersés',
+          aiMetric: 'Secondes (1,8 s / 180 ms)',
+          aiNote: 'Triage IA unifié + confinement SOAR',
+        },
+        {
+          id: '05',
+          vector: 'Bruit de Faux Positifs',
+          legacyMetric: '~70 – 85 %',
+          legacyNote: 'Saturation par alertes statiques sans contexte',
+          aiMetric: '~4,2 % (-93 %)',
+          aiNote: 'Filtrage contextuel & attribution XAI / SHAP',
         },
       ],
     },
@@ -478,6 +526,7 @@ export const translations: Record<Language, TranslationContent> = {
       pipelineTitle: 'Flux unifié bout en bout',
       budgetLabel: 'Budget de latence total',
       budgetSla: '28,4 ms < 50 ms SLA',
+      waterfallTitle: 'Répartition Latence par Étape (28,4 ms)',
       stages: [
         {
           step: '01',
@@ -487,6 +536,7 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'auth.log · auditd',
           outputTag: 'Vecteurs encodés',
           latency: '1,2 ms',
+          sharePct: 14,
         },
         {
           step: '02',
@@ -496,6 +546,7 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'Vecteurs encodés',
           outputTag: 'Score MSE',
           latency: '6,8 ms',
+          sharePct: 24,
         },
         {
           step: '03',
@@ -505,15 +556,17 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'Événements ordonnés',
           outputTag: 'Séquence MITRE',
           latency: '9,4 ms',
+          sharePct: 33,
         },
         {
           step: '04',
           name: 'Explicabilité (XAI / SHAP)',
           subNodes: ['Barres d’Attribution', 'Preuve Analyste'],
-          formula: 'f(x) = φ₀ + Σ φᵢ (attribution)',
+          formula: 'f(x) = φ₀ + Σ φᵢ',
           inputTag: 'Score & Séquence',
           outputTag: 'Poids φᵢ lisibles',
           latency: '11,0 ms',
+          sharePct: 29,
         },
       ],
       shapVisualTitle: 'Attribution XAI / SHAP',
@@ -523,37 +576,59 @@ export const translations: Record<Language, TranslationContent> = {
         { feature: 'exec_from_tmp_hidden', weight: 0.31, tag: '/tmp/.sysd/' },
         { feature: 'c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
       ],
+      bridgePill: 'Flux → Routeur Décisionnel SOAR / HITL (Slide 5)',
     },
     slide5: {
-      kicker: 'Axe 3 • Orchestration & Contrôle Humain',
-      title: 'Routeur Décisionnel SOAR & HITL',
-      subtitle: 'Arbitrage dynamique entre automatisation rapide et validation humaine.',
-      definitions: [
-        {
+      kicker: 'Axe 3 • Orchestration (SOAR) & Supervision Humaine (HITL)',
+      title: 'Déconstruction SOAR vs HITL & Flux Décisionnel',
+      subtitle: 'Quand automatiser sans délai et quand exiger l’arbitrage de l’analyste.',
+      concepts: {
+        soar: {
           acronym: 'SOAR',
-          fullName: 'SOAR (Security Orchestration, Automation, and Response)',
+          badge: 'Réponse Automatisée',
+          letters: [
+            { letter: 'S', word: 'Security' },
+            { letter: 'O', word: 'Orchestration' },
+            { letter: 'A', word: 'Automation' },
+            { letter: 'R', word: 'Response' },
+          ],
+          whyWhen: 'Supprime la latence de réaction sur les menaces confirmées et répétitives à faible rayon d’impact.',
         },
-        {
+        hitl: {
           acronym: 'HITL',
-          fullName: 'HITL (Human-in-the-Loop)',
+          badge: 'Gouvernance Humaine',
+          letters: [
+            { letter: 'H', word: 'Human' },
+            { letter: 'i', word: 'in' },
+            { letter: 't', word: 'the' },
+            { letter: 'L', word: 'Loop' },
+          ],
+          whyWhen: 'Évite toute interruption métier sur les actifs critiques ou les contextes comportementaux ambigus.',
         },
-      ],
-      inputNodeLabel: 'Score de Menace Priorisé',
-      inputNodeTag: 'Vérifié par XAI / SHAP',
-      gateQuestion: 'Impact & Confiance ?',
-      soarBranch: {
-        condition: 'Confiance Élevée · Risque Faible',
-        action: 'Auto-Confinement SOAR',
-        examples: ['Bloquer IP Brute-Force', 'Isoler Hôte Compromis'],
-        command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
-        latency: '< 200 ms',
       },
-      hitlBranch: {
-        condition: 'Ambigu · Actif Critique',
-        gate: 'Porte d’Approbation Analyste (HITL)',
-        examples: ['Connexion Admin Inhabituelle', 'Isolation Serveur Critique'],
-        outcomes: ['Exécuter', 'Rejeter'],
-        command: 'usermod -L svc_ml && quarantine prod-ai-01',
+      flowTitle: 'Logigramme Décisionnel : Quand SOAR vs Quand HITL',
+      inputNode: {
+        label: 'Score de Risque IA & XAI',
+        tag: 'Autoencoder · SHAP φᵢ',
+      },
+      decisionGate: {
+        title: 'Porte de Décision',
+        criteria: 'Confiance & Criticité Actif',
+      },
+      pathA: {
+        badge: 'Voie A · Confinement Auto SOAR',
+        condition: 'Confiance Élevée · Faible Rayon d’Impact',
+        latency: '< 200 ms',
+        title: 'Exécution Playbook Immédiate',
+        examples: ['Bloquer IP Force Brute', 'Quarantaine Malware Confirmé'],
+      },
+      pathB: {
+        badge: 'Voie B · Validation Humaine HITL',
+        condition: 'Contexte Ambigu · Actif Critique',
+        title: 'Suspension & Validation Analyste',
+        examples: ['Connexion Admin Suspecte', 'Isolation Serveur Production'],
+        outcomes: ['Approuver & Exécuter', 'Rejeter / Fausse Alerte'],
+        bridgeCta: 'Transition → Labo SOC Live (Slide 6)',
       },
     },
     slide6: {
@@ -565,42 +640,39 @@ export const translations: Record<Language, TranslationContent> = {
       expandBtn: 'Ouvrir /dashboard',
     },
     slide7: {
-      kicker: 'Axe 4 • Risques Adversariaux & Gouvernance',
-      title: 'Matrice Risques vs Garde-Fous',
-      subtitle: 'Réduire la charge analyste tout en préservant la responsabilité humaine.',
-      riskHeader: 'Risque / Menace',
-      safeguardHeader: 'Garde-Fou / Défense',
-      matrixRows: [
-        {
-          id: '01',
-          riskTitle: 'IA Offensive (Usage Dual)',
-          riskTag: 'Attaques adaptatives',
-          safeguardTitle: 'Défense Comportementale Adaptative',
-          safeguardTag: 'Autoencoder + LSTM',
-        },
-        {
-          id: '02',
-          riskTitle: 'Empoisonnement & Évasion',
-          riskTag: 'Altération de seuil τ',
-          safeguardTitle: 'Intégrité Modèle & Audit XAI/SHAP',
-          safeguardTag: 'Signature HMAC + PSI',
-        },
-        {
-          id: '03',
-          riskTitle: 'Prompt Injection (Entrées Texte/Agent)',
-          riskTag: 'Distinct de la télémétrie',
-          safeguardTitle: 'Assainissement & Isolation Télémétrie',
-          safeguardTag: 'Cloisonnement NLP',
-        },
-        {
-          id: '04',
-          riskTitle: 'Surveillance & Vie Privée',
-          riskTag: 'Exposition PII',
-          safeguardTitle: 'Minimisation & Responsabilité HITL',
-          safeguardTag: 'Pseudonymisation + Audit',
-        },
-      ],
-      anchorPill: 'L’IA filtre le bruit · L’humain garde l’autorité',
+      kicker: 'Axe 4 • Défis techniques, éthiques et gouvernance',
+      title: 'Architecture de Gouvernance & Équilibre Éthique',
+      subtitle: 'Trois piliers pour sécuriser les modèles tout en préservant vie privée et responsabilité.',
+      pillar1: {
+        tag: 'Pilier 01 • Symétrie & Intégrité',
+        title: 'Asymétrie à Double Usage (IA Offensive vs IA Défensive)',
+        offensiveLabel: 'IA Offensive',
+        offensiveItems: ['Reconnaissance automatisée', 'Charges polymorphes adaptatives'],
+        defensiveLabel: 'IA Défensive',
+        defensiveItems: ['Adaptation comportementale continue', 'Audit d’intégrité des modèles'],
+        integrityTags: ['Anti-Empoisonnement de données', 'Défense contre l’Évasion'],
+        promptNote: 'Note : Injection de prompt isolée sur les entrées texte/agents (hors télémétrie OS)',
+      },
+      pillar2: {
+        tag: 'Pilier 02 • Confidentialité dès la conception',
+        title: 'Vie Privée & Minimisation des Données',
+        subtitle: 'Filtrage des journaux bruts excluant toute surveillance personnelle superflue.',
+        rawLabel: 'Journaux Bruts',
+        filterLabel: 'Filtre Confidentialité',
+        cleanLabel: 'Télémétrie Sécurité Seule',
+        droppedItems: ['Suppression PII', 'Masquage charges'],
+        keptItems: ['Métadonnées comportementales', 'Rétention bornée'],
+      },
+      pillar3: {
+        tag: 'Pilier 03 • Contrôle & Imputabilité',
+        title: 'Autonomie Responsable (XAI + HITL)',
+        triad: [
+          { step: '01', label: 'Vitesse IA', sub: 'Triage < 2 s' },
+          { step: '02', label: 'Transparence SHAP', sub: 'Preuve φᵢ vérifiable' },
+          { step: '03', label: 'Décision Humaine', sub: 'Arbitrage HITL final' },
+        ],
+        principle: 'L’IA augmente les capacités de l’analyste sans jamais remplacer la responsabilité humaine.',
+      },
     },
     soc: {
       headerTitle: 'AEGIS AI-SOC • Laboratoire Opérationnel',
@@ -628,7 +700,10 @@ export const translations: Record<Language, TranslationContent> = {
         anomalyScore: 'Score Autoencoder',
         anomalySub: 'Seuil τ = 0,720',
         eventsAnalyzed: 'Événements Analysés',
-        eventsSub: 'auth.log · auditd · eBPF',
+        eventsSub: '35 sondes PRB-01 → PRB-35',
+        eventsScanningSub: 'Balayage en direct sur 35 sondes',
+        eventsCompletedSub: '35 / 35 sondes matrice vérifiées',
+        runSweepBtn: 'Tester 35 / 35',
         activeThreats: 'Menaces Actives Non Isolées',
         activeThreatsSubCont: 'Toutes confinées / isolées',
         activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1071',
@@ -662,6 +737,7 @@ export const translations: Record<Language, TranslationContent> = {
         criticalState: 'Menace Active',
         containedState: 'Confiné / Isolé',
         severityBadgePrefix: 'Sévérité',
+        followLiveLabel: 'Suivre flux direct',
         fallbackDiagnostic: 'Comportement nominal sous le seuil τ.',
       },
       soar: {
@@ -690,8 +766,13 @@ export const translations: Record<Language, TranslationContent> = {
       },
       matrix: {
         title: 'Matrice de Télémétrie SOC (35 Sondes)',
-        subtitle: 'Sélectionnez une sonde pour inspecter ses poids SHAP',
+        subtitle: 'Synchronisée 1:1 avec Événements Analysés · cliquer pour tester/inspecter SHAP',
         probeCounterUnit: 'Sondes Labo',
+        testedCounterUnit: 'Testées',
+        testedBadge: 'Testée',
+        queuedBadge: 'En file',
+        scanningBadge: 'Scan',
+        runTestTooltip: 'Exécuter ce test de sonde en direct',
         searchPlaceholder: 'Filtrer ID, sonde, cible ou MITRE…',
         resetFilters: 'Réinitialiser',
         filters: {
@@ -814,16 +895,19 @@ export const translations: Record<Language, TranslationContent> = {
       objectives: [
         {
           step: '01',
-          title: 'Legacy Limits',
+          badge: 'Static Blind Spot',
+          title: 'Legacy Signature Limits',
           tags: ['Zero-Day', 'Polymorphic Malware'],
         },
         {
           step: '02',
+          badge: 'Real-Time Detection',
           title: 'Unified AI Pipeline',
           tags: ['DL + NLP', 'LSTM + XAI'],
         },
         {
           step: '03',
+          badge: 'Governed Response',
           title: 'SOAR + HITL Governance',
           tags: ['Auto Containment', 'Human Gate'],
         },
@@ -849,57 +933,57 @@ export const translations: Record<Language, TranslationContent> = {
           metric: 'Federated + PQC',
         },
       ],
-      ctaNext: 'Inspect Threat Tree',
-      ctaDashboard: 'Open Live SOC Lab',
+      bridgePill: 'Bridge → Axis 1 Quantitative Proof (Slide 3)',
     },
     slide3: {
-      kicker: 'Axis 1 • Legacy Limits vs. Behavioral AI',
-      title: 'Threat Tree & Numeric Comparison',
-      subtitle: 'Static signatures fail where behavioral Deep Learning adapts.',
-      treeRootLabel: 'Advanced Threats',
-      treeBranches: [
-        {
-          threat: 'Zero-Day Exploits',
-          legacyGap: 'Static Signatures (Blind Spot)',
-          aiFix: 'Autoencoder Deviation',
-        },
-        {
-          threat: 'Polymorphic Malware',
-          legacyGap: 'Hash Blocklists Obsolete',
-          aiFix: 'DL Behavioral Detection',
-        },
-        {
-          threat: 'Brute-Force & LotL',
-          legacyGap: 'Fixed Rules (High Noise)',
-          aiFix: 'Temporal Entropy + LSTM',
-        },
-      ],
-      tableTitle: 'Comparison: Legacy Static Rules vs. AI-Enhanced SOC',
+      kicker: 'Axis 1 • Threat Evolution & Legacy Defense Limits',
+      title: 'Quantitative Proof: Legacy Rules vs. AI-Enhanced SOC',
+      subtitle: 'Empirical comparison proving why static signatures fail against modern threats.',
       tableHeaders: {
-        dimension: 'Dimension',
-        legacy: 'Legacy Static Rules',
+        vector: 'Threat Vector / Operational Metric',
+        legacy: 'Legacy Static Defenses',
         ai: 'AI-Enhanced SOC (AEGIS)',
       },
-      comparisonRows: [
+      rows: [
         {
-          dimension: 'Zero-Day / Polymorphic Coverage',
-          legacy: '~12% (Signatures)',
-          ai: '94.6% (Behavioral)',
+          id: '01',
+          vector: 'Zero-Day Exploits',
+          legacyMetric: '0%',
+          legacyNote: 'Zero initial signature match',
+          aiMetric: '94.6%',
+          aiNote: 'Behavioral anomaly detection via Deep Learning',
         },
         {
-          dimension: 'Investigation Latency',
-          legacy: 'Hours (19.4h / 4.5h)',
-          ai: 'Seconds (1.8s / 180ms)',
+          id: '02',
+          vector: 'Polymorphic Malware',
+          legacyMetric: '0 – 12%',
+          legacyNote: 'Signature evasion on every mutation',
+          aiMetric: 'MSE > τ',
+          aiNote: 'Runtime behavioral sequence detection',
         },
         {
-          dimension: 'False-Positive Noise',
-          legacy: 'High (68% – 74%)',
-          ai: 'Filtered (4.2% · -93%)',
+          id: '03',
+          vector: 'Automated Brute-Force / Temporal Entropy',
+          legacyMetric: 'Missed',
+          legacyNote: 'Evades fixed static rate thresholds',
+          aiMetric: '< 1 s',
+          aiNote: 'Sub-second temporal entropy deviation H(Δt)',
         },
         {
-          dimension: 'Adaptability',
-          legacy: 'Manual Rules',
-          ai: 'Continuous Learning',
+          id: '04',
+          vector: 'Mean Time to Detect & Contain (MTTD / MTTR)',
+          legacyMetric: 'Hours (19.4 h / 4.5 h)',
+          legacyNote: 'Slow manual multi-log correlation',
+          aiMetric: 'Seconds (1.8 s / 180 ms)',
+          aiNote: 'AI triage + automated SOAR containment',
+        },
+        {
+          id: '05',
+          vector: 'False-Positive Alert Noise',
+          legacyMetric: '~70 – 85%',
+          legacyNote: 'High static rule noise without context',
+          aiMetric: '~4.2% (-93%)',
+          aiNote: 'Contextual XAI / SHAP signal filtering',
         },
       ],
     },
@@ -910,6 +994,7 @@ export const translations: Record<Language, TranslationContent> = {
       pipelineTitle: 'End-to-End Pipeline Flow',
       budgetLabel: 'Total Pipeline Latency',
       budgetSla: '28.4 ms < 50 ms SLA',
+      waterfallTitle: 'Per-Stage Latency Budget (28.4 ms Total)',
       stages: [
         {
           step: '01',
@@ -919,6 +1004,7 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'auth.log · auditd',
           outputTag: 'Encoded Vectors',
           latency: '1.2 ms',
+          sharePct: 14,
         },
         {
           step: '02',
@@ -928,6 +1014,7 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'Encoded Vectors',
           outputTag: 'MSE Score',
           latency: '6.8 ms',
+          sharePct: 24,
         },
         {
           step: '03',
@@ -937,15 +1024,17 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'Ordered Events',
           outputTag: 'MITRE Chain',
           latency: '9.4 ms',
+          sharePct: 33,
         },
         {
           step: '04',
           name: 'Explainability (XAI / SHAP)',
           subNodes: ['Feature Attribution', 'Analyst Proof'],
-          formula: 'f(x) = φ₀ + Σ φᵢ (attribution)',
+          formula: 'f(x) = φ₀ + Σ φᵢ',
           inputTag: 'Score & Chain',
           outputTag: 'SHAP Weights φᵢ',
           latency: '11.0 ms',
+          sharePct: 29,
         },
       ],
       shapVisualTitle: 'XAI / SHAP Attribution',
@@ -955,37 +1044,59 @@ export const translations: Record<Language, TranslationContent> = {
         { feature: 'exec_from_tmp_hidden', weight: 0.31, tag: '/tmp/.sysd/' },
         { feature: 'c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
       ],
+      bridgePill: 'Flow → SOAR / HITL Decision Router (Slide 5)',
     },
     slide5: {
-      kicker: 'Axis 3 • Response & Governance Router',
-      title: 'SOAR & HITL Decision Flowchart',
-      subtitle: 'Balancing automated containment speed against critical human control.',
-      definitions: [
-        {
+      kicker: 'Axis 3 • Automated Response (SOAR) & Human Oversight (HITL)',
+      title: 'SOAR vs. HITL Breakdown & Decision Flowchart',
+      subtitle: 'When to automate containment at machine speed vs. when to require human sign-off.',
+      concepts: {
+        soar: {
           acronym: 'SOAR',
-          fullName: 'SOAR (Security Orchestration, Automation, and Response)',
+          badge: 'Automated Response',
+          letters: [
+            { letter: 'S', word: 'Security' },
+            { letter: 'O', word: 'Orchestration' },
+            { letter: 'A', word: 'Automation' },
+            { letter: 'R', word: 'Response' },
+          ],
+          whyWhen: 'Eliminates response latency on confirmed, repetitive threats with low blast radius.',
         },
-        {
+        hitl: {
           acronym: 'HITL',
-          fullName: 'HITL (Human-in-the-Loop)',
+          badge: 'Human Governance',
+          letters: [
+            { letter: 'H', word: 'Human' },
+            { letter: 'i', word: 'in' },
+            { letter: 't', word: 'the' },
+            { letter: 'L', word: 'Loop' },
+          ],
+          whyWhen: 'Prevents business disruption on critical assets or ambiguous behavioral alerts.',
         },
-      ],
-      inputNodeLabel: 'Prioritized Threat Score',
-      inputNodeTag: 'XAI Verified',
-      gateQuestion: 'Impact & Confidence Level?',
-      soarBranch: {
-        condition: 'High Confidence · Low Systemic Risk',
-        action: 'SOAR Auto-Containment',
-        examples: ['Block Brute-Force IP', 'Isolate Compromised Host'],
-        command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
-        latency: '< 200 ms',
       },
-      hitlBranch: {
-        condition: 'Ambiguous · Critical Asset',
-        gate: 'Analyst Approval Gate (HITL)',
-        examples: ['Unusual Admin Login', 'Critical Server Isolation'],
-        outcomes: ['Execute', 'Reject'],
-        command: 'usermod -L svc_ml && quarantine prod-ai-01',
+      flowTitle: 'Decision Flowchart: When SOAR vs. When HITL',
+      inputNode: {
+        label: 'AI Risk & XAI Score',
+        tag: 'Autoencoder · SHAP φᵢ',
+      },
+      decisionGate: {
+        title: 'Decision Gate',
+        criteria: 'Confidence & Asset Criticality',
+      },
+      pathA: {
+        badge: 'Path A · SOAR Auto-Confinement',
+        condition: 'High Confidence · Low Blast Radius',
+        latency: '< 200 ms',
+        title: 'Automated Playbook Execution',
+        examples: ['Block Brute-Force IP', 'Quarantine Confirmed Malware Process'],
+      },
+      pathB: {
+        badge: 'Path B · HITL Human Approval',
+        condition: 'Ambiguous Context · Critical Asset',
+        title: 'Hold for Analyst Sign-Off',
+        examples: ['Suspicious Admin Login', 'Isolate Production Server'],
+        outcomes: ['Approve & Execute', 'Reject False Positive'],
+        bridgeCta: 'Bridge → Live SOC Dashboard (Slide 6)',
       },
     },
     slide6: {
@@ -997,42 +1108,39 @@ export const translations: Record<Language, TranslationContent> = {
       expandBtn: 'Open /dashboard',
     },
     slide7: {
-      kicker: 'Axis 4 • Adversarial Risks & Governance',
-      title: 'Threat vs. Safeguard Matrix',
-      subtitle: 'Reducing analyst fatigue while keeping human accountability intact.',
-      riskHeader: 'Risk / Threat',
-      safeguardHeader: 'Safeguard / Defense',
-      matrixRows: [
-        {
-          id: '01',
-          riskTitle: 'Offensive AI (Dual-Use)',
-          riskTag: 'Adaptive exploits',
-          safeguardTitle: 'Adaptive Behavioral Defense',
-          safeguardTag: 'Autoencoder + LSTM',
-        },
-        {
-          id: '02',
-          riskTitle: 'Data Poisoning & Evasion',
-          riskTag: 'Threshold τ shift',
-          safeguardTitle: 'Model Integrity & XAI/SHAP Audit',
-          safeguardTag: 'HMAC Log Sig + PSI',
-        },
-        {
-          id: '03',
-          riskTitle: 'Prompt Injection (Text/Agent Inputs)',
-          riskTag: 'Distinct from telemetry',
-          safeguardTitle: 'Input Sanitization & Telemetry Isolation',
-          safeguardTag: 'NLP Boundary Gate',
-        },
-        {
-          id: '04',
-          riskTitle: 'Surveillance & Privacy Risk',
-          riskTag: 'PII exposure',
-          safeguardTitle: 'Data Minimization & HITL Accountability',
-          safeguardTag: 'Pseudonymization + Audit',
-        },
-      ],
-      anchorPill: 'AI Filters Noise · Human Retains Authority',
+      kicker: 'Axis 4 • Technical, Ethical & Governance Challenges',
+      title: '3-Pillar Governance & Ethical Balance Architecture',
+      subtitle: 'Hardening defensive models while protecting user privacy and human accountability.',
+      pillar1: {
+        tag: 'Pillar 01 • Dual-Use & Integrity',
+        title: 'Dual-Use Asymmetry (Offensive AI vs. Defensive AI)',
+        offensiveLabel: 'Offensive AI',
+        offensiveItems: ['Automated recon & probing', 'Adaptive polymorphic payloads'],
+        defensiveLabel: 'Defensive AI',
+        defensiveItems: ['Continuous behavioral adaptation', 'Hardened model integrity checks'],
+        integrityTags: ['Data Poisoning Defense', 'Adversarial Evasion Shield'],
+        promptNote: 'Note: Prompt Injection isolated to text/agent inputs (distinct from OS telemetry)',
+      },
+      pillar2: {
+        tag: 'Pillar 02 • Privacy-by-Design',
+        title: 'Privacy & Data Minimization',
+        subtitle: 'Strict filtering strips personal identifiers before model ingestion.',
+        rawLabel: 'Raw Logs',
+        filterLabel: 'Privacy Filter',
+        cleanLabel: 'Security Telemetry Only',
+        droppedItems: ['Drop PII Identifiers', 'Mask Sensitive Payloads'],
+        keptItems: ['Behavioral Metadata', 'Bounded Retention'],
+      },
+      pillar3: {
+        tag: 'Pillar 03 • Accountable Control',
+        title: 'Accountable Autonomy (XAI + HITL)',
+        triad: [
+          { step: '01', label: 'AI Speed', sub: 'Sub-second triage' },
+          { step: '02', label: 'SHAP Transparency', sub: 'Verifiable φᵢ evidence' },
+          { step: '03', label: 'Human Final Decision', sub: 'HITL analyst sign-off' },
+        ],
+        principle: 'AI augments analyst capability without ever replacing human accountability.',
+      },
     },
     soc: {
       headerTitle: 'AEGIS AI-SOC • Autonomous Lab Console',
@@ -1060,7 +1168,10 @@ export const translations: Record<Language, TranslationContent> = {
         anomalyScore: 'Autoencoder Score',
         anomalySub: 'Threshold τ = 0.720',
         eventsAnalyzed: 'Events Analyzed',
-        eventsSub: 'auth.log · auditd · eBPF',
+        eventsSub: '35 probes PRB-01 → PRB-35',
+        eventsScanningSub: 'Live sweep across 35 probes',
+        eventsCompletedSub: 'All 35 matrix probes verified',
+        runSweepBtn: 'Run 35 / 35',
         activeThreats: 'Uncontained Threats',
         activeThreatsSubCont: 'All mitigated threats isolated',
         activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1071',
@@ -1094,6 +1205,7 @@ export const translations: Record<Language, TranslationContent> = {
         criticalState: 'Active Threat',
         containedState: 'Contained / Isolated',
         severityBadgePrefix: 'Severity',
+        followLiveLabel: 'Follow live stream',
         fallbackDiagnostic: 'Nominal baseline below threshold τ.',
       },
       soar: {
@@ -1122,8 +1234,13 @@ export const translations: Record<Language, TranslationContent> = {
       },
       matrix: {
         title: 'SOC Telemetry Matrix (35 Security Probes)',
-        subtitle: 'Click any probe to inspect live SHAP attributions',
+        subtitle: '1:1 synced with Events Analyzed · click a probe to inspect/re-test SHAP',
         probeCounterUnit: 'Lab Probes',
+        testedCounterUnit: 'Tested',
+        testedBadge: 'Tested',
+        queuedBadge: 'Queued',
+        scanningBadge: 'Scan',
+        runTestTooltip: 'Run live test for this probe',
         searchPlaceholder: 'Filter ID, probe, target, or MITRE…',
         resetFilters: 'Reset',
         filters: {
@@ -1245,16 +1362,19 @@ export const translations: Record<Language, TranslationContent> = {
       objectives: [
         {
           step: '01',
+          badge: 'ثغرة الحماية الثابتة',
           title: 'القيود التقليدية',
           tags: ['Zero-Day', 'برمجيات متعددة الأشكال'],
         },
         {
           step: '02',
+          badge: 'كشف لحظي موحد',
           title: 'خط معالجة AI موحد',
           tags: ['DL + NLP', 'LSTM + XAI'],
         },
         {
           step: '03',
+          badge: 'استجابة محكومة',
           title: 'أتمتة SOAR وحوكمة HITL',
           tags: ['عزل فوري', 'موافقة المحلل'],
         },
@@ -1280,57 +1400,57 @@ export const translations: Record<Language, TranslationContent> = {
           metric: 'فيدرالي + PQC',
         },
       ],
-      ctaNext: 'استعراض شجرة التهديدات',
-      ctaDashboard: 'فتح مختبر SOC',
+      bridgePill: 'انتقال ← الإثبات الكمي للمحور 1 (الشريحة 3)',
     },
     slide3: {
-      kicker: 'المحور 1 • حدود التواقيع الثابتة مقابل الذكاء',
-      title: 'شجرة التهديدات والجدول المقارن',
-      subtitle: 'تفشل التواقيع الثابتة حيث يتفوق التعلم العميق السلوكي.',
-      treeRootLabel: 'التهديدات المتقدمة',
-      treeBranches: [
-        {
-          threat: 'هجمات اليوم الصفر',
-          legacyGap: 'التواقيع الثابتة (نقطة عمياء)',
-          aiFix: 'Autoencoder (رصد الانحراف)',
-        },
-        {
-          threat: 'برمجيات متعددة الأشكال',
-          legacyGap: 'بصمات SHA-256 عاجزة',
-          aiFix: 'كشف سلوكي بالذكاء',
-        },
-        {
-          threat: 'القوة الغاشمة و LotL',
-          legacyGap: 'عتبات ثابتة (إنذارات كاذبة)',
-          aiFix: 'الإنتروبيا الزمنية + LSTM',
-        },
-      ],
-      tableTitle: 'مقارنة: القواعد الثابتة مقابل SOC المعزز بالذكاء',
+      kicker: 'المحور 1 • تطور مشهد التهديدات وحدود الدفاع التقليدي',
+      title: 'الإثبات الكمي: الدفاعات التقليدية مقابل SOC بالذكاء الاصطناعي',
+      subtitle: 'مقارنة رقمية توضح عجز القواعد الثابتة أمام الهجمات المتقدمة.',
       tableHeaders: {
-        dimension: 'المعيار',
-        legacy: 'القواعد الثابتة (التقليدي)',
+        vector: 'مؤشر الأداء / نوع التهديد',
+        legacy: 'الدفاع التقليدي (تواقيع ثابتة)',
         ai: 'SOC المعزز بالذكاء (AEGIS)',
       },
-      comparisonRows: [
+      rows: [
         {
-          dimension: 'تغطية Zero-Day / متعدد الأشكال',
-          legacy: '~12% (تواقيع)',
-          ai: '94.6% (سلوكي)',
+          id: '01',
+          vector: 'استغلال ثغرات اليوم الصفر (Zero-Day)',
+          legacyMetric: '0%',
+          legacyNote: 'انعدام التطابق التوقيعي الأولي',
+          aiMetric: '94.6%',
+          aiNote: 'رصد الشذوذ السلوكي بالتعلم العميق',
         },
         {
-          dimension: 'زمن التحقيق والاستجابة',
-          legacy: 'ساعات (19.4h / 4.5h)',
-          ai: 'ثوانٍ (1.8s / 180ms)',
+          id: '02',
+          vector: 'البرمجيات متعددة الأشكال',
+          legacyMetric: '0 – 12%',
+          legacyNote: 'تهرب من البصمة مع كل تحور',
+          aiMetric: 'MSE > τ',
+          aiNote: 'كشف التسلسل السلوكي أثناء التنفيذ',
         },
         {
-          dimension: 'ضوضاء الإنذارات الكاذبة',
-          legacy: 'مرتفعة (68% – 74%)',
-          ai: 'مصفّاة (4.2% · -93%)',
+          id: '03',
+          vector: 'القوة الغاشمة والإنتروبيا الزمنية',
+          legacyMetric: 'غير مرصودة',
+          legacyNote: 'تتفادى عتبات المعدل الثابتة',
+          aiMetric: '< 1 s',
+          aiNote: 'رصد انحراف الإنتروبيا الزمنية H(Δt) دون ثانية',
         },
         {
-          dimension: 'القدرة على التكيف',
-          legacy: 'تحديث يدوي',
-          ai: 'تعلم مستمر',
+          id: '04',
+          vector: 'متوسط زمن الكشف والاحتواء (MTTD / MTTR)',
+          legacyMetric: 'ساعات (19.4 h / 4.5 h)',
+          legacyNote: 'ربط يدوي بطيء للسجلات المتفرقة',
+          aiMetric: 'ثوانٍ (1.8 s / 180 ms)',
+          aiNote: 'فرز ذكي موحد مع احتواء SOAR',
+        },
+        {
+          id: '05',
+          vector: 'ضوضاء الإنذارات الكاذبة',
+          legacyMetric: '~70 – 85%',
+          legacyNote: 'تشويش القواعد الثابتة بلا سياق',
+          aiMetric: '~4.2% (-93%)',
+          aiNote: 'تصفية سياقية مدعومة بـ XAI / SHAP',
         },
       ],
     },
@@ -1341,6 +1461,7 @@ export const translations: Record<Language, TranslationContent> = {
       pipelineTitle: 'تدفق المعالجة الموحد',
       budgetLabel: 'ميزانية الكمون الكلي',
       budgetSla: '28.4 ms < 50 ms SLA',
+      waterfallTitle: 'توزيع الكمون عبر المراحل (28.4 ms إجمالاً)',
       stages: [
         {
           step: '01',
@@ -1350,6 +1471,7 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'auth.log · auditd',
           outputTag: 'متجهات مرمّزة',
           latency: '1.2 ms',
+          sharePct: 14,
         },
         {
           step: '02',
@@ -1359,6 +1481,7 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'متجهات مرمّزة',
           outputTag: 'درجة MSE',
           latency: '6.8 ms',
+          sharePct: 24,
         },
         {
           step: '03',
@@ -1368,15 +1491,17 @@ export const translations: Record<Language, TranslationContent> = {
           inputTag: 'أحداث متتابعة',
           outputTag: 'مسار MITRE',
           latency: '9.4 ms',
+          sharePct: 33,
         },
         {
           step: '04',
           name: 'التفسير (XAI / SHAP)',
           subNodes: ['أوزان الخصائص', 'دليل المحلل'],
-          formula: 'f(x) = φ₀ + Σ φᵢ (attribution)',
+          formula: 'f(x) = φ₀ + Σ φᵢ',
           inputTag: 'الدرجة والتسلسل',
           outputTag: 'أوزان φᵢ واضحة',
           latency: '11.0 ms',
+          sharePct: 29,
         },
       ],
       shapVisualTitle: 'إسناد XAI / SHAP',
@@ -1386,37 +1511,59 @@ export const translations: Record<Language, TranslationContent> = {
         { feature: 'exec_from_tmp_hidden', weight: 0.31, tag: '/tmp/.sysd/' },
         { feature: 'c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
       ],
+      bridgePill: 'التدفق ← موجّه القرار SOAR و HITL (الشريحة 5)',
     },
     slide5: {
-      kicker: 'المحور 3 • الاستجابة والحوكمة',
-      title: 'موجّه القرار SOAR مقابل HITL',
-      subtitle: 'توازن دقيق بين سرعة الاحتواء الآلي والرقابة البشرية.',
-      definitions: [
-        {
+      kicker: 'المحور 3 • أتمتة الاستجابة (SOAR) والرقابة البشرية (HITL)',
+      title: 'تفكيك مفهومي SOAR و HITL ومخطط القرار',
+      subtitle: 'متى نفعّل الاحتواء الآلي الفوري ومتى نشترط موافقة المحلل البشري.',
+      concepts: {
+        soar: {
           acronym: 'SOAR',
-          fullName: 'SOAR (Security Orchestration, Automation, and Response)',
+          badge: 'استجابة مؤتمتة',
+          letters: [
+            { letter: 'S', word: 'Security' },
+            { letter: 'O', word: 'Orchestration' },
+            { letter: 'A', word: 'Automation' },
+            { letter: 'R', word: 'Response' },
+          ],
+          whyWhen: 'يلغي زمن التأخير أمام التهديدات المؤكدة والمتكررة ذات الأثر التشغيلي المحدود.',
         },
-        {
+        hitl: {
           acronym: 'HITL',
-          fullName: 'HITL (Human-in-the-Loop)',
+          badge: 'حوكمة بشرية',
+          letters: [
+            { letter: 'H', word: 'Human' },
+            { letter: 'i', word: 'in' },
+            { letter: 't', word: 'the' },
+            { letter: 'L', word: 'Loop' },
+          ],
+          whyWhen: 'يمنع تعطل الخدمات الحيوية عند التعامل مع الأصول الحساسة أو التنبيهات الملتبسة.',
         },
-      ],
-      inputNodeLabel: 'درجة تهديد ذات أولوية',
-      inputNodeTag: 'موثقة بـ XAI / SHAP',
-      gateQuestion: 'مستوى التأثير والثقة؟',
-      soarBranch: {
-        condition: 'ثقة عالية · خطر نظامي منخفض',
-        action: 'احتواء تلقائي SOAR',
-        examples: ['حظر IP القوة الغاشمة', 'عزل مضيف مخترق'],
-        command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
-        latency: '< 200 ms',
       },
-      hitlBranch: {
-        condition: 'ملتبس · أصل حرج',
-        gate: 'بوابة موافقة المحلل (HITL)',
-        examples: ['دخول إداري غير معتاد', 'عزل خادم حرج'],
-        outcomes: ['تنفيذ', 'رفض'],
-        command: 'usermod -L svc_ml && quarantine prod-ai-01',
+      flowTitle: 'مخطط القرار: متى SOAR مقابل متى HITL',
+      inputNode: {
+        label: 'درجة الخطر وتفسير XAI',
+        tag: 'Autoencoder · SHAP φᵢ',
+      },
+      decisionGate: {
+        title: 'بوابة القرار',
+        criteria: 'الثقة وحساسية الأصل',
+      },
+      pathA: {
+        badge: 'المسار أ · احتواء تلقائي SOAR',
+        condition: 'ثقة مرتفعة · أثر جانبي منخفض',
+        latency: '< 200 ms',
+        title: 'تنفيذ فوري لخطة الاستجابة',
+        examples: ['حظر IP القوة الغاشمة', 'عزل عملية خبيثة مؤكدة'],
+      },
+      pathB: {
+        badge: 'المسار ب · موافقة المحلل HITL',
+        condition: 'سياق ملتبس · أصل إنتاجي حرج',
+        title: 'تعليق بانتظار قرار المحلل',
+        examples: ['دخول إداري مشبوه', 'عزل خادم الإنتاج الحيوي'],
+        outcomes: ['اعتماد وتنفيذ', 'رفض كإنذار كاذب'],
+        bridgeCta: 'انتقال ← مختبر SOC المباشر (الشريحة 6)',
       },
     },
     slide6: {
@@ -1428,42 +1575,39 @@ export const translations: Record<Language, TranslationContent> = {
       expandBtn: 'فتح /dashboard',
     },
     slide7: {
-      kicker: 'المحور 4 • المخاطر العدائية والحوكمة',
-      title: 'مصفوفة المخاطر والضمانات',
-      subtitle: 'تقليص إرهاق المحلل مع إبقاء القرار والسلطة بيد الإنسان.',
-      riskHeader: 'الخطر / التهديد',
-      safeguardHeader: 'الضمان / الحماية',
-      matrixRows: [
-        {
-          id: '01',
-          riskTitle: 'الذكاء الهجومي (الاستخدام المزدوج)',
-          riskTag: 'هجمات متكيفة',
-          safeguardTitle: 'دفاع سلوكي متكيف',
-          safeguardTag: 'Autoencoder + LSTM',
-        },
-        {
-          id: '02',
-          riskTitle: 'تسميم البيانات والتهرب',
-          riskTag: 'إزاحة العتبة τ',
-          safeguardTitle: 'سلامة النموذج وتدقيق XAI/SHAP',
-          safeguardTag: 'توقيع HMAC + PSI',
-        },
-        {
-          id: '03',
-          riskTitle: 'حقن الأوامر النصية (Prompt Injection)',
-          riskTag: 'منفصل عن القياس الرقمي',
-          safeguardTitle: 'تعقيم المدخلات وعزل القياسات',
-          safeguardTag: 'حاجز NLP',
-        },
-        {
-          id: '04',
-          riskTitle: 'مخاطر المراقبة والخصوصية',
-          riskTag: 'انكشاف البيانات PII',
-          safeguardTitle: 'تقليص البيانات ومساءلة HITL',
-          safeguardTag: 'تعمية + سجل تدقيق',
-        },
-      ],
-      anchorPill: 'الذكاء يصفي الضوضاء · والإنسان يحتفظ بالقرار',
+      kicker: 'المحور 4 • التحديات التقنية والأخلاقية والحوكمة',
+      title: 'معمارية الحوكمة الثلاثية والتوازن الأخلاقي',
+      subtitle: 'ثلاث ركائز لتحصين النماذج مع حماية الخصوصية وصون المساءلة البشرية.',
+      pillar1: {
+        tag: 'الركيزة 01 • الاستخدام المزدوج والسلامة',
+        title: 'عدم تكافؤ الاستخدام المزدوج (الذكاء الهجومي مقابل الدفاعي)',
+        offensiveLabel: 'الذكاء الهجومي',
+        offensiveItems: ['استطلاع واستغلال مؤتمت', 'حمولات متكيفة متعددة الأشكال'],
+        defensiveLabel: 'الذكاء الدفاعي',
+        defensiveItems: ['تكيف سلوكي مستمر', 'تدقيق سلامة النماذج والعتبات'],
+        integrityTags: ['صد تسميم البيانات', 'الحماية من التهرب العدائي'],
+        promptNote: 'ملاحظة: حقن الأوامر (Prompt Injection) معزول في مدخلات النصوص/الوكلاء خارج قياسات النظام',
+      },
+      pillar2: {
+        tag: 'الركيزة 02 • الخصوصية بالتصميم',
+        title: 'حماية الخصوصية وتقليص البيانات',
+        subtitle: 'مرشح يجرّد السجلات من أي رقابة شخصية مفرطة قبل التحليل.',
+        rawLabel: 'السجلات الخام',
+        filterLabel: 'مرشح الخصوصية',
+        cleanLabel: 'قياسات أمنية فقط',
+        droppedItems: ['حذف المعرفات الشخصية PII', 'تعمية الحمولات الحساسة'],
+        keptItems: ['بيانات وصفية سلوكية', 'مدة احتفاظ محدودة'],
+      },
+      pillar3: {
+        tag: 'الركيزة 03 • استقلالية خاضعة للمساءلة',
+        title: 'الاستقلالية المسؤولة (XAI + HITL)',
+        triad: [
+          { step: '01', label: 'سرعة الذكاء', sub: 'فرز دون الثانية' },
+          { step: '02', label: 'شفافية SHAP', sub: 'دليل الأوزان φᵢ' },
+          { step: '03', label: 'القرار البشري النهائي', sub: 'اعتماد HITL السيادي' },
+        ],
+        principle: 'الذكاء يعزز قدرة المحلل البشري دون أن يحل محل مسؤوليته النهائية.',
+      },
     },
     soc: {
       headerTitle: 'AEGIS AI-SOC • مختبر العمليات الأمنية',
@@ -1491,7 +1635,10 @@ export const translations: Record<Language, TranslationContent> = {
         anomalyScore: 'درجة Autoencoder',
         anomalySub: 'العتبة τ = 0.720',
         eventsAnalyzed: 'الأحداث المحللة',
-        eventsSub: 'auth.log · auditd · eBPF',
+        eventsSub: '35 مجساً PRB-01 ← PRB-35',
+        eventsScanningSub: 'فحص حي لمصفوفة 35 مجساً',
+        eventsCompletedSub: 'تم فحص 35 / 35 مجساً بالكامل',
+        runSweepBtn: 'فحص 35 / 35',
         activeThreats: 'تهديدات نشطة غير معزولة',
         activeThreatsSubCont: 'تم احتواء جميع التهديدات',
         activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1071',
@@ -1525,6 +1672,7 @@ export const translations: Record<Language, TranslationContent> = {
         criticalState: 'تهديد نشط',
         containedState: 'مُحتوى / معزول',
         severityBadgePrefix: 'الخطورة',
+        followLiveLabel: 'متابعة البث المباشر',
         fallbackDiagnostic: 'سلوك طبيعي دون العتبة τ.',
       },
       soar: {
@@ -1553,8 +1701,13 @@ export const translations: Record<Language, TranslationContent> = {
       },
       matrix: {
         title: 'مصفوفة القياس الأمني (35 مجساً)',
-        subtitle: 'انقر على أي مجسّ لعرض أوزان SHAP الخاصة به',
+        subtitle: 'متزامنة 1:1 مع الأحداث المحللة · انقر للفحص المباشر وعرض SHAP',
         probeCounterUnit: 'مجساً مخبرياً',
+        testedCounterUnit: 'تم فحصها',
+        testedBadge: 'مفحوص',
+        queuedBadge: 'انتظار',
+        scanningBadge: 'فحص',
+        runTestTooltip: 'تشغيل اختبار مباشر لهذا المجسّ',
         searchPlaceholder: 'تصفية ID أو المجس أو الهدف أو MITRE…',
         resetFilters: 'إعادة ضبط',
         filters: {
