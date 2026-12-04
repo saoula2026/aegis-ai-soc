@@ -70,6 +70,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } else {
       root.classList.remove('dark');
     }
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#060A13' : '#F7F9FC');
+    }
     try {
       localStorage.setItem(STORAGE_THEME_KEY, theme);
     } catch {
@@ -84,6 +88,41 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     document.addEventListener('fullscreenchange', handleFsChange);
     return () => document.removeEventListener('fullscreenchange', handleFsChange);
   }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Fullscreen may be blocked in headless or embedded contexts
+    }
+  }, []);
+
+  // Global 'F' key shortcut for projector fullscreen across all routes
+  useEffect(() => {
+    const handleGlobalKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        void toggleFullscreen();
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, [toggleFullscreen]);
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
@@ -117,18 +156,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setSlideDirection(-1);
       return prev - 1;
     });
-  }, []);
-
-  const toggleFullscreen = useCallback(async () => {
-    try {
-      if (!document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch {
-      // Fullscreen may be blocked in headless or embedded contexts
-    }
   }, []);
 
   const value = useMemo<AppContextValue>(

@@ -8,14 +8,16 @@ import {
 } from '../../data/simulationLogs';
 import {
   AttackScenarioId,
-  BACKGROUND_HEARTBEAT_LOGS,
+  HitlQueueItem,
+  INITIAL_HITL_QUEUE,
   INITIAL_PROBES,
+  SCENARIO_HITL_ITEMS,
   SCENARIO_STREAM_LOGS,
   SCENARIO_TARGET_PROBES,
   SecurityProbe,
 } from '../../data/socTelemetry';
 import { useApp } from '../../context/AppContext';
-import { LiveTerminal } from './LiveTerminal';
+import { LiveTerminal, StreamStatus } from './LiveTerminal';
 import { XaiReasoningPanel } from './XaiReasoningPanel';
 import { SoarActionBar, SoarAuditEntry, SoarMode, SoarStatus } from './SoarActionBar';
 import { ProbeMatrix } from './ProbeMatrix';
@@ -25,10 +27,12 @@ export interface SocSnapshot {
   timestamp: string;
   soarMode: SoarMode;
   soarStatus: SoarStatus;
+  streamStatus: StreamStatus;
   currentAnomalyScore: number;
   threshold: number;
   eventsProcessed: number;
   probesTotal: number;
+  pendingHitlCount: number;
   probes: SecurityProbe[];
   logs: LogEvent[];
   auditTrail: SoarAuditEntry[];
@@ -39,21 +43,52 @@ interface SocWorkspaceProps {
   onSnapshotReady?: (getSnapshot: () => SocSnapshot) => void;
 }
 
+interface StreamState {
+  queue: LogEvent[];
+  cursor: number;
+  logs: LogEvent[];
+  isRunning: boolean;
+}
+
+const INITIAL_CURSOR = 6;
+
 export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceProps) {
   const { t } = useApp();
 
-  const [cursor, setCursor] = useState<number>(2);
-  const [heartbeatIdx, setHeartbeatIdx] = useState<number>(0);
-  const [logs, setLogs] = useState<LogEvent[]>(() => SIMULATION_LOGS.slice(0, 2));
+  const [streamState, setStreamState] = useState<StreamState>(() => ({
+    queue: SIMULATION_LOGS,
+    cursor: INITIAL_CURSOR,
+    logs: SIMULATION_LOGS.slice(0, INITIAL_CURSOR),
+    isRunning: true,
+  }));
+
   const [probes, setProbes] = useState<SecurityProbe[]>(() => INITIAL_PROBES);
   const [selectedProbeId, setSelectedProbeId] = useState<string | null>(null);
-  const [isRunning, setIsRunning] = useState<boolean>(true);
   const [speedMultiplier, setSpeedMultiplier] = useState<1 | 2>(1);
   const [soarMode, setSoarMode] = useState<SoarMode>('hitl');
-  const [soarStatus, setSoarStatus] = useState<SoarStatus>('idle');
+  const [hitlQueue, setHitlQueue] = useState<HitlQueueItem[]>(() => INITIAL_HITL_QUEUE);
   const [auditLog, setAuditLog] = useState<SoarAuditEntry[]>([]);
 
   const timeoutRef = useRef<number | null>(null);
+
+  const { queue: streamQueue, cursor, logs, isRunning } = streamState;
+  const isStreamCompleted = cursor >= streamQueue.length;
+  const streamStatus: StreamStatus = isStreamCompleted
+    ? 'completed'
+    : isRunning
+      ? 'streaming'
+      : 'paused';
+
+  const pendingItems = useMemo(
+    () => hitlQueue.filter((item) => item.status === 'pending'),
+    [hitlQueue]
+  );
+
+  const soarStatus: SoarStatus = useMemo(() => {
+    if (pendingItems.length > 0) return 'pending';
+    if (auditLog.some((entry) => entry.outcome === 'contained')) return 'contained';
+    return 'idle';
+  }, [pendingItems.length, auditLog]);
 
   const currentEvent = logs[logs.length - 1] ?? null;
   const scoreHistory = useMemo(() => logs.slice(-16).map((l) => l.anomalyScore), [logs]);
@@ -63,128 +98,132 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
     [probes, selectedProbeId]
   );
 
-  const stagedPlaybookEvent = useMemo(() => {
-    if (selectedProbe?.playbook) {
-      return {
-        id: selectedProbe.id,
-        timestamp: new Date().toTimeString().slice(0, 8),
-        source: 'auditd' as const,
-        severity: 'critical' as const,
-        rawLog: '',
-        anomalyScore: selectedProbe.score,
-        stage: 'critical' as const,
-        mitreTags: [selectedProbe.mitre],
-        shapFeatures: selectedProbe.shapFeatures,
-        reasoning: selectedProbe.reasoning,
-        playbook: selectedProbe.playbook,
-      };
-    }
-    for (let i = logs.length - 1; i >= 0; i -= 1) {
-      if (logs[i].playbook) return logs[i];
-    }
-    return null;
-  }, [logs, selectedProbe]);
-
-  const executeContainment = useCallback(
-    (triggeredByMode: SoarMode) => {
-      if (soarStatus === 'contained' || soarStatus === 'executing') return;
-      setSoarStatus('executing');
+  const approveQueueItem = useCallback(
+    (itemId: string, triggeredByMode: SoarMode) => {
+      const targetItem = hitlQueue.find(
+        (entry) => entry.id === itemId && entry.status === 'pending'
+      );
+      if (!targetItem) return;
 
       const now = new Date().toTimeString().slice(0, 8);
-      const commandSummary =
-        stagedPlaybookEvent?.playbook?.command ??
-        'iptables -I INPUT -s 185.220.101.47 -j DROP && kill -9 48219';
+      const affectedIds = new Set(targetItem.probeIds);
 
-      timeoutRef.current = window.setTimeout(() => {
-        const stamped: LogEvent[] = CONTAINMENT_LOGS.map((entry, idx) => ({
-          ...entry,
-          id: `soar-${Date.now()}-${idx}`,
+      // Mark ONLY the approved item as approved; all other pending HITL items remain visible
+      setHitlQueue((prev) =>
+        prev.map((entry) => (entry.id === itemId ? { ...entry, status: 'approved' } : entry))
+      );
+
+      // Update ONLY the probes covered by this approved action to AI CONTAINED
+      setProbes((prev) =>
+        prev.map((probe) =>
+          affectedIds.has(probe.id)
+            ? {
+                ...probe,
+                status: 'AI CONTAINED',
+                score: Number(Math.max(0.11, probe.score * 0.22).toFixed(2)),
+              }
+            : probe
+        )
+      );
+
+      const containmentEntry: LogEvent = {
+        ...CONTAINMENT_LOGS[0],
+        id: `soar-${itemId}-${Date.now()}`,
+        timestamp: now,
+        rawLog: `[AEGIS-SOAR] Approved (${triggeredByMode.toUpperCase()}): ${targetItem.command} [Probes: ${targetItem.probeIds.join(', ')}]`,
+      };
+
+      setStreamState((prev) => ({
+        ...prev,
+        logs: [...prev.logs.slice(-110), containmentEntry],
+      }));
+
+      setAuditLog((prev) => [
+        {
+          id: `audit-${itemId}-${Date.now()}`,
           timestamp: now,
-        }));
-        setLogs((prev) => [...prev.slice(-110), ...stamped]);
-        setProbes((prev) =>
-          prev.map((probe) =>
-            probe.status === 'ACTIVE THREAT'
-              ? {
-                  ...probe,
-                  status: 'AI CONTAINED',
-                  score: Number(Math.max(0.11, probe.score * 0.22).toFixed(2)),
-                }
-              : probe
-          )
-        );
-        setSoarStatus('contained');
-        setAuditLog((prev) => [
-          {
-            id: `audit-${Date.now()}`,
-            timestamp: now,
-            mode: triggeredByMode,
-            action: commandSummary,
-            outcome: 'contained',
-          },
-          ...prev,
-        ]);
-      }, 220);
+          mode: triggeredByMode,
+          action: targetItem.command,
+          target: targetItem.target,
+          outcome: 'contained',
+        },
+        ...prev,
+      ]);
     },
-    [soarStatus, stagedPlaybookEvent]
+    [hitlQueue]
   );
 
-  // Advance simulation stream + continuous lab heartbeat + live micro-jitter on nominal probes
-  const stepForward = useCallback(() => {
-    const now = new Date().toTimeString().slice(0, 8);
+  const dismissQueueItem = useCallback(
+    (itemId: string) => {
+      const targetItem = hitlQueue.find(
+        (entry) => entry.id === itemId && entry.status === 'pending'
+      );
+      if (!targetItem) return;
 
-    if (cursor < SIMULATION_LOGS.length && soarStatus !== 'contained') {
-      const nextEvent = SIMULATION_LOGS[cursor];
-      setLogs((prev) => [...prev.slice(-110), nextEvent]);
-      setCursor((c) => c + 1);
-    } else {
-      const template =
-        BACKGROUND_HEARTBEAT_LOGS[heartbeatIdx % BACKGROUND_HEARTBEAT_LOGS.length];
-      setLogs((prev) => [
-        ...prev.slice(-110),
+      const now = new Date().toTimeString().slice(0, 8);
+
+      // Dismiss ONLY this item; unapproved pending items remain untouched in the queue
+      setHitlQueue((prev) =>
+        prev.map((entry) => (entry.id === itemId ? { ...entry, status: 'dismissed' } : entry))
+      );
+
+      setAuditLog((prev) => [
         {
-          ...template,
-          id: `hb-${Date.now()}-${heartbeatIdx}`,
+          id: `dismiss-${itemId}-${Date.now()}`,
           timestamp: now,
+          mode: soarMode,
+          action: `${t.soc.soar.dismissAuditMsg} (${targetItem.target})`,
+          outcome: 'dismissed',
         },
+        ...prev,
       ]);
-      setHeartbeatIdx((h) => h + 1);
-    }
+    },
+    [hitlQueue, soarMode, t.soc.soar.dismissAuditMsg]
+  );
 
-    // Subtle real-time latency/score telemetry fluctuation on probes
-    setProbes((prev) =>
-      prev.map((probe, idx) => {
-        if (probe.status === 'ACTIVE THREAT') return probe;
-        const delta = ((heartbeatIdx + idx) % 3 === 0 ? 0.01 : -0.01);
-        const nextScore = Math.min(0.68, Math.max(0.03, Number((probe.score + delta).toFixed(2))));
-        const nextLat = Math.max(1.1, Number((probe.latencyMs + ((idx % 2 === 0 ? 0.1 : -0.1))).toFixed(1)));
-        return { ...probe, score: nextScore, latencyMs: nextLat };
-      })
-    );
-  }, [cursor, heartbeatIdx, soarStatus]);
-
-  // Monitor latest event against threshold and SOAR policy
-  useEffect(() => {
-    if (!currentEvent || soarStatus === 'contained' || soarStatus === 'executing') return;
-
-    if (currentEvent.anomalyScore >= ANOMALY_THRESHOLD) {
-      if (soarMode === 'auto' && currentEvent.anomalyScore >= 0.85) {
-        executeContainment('auto');
-      } else if (soarStatus === 'idle') {
-        setSoarStatus('pending');
+  // Pure finite step advancement — halts cleanly when streamQueue finishes (never loops infinitely)
+  const stepForward = useCallback(() => {
+    setStreamState((prev) => {
+      if (prev.cursor >= prev.queue.length) {
+        return prev.isRunning ? { ...prev, isRunning: false } : prev;
       }
-    }
-  }, [currentEvent, soarMode, soarStatus, executeContainment]);
+      const nextEvent = prev.queue[prev.cursor];
+      const nextCursor = prev.cursor + 1;
+      return {
+        ...prev,
+        cursor: nextCursor,
+        logs: [...prev.logs.slice(-110), nextEvent],
+        isRunning: nextCursor < prev.queue.length ? prev.isRunning : false,
+      };
+    });
+  }, []);
 
-  // Continuous streaming interval
+  // Auto-execute ONLY eligible non-mandatory items when operating in Auto mode
   useEffect(() => {
-    if (!isRunning) return;
-    const intervalMs = speedMultiplier === 2 ? 850 : 1650;
+    if (soarMode !== 'auto') return;
+    const eligible = pendingItems.filter((item) => item.tier === 'soar_auto_eligible');
+    if (eligible.length === 0) return;
+
+    timeoutRef.current = window.setTimeout(() => {
+      eligible.forEach((item) => {
+        approveQueueItem(item.id, 'auto');
+      });
+    }, 240);
+
+    return () => {
+      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
+    };
+  }, [soarMode, pendingItems, approveQueueItem]);
+
+  // Finite streaming timer — stops cleanly once scenario completes
+  useEffect(() => {
+    if (!isRunning || isStreamCompleted) return;
+    const intervalMs = speedMultiplier === 2 ? 650 : 1200;
     const id = window.setInterval(() => {
       stepForward();
     }, intervalMs);
     return () => window.clearInterval(id);
-  }, [isRunning, speedMultiplier, stepForward]);
+  }, [isRunning, isStreamCompleted, speedMultiplier, stepForward]);
 
   useEffect(() => {
     return () => {
@@ -192,16 +231,32 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
     };
   }, []);
 
+  const handlePlayPauseReplay = useCallback(() => {
+    setStreamState((prev) => {
+      if (prev.cursor >= prev.queue.length) {
+        return {
+          ...prev,
+          cursor: 1,
+          logs: prev.queue.slice(0, 1),
+          isRunning: prev.queue.length > 1,
+        };
+      }
+      return { ...prev, isRunning: !prev.isRunning };
+    });
+  }, []);
+
   const handleReset = useCallback(() => {
     if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-    setCursor(2);
-    setHeartbeatIdx(0);
-    setLogs(SIMULATION_LOGS.slice(0, 2));
+    setStreamState({
+      queue: SIMULATION_LOGS,
+      cursor: INITIAL_CURSOR,
+      logs: SIMULATION_LOGS.slice(0, INITIAL_CURSOR),
+      isRunning: true,
+    });
     setProbes(INITIAL_PROBES);
     setSelectedProbeId(null);
-    setSoarStatus('idle');
+    setHitlQueue(INITIAL_HITL_QUEUE);
     setAuditLog([]);
-    setIsRunning(true);
   }, []);
 
   const triggerScenario = useCallback((scenarioId: AttackScenarioId) => {
@@ -212,10 +267,15 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
       timestamp: now,
     }));
     const targetIds = new Set(SCENARIO_TARGET_PROBES[scenarioId]);
+    const incomingHitl = SCENARIO_HITL_ITEMS[scenarioId];
 
-    setSoarStatus('pending');
-    setSelectedProbeId(null);
-    setLogs((prev) => [...prev.slice(-108), ...scenarioLogs]);
+    setStreamState((prev) => ({
+      queue: scenarioLogs,
+      cursor: 1,
+      logs: [...prev.logs.slice(-106), scenarioLogs[0]],
+      isRunning: scenarioLogs.length > 1,
+    }));
+
     setProbes((prev) =>
       prev.map((probe) =>
         targetIds.has(probe.id)
@@ -227,27 +287,25 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
           : probe
       )
     );
+
+    // Enqueue scenario HITL items while preserving any existing unapproved pending items
+    setHitlQueue((prev) => {
+      const next = [...prev];
+      for (const item of incomingHitl) {
+        const existingIdx = next.findIndex((existing) => existing.id === item.id);
+        if (existingIdx === -1) {
+          next.push({ ...item, timestamp: now, status: 'pending' });
+        } else if (next[existingIdx].status !== 'pending') {
+          next[existingIdx] = { ...item, timestamp: now, status: 'pending' };
+        }
+      }
+      return next;
+    });
   }, []);
 
   const handleInjectAttackSpike = useCallback(() => {
     triggerScenario('ssh_cryptojack');
-    setCursor(SIMULATION_LOGS.length);
   }, [triggerScenario]);
-
-  const handleDismiss = useCallback(() => {
-    const now = new Date().toTimeString().slice(0, 8);
-    setSoarStatus('idle');
-    setAuditLog((prev) => [
-      {
-        id: `dismiss-${Date.now()}`,
-        timestamp: now,
-        mode: soarMode,
-        action: t.soc.soar.dismissAuditMsg,
-        outcome: 'dismissed',
-      },
-      ...prev,
-    ]);
-  }, [soarMode, t.soc.soar.dismissAuditMsg]);
 
   useEffect(() => {
     if (!onSnapshotReady) return;
@@ -256,15 +314,27 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
       timestamp: new Date().toISOString(),
       soarMode,
       soarStatus,
+      streamStatus,
       currentAnomalyScore: currentEvent?.anomalyScore ?? 0.08,
       threshold: ANOMALY_THRESHOLD,
       eventsProcessed: logs.length,
       probesTotal: probes.length,
+      pendingHitlCount: pendingItems.length,
       probes,
       logs,
       auditTrail: auditLog,
     }));
-  }, [onSnapshotReady, soarMode, soarStatus, currentEvent, logs, probes, auditLog]);
+  }, [
+    onSnapshotReady,
+    soarMode,
+    soarStatus,
+    streamStatus,
+    currentEvent,
+    logs,
+    probes,
+    pendingItems.length,
+    auditLog,
+  ]);
 
   const activeThreatsCount = useMemo(
     () => probes.filter((p) => p.status === 'ACTIVE THREAT').length,
@@ -272,7 +342,11 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
   );
 
   const scoreValue = selectedProbe ? selectedProbe.score : (currentEvent?.anomalyScore ?? 0.08);
-  const isCriticalScore = scoreValue >= ANOMALY_THRESHOLD && soarStatus !== 'contained';
+  const selectedProbeContained = selectedProbe?.status === 'AI CONTAINED';
+  const isCriticalScore =
+    scoreValue >= ANOMALY_THRESHOLD &&
+    !selectedProbeContained &&
+    (selectedProbe ? selectedProbe.status === 'ACTIVE THREAT' : activeThreatsCount > 0);
 
   const scenarios: { id: AttackScenarioId; label: string }[] = [
     { id: 'ssh_cryptojack', label: t.soc.controls.scenarios.ssh_cryptojack },
@@ -283,44 +357,60 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
   return (
     <div className="space-y-4">
       {/* Dense Operator Toolbar + Multi-Scenario Attack Triggers */}
-      <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-obsidian-900 px-3.5 py-2.5 shadow-sm">
+      <div className="flex flex-col gap-2.5 rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 px-3.5 py-2.5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">
+          <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
             {t.soc.scenarioTitle}
           </p>
 
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              onClick={() => setIsRunning((prev) => !prev)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-porcelain-50 dark:bg-obsidian-850 px-2.5 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              onClick={handlePlayPauseReplay}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-porcelain-50 dark:bg-obsidian-850 px-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
-              {isRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              <span>{isRunning ? t.soc.controls.pause : t.soc.controls.play}</span>
+              {isStreamCompleted ? (
+                <>
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.soc.controls.replay}</span>
+                </>
+              ) : isRunning ? (
+                <>
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.soc.controls.pause}</span>
+                </>
+              ) : (
+                <>
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.soc.controls.play}</span>
+                </>
+              )}
             </button>
 
             <button
               type="button"
               onClick={stepForward}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 px-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-porcelain-100 dark:hover:bg-obsidian-850 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              disabled={isStreamCompleted}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 px-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-porcelain-100 dark:hover:bg-obsidian-850 disabled:opacity-45 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
-              <StepForward className="h-3.5 w-3.5 rtl:rotate-180" />
+              <StepForward className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
               <span className="hidden sm:inline">{t.soc.controls.step}</span>
             </button>
 
             <button
               type="button"
               onClick={handleInjectAttackSpike}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-rose-500/40 bg-rose-500/10 px-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-rose-500/45 bg-rose-500/10 px-2.5 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
             >
-              <Flame className="h-3.5 w-3.5" />
+              <Flame className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.soc.controls.injectAttack}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSpeedMultiplier((s) => (s === 1 ? 2 : 1))}
-              className="inline-flex h-8 items-center rounded-md border border-slate-200 dark:border-slate-700 px-2.5 font-mono text-[11px] font-semibold tabular-nums text-slate-600 dark:text-slate-300 hover:bg-porcelain-100 dark:hover:bg-obsidian-850 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              aria-label={`${t.soc.controls.speed}: ${speedMultiplier}x`}
+              className="inline-flex h-8 items-center rounded-md border border-slate-300 dark:border-slate-700 px-2.5 font-mono text-[11px] font-bold tabular-nums text-slate-700 dark:text-slate-200 hover:bg-porcelain-100 dark:hover:bg-obsidian-850 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
               {speedMultiplier}x
             </button>
@@ -330,16 +420,16 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
               onClick={handleReset}
               title={t.soc.controls.reset}
               aria-label={t.soc.controls.reset}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-porcelain-100 dark:hover:bg-obsidian-850 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-porcelain-100 dark:hover:bg-obsidian-850 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         {/* Multi-Scenario Attack Triggers */}
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-200/70 dark:border-slate-800 pt-2">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 me-1">
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-200 dark:border-slate-800 pt-2">
+          <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 me-1">
             {t.soc.controls.scenariosLabel}
           </span>
           {scenarios.map((sc) => (
@@ -347,9 +437,9 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
               key={sc.id}
               type="button"
               onClick={() => triggerScenario(sc.id)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700/80 bg-porcelain-50 dark:bg-obsidian-850 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:border-rose-500/50 hover:text-rose-600 dark:hover:text-rose-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-porcelain-50 dark:bg-obsidian-850 px-2.5 py-1 text-[11px] font-semibold text-slate-800 dark:text-slate-100 hover:border-rose-500/50 hover:text-rose-700 dark:hover:text-rose-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-rose-500/80" />
+              <span className="h-1.5 w-1.5 rounded-full bg-rose-500/85" />
               <span>{sc.label}</span>
             </button>
           ))}
@@ -361,62 +451,65 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
         <div
           className={`rounded-xl border p-3.5 transition-colors ${
             isCriticalScore
-              ? 'border-rose-500/40 bg-rose-500/8 dark:bg-rose-500/10'
-              : 'border-sky-500/35 bg-sky-500/5 dark:bg-sky-500/10'
+              ? 'border-rose-500/45 bg-rose-500/8 dark:bg-rose-500/12'
+              : 'border-sky-500/40 bg-sky-500/6 dark:bg-sky-500/12'
           }`}
         >
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
+          <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
             {t.soc.kpis.anomalyScore}
           </p>
           <p
             dir="ltr"
             className={`mt-1 font-display text-2xl sm:text-3xl font-bold tabular-nums tracking-tight text-start ${
               isCriticalScore
-                ? 'text-rose-600 dark:text-rose-400'
-                : 'text-sky-600 dark:text-sky-400'
+                ? 'text-rose-700 dark:text-rose-400'
+                : 'text-sky-700 dark:text-sky-300'
             }`}
           >
             {scoreValue.toFixed(3)}
           </p>
-          <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+          <p className="mt-0.5 font-mono text-[11px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
             {t.soc.kpis.anomalySub}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-3.5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 p-3.5">
+          <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
             {t.soc.kpis.eventsAnalyzed}
           </p>
           <p className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
             {logs.length}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
             {t.soc.kpis.eventsSub}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-3.5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 p-3.5">
+          <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
             {t.soc.kpis.activeThreats}
           </p>
           <p className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
             {activeThreatsCount}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
             {activeThreatsCount === 0
               ? t.soc.kpis.activeThreatsSubCont
               : t.soc.kpis.activeThreatsSubWatch}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-3.5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 p-3.5">
+          <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
             {t.soc.kpis.mttr}
           </p>
-          <p dir="ltr" className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50 text-start">
+          <p
+            dir="ltr"
+            className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50 text-start"
+          >
             {soarStatus === 'contained' ? '176 ms' : '28.4 ms'}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
             {soarStatus === 'contained' ? t.soc.kpis.mttrSubCont : t.soc.kpis.mttrSubWatch}
           </p>
         </div>
@@ -425,27 +518,27 @@ export function SocWorkspace({ compact = false, onSnapshotReady }: SocWorkspaceP
       {/* Main Split: LiveTerminal + XAI Reasoning Engine */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <LiveTerminal logs={logs} isRunning={isRunning} compact={compact} />
+          <LiveTerminal logs={logs} streamStatus={streamStatus} compact={compact} />
         </div>
         <div className="lg:col-span-5">
           <XaiReasoningPanel
             currentEvent={currentEvent}
             selectedProbe={selectedProbe}
             scoreHistory={scoreHistory}
-            isContained={soarStatus === 'contained'}
+            isContained={selectedProbe ? selectedProbeContained : activeThreatsCount === 0}
           />
         </div>
       </div>
 
-      {/* SOAR Action Bar */}
+      {/* SOAR Action Bar & Persistent Multi-Item HITL Queue */}
       <SoarActionBar
         mode={soarMode}
         onModeChange={setSoarMode}
         status={soarStatus}
-        stagedEvent={stagedPlaybookEvent}
+        pendingQueue={pendingItems}
         auditLog={auditLog}
-        onApproveContainment={() => executeContainment(soarMode)}
-        onDismissAlert={handleDismiss}
+        onApproveItem={(itemId) => approveQueueItem(itemId, soarMode)}
+        onDismissItem={dismissQueueItem}
       />
 
       {/* High-Density 36-Probe Security Telemetry Matrix */}

@@ -3,21 +3,21 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { TOTAL_SLIDES, useApp } from '../context/AppContext';
 import { SlideNavigation } from '../components/layout/SlideNavigation';
 import { Slide1_Title } from '../slides/Slide1_Title';
-import { Slide2_Threats } from '../slides/Slide2_Threats';
-import { Slide3_Detection } from '../slides/Slide3_Detection';
-import { Slide4_SOAR } from '../slides/Slide4_SOAR';
-import { Slide5_SOCDashboard } from '../slides/Slide5_SOCDashboard';
-import { Slide6_Challenges } from '../slides/Slide6_Challenges';
-import { Slide7_Conclusion } from '../slides/Slide7_Conclusion';
+import { Slide2_GoalRoadmap } from '../slides/Slide2_GoalRoadmap';
+import { Slide3_ThreatsTree } from '../slides/Slide3_ThreatsTree';
+import { Slide4_Pipeline } from '../slides/Slide4_Pipeline';
+import { Slide5_SOAR } from '../slides/Slide5_SOAR';
+import { Slide6_SOCDashboard } from '../slides/Slide6_SOCDashboard';
+import { Slide7_ChallengesGovernance } from '../slides/Slide7_ChallengesGovernance';
 
 const SLIDES = [
   Slide1_Title,
-  Slide2_Threats,
-  Slide3_Detection,
-  Slide4_SOAR,
-  Slide5_SOCDashboard,
-  Slide6_Challenges,
-  Slide7_Conclusion,
+  Slide2_GoalRoadmap,
+  Slide3_ThreatsTree,
+  Slide4_Pipeline,
+  Slide5_SOAR,
+  Slide6_SOCDashboard,
+  Slide7_ChallengesGovernance,
 ];
 
 export function PresentationPage() {
@@ -70,7 +70,7 @@ export function PresentationPage() {
   const xOffset = shouldReduceMotion ? 0 : (dir === 'rtl' ? -1 : 1) * slideDirection * 24;
 
   return (
-    <div className="flex min-h-[calc(100vh-3.5rem)] flex-col justify-between aegis-grid-bg">
+    <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col justify-between aegis-grid-bg">
       <main className="flex-1 flex items-center justify-center overflow-x-hidden">
         <AnimatePresence mode="wait">
           <motion.div

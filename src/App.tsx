@@ -3,7 +3,6 @@ import { AppProvider } from './context/AppContext';
 import { TopControlBar } from './components/layout/TopControlBar';
 import { PresentationPage } from './pages/PresentationPage';
 import { StandaloneDashboard } from './pages/StandaloneDashboard';
-import { ReportsPlaceholder } from './pages/ReportsPlaceholder';
 
 export default function App() {
   return (
@@ -13,10 +12,11 @@ export default function App() {
           <TopControlBar />
           <div className="flex-1">
             <Routes>
-              <Route path="/" element={<PresentationPage />} />
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<StandaloneDashboard />} />
-              <Route path="/reports" element={<ReportsPlaceholder />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="/presentation" element={<PresentationPage />} />
+              <Route path="/slides" element={<Navigate to="/presentation" replace />} />
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
         </div>
