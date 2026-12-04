@@ -80,7 +80,7 @@ export function XaiReasoningPanel({
     currentEvent?.shapFeatures ?? [
       { feature: 'auth_method_ed25519', value: 'nominal', weight: 0.03 },
       { feature: 'cpu_nice_drift', value: '0.4%', weight: 0.02 },
-      { feature: 'outbound_stratum_port', value: 'none', weight: 0.01 },
+      { feature: 'outbound_c2_channel', value: 'none', weight: 0.01 },
     ];
 
   const mitreTags = selectedProbe
