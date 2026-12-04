@@ -8,6 +8,7 @@ export interface ShapFeature {
 
 export interface LogEvent {
   id: string;
+  probeId?: string;
   timestamp: string;
   source: 'sshd' | 'systemd' | 'auditd' | 'kernel' | 'soar';
   severity: 'info' | 'warn' | 'critical' | 'action';
