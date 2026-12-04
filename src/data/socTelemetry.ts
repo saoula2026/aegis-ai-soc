@@ -15,7 +15,24 @@ export type ProbeStatus =
   | 'ANOMALY WATCH'
   | 'NOMINAL';
 
+export type ProbeSeverity = 'critical' | 'high' | 'medium' | 'low';
+
 export type AttackScenarioId = 'ssh_cryptojack' | 'dns_c2' | 'priv_esc';
+
+export type HitlTier = 'hitl_mandatory' | 'soar_auto_eligible';
+
+export interface HitlQueueItem {
+  id: string;
+  probeIds: string[];
+  tier: HitlTier;
+  severity: 'critical' | 'high';
+  title: Record<Language, string>;
+  riskReason: Record<Language, string>;
+  target: string;
+  command: string;
+  timestamp: string;
+  status: 'pending' | 'approved' | 'dismissed';
+}
 
 export interface SecurityProbe {
   id: string;
@@ -24,6 +41,7 @@ export interface SecurityProbe {
   target: string;
   score: number;
   status: ProbeStatus;
+  severity?: ProbeSeverity;
   latencyMs: number;
   mitre: string;
   shapFeatures: ShapFeature[];
@@ -34,6 +52,36 @@ export interface SecurityProbe {
     targetPid: string;
     targetBinary: string;
   };
+}
+
+const CRITICAL_SEVERITY_PROBES = new Set([
+  'PRB-01',
+  'PRB-07',
+  'PRB-13',
+  'PRB-14',
+  'PRB-15',
+  'PRB-25',
+]);
+const HIGH_SEVERITY_PROBES = new Set([
+  'PRB-03',
+  'PRB-04',
+  'PRB-09',
+  'PRB-10',
+  'PRB-17',
+  'PRB-19',
+  'PRB-22',
+  'PRB-26',
+  'PRB-29',
+  'PRB-33',
+]);
+const MEDIUM_SEVERITY_PROBES = new Set(['PRB-05', 'PRB-27', 'PRB-35']);
+
+export function getProbeSeverity(probe: SecurityProbe): ProbeSeverity {
+  if (probe.severity) return probe.severity;
+  if (CRITICAL_SEVERITY_PROBES.has(probe.id)) return 'critical';
+  if (HIGH_SEVERITY_PROBES.has(probe.id)) return 'high';
+  if (MEDIUM_SEVERITY_PROBES.has(probe.id)) return 'medium';
+  return 'low';
 }
 
 export const INITIAL_PROBES: SecurityProbe[] = [
@@ -893,9 +941,9 @@ export const INITIAL_PROBES: SecurityProbe[] = [
 ];
 
 export const SCENARIO_TARGET_PROBES: Record<AttackScenarioId, string[]> = {
-  ssh_cryptojack: ['PRB-01', 'PRB-04', 'PRB-07', 'PRB-13', 'PRB-14', 'PRB-15', 'PRB-25'],
+  ssh_cryptojack: ['PRB-01', 'PRB-07', 'PRB-13', 'PRB-14', 'PRB-15'],
   dns_c2: ['PRB-09', 'PRB-10', 'PRB-12', 'PRB-17', 'PRB-33', 'PRB-35'],
-  priv_esc: ['PRB-03', 'PRB-16', 'PRB-18', 'PRB-19', 'PRB-20', 'PRB-21', 'PRB-24', 'PRB-31', 'PRB-36'],
+  priv_esc: ['PRB-03', 'PRB-16', 'PRB-19', 'PRB-20', 'PRB-21', 'PRB-24', 'PRB-31', 'PRB-36'],
 };
 
 export const SCENARIO_STREAM_LOGS: Record<AttackScenarioId, LogEvent[]> = {
@@ -1027,58 +1075,134 @@ export const SCENARIO_STREAM_LOGS: Record<AttackScenarioId, LogEvent[]> = {
   ],
 };
 
-export const BACKGROUND_HEARTBEAT_LOGS: Omit<LogEvent, 'id' | 'timestamp'>[] = [
+export const INITIAL_HITL_QUEUE: HitlQueueItem[] = [
   {
-    source: 'kernel',
-    severity: 'info',
-    rawLog:
-      '[AEGIS-eBPF] 36 probes heartbeat OK · avg_infer=3.4ms · PSI=0.18 · auth_queue=0',
-    anomalyScore: 0.09,
-    stage: 'nominal',
-    mitreTags: [],
-    shapFeatures: [
-      { feature: 'ebpf_ringbuf_drops', value: '0', weight: 0.01 },
-      { feature: 'psi_embedding_drift', value: '0.18', weight: 0.02 },
-    ],
-    reasoning: {
-      fr: 'Télémétrie continue des 36 sondes active sans dérive de distribution détectée.',
-      en: 'Continuous 36-probe telemetry heartbeat nominal with zero distribution drift.',
-      ar: 'نبض القياس المستمر للمجسات الـ 36 سليم دون أي انحراف في التوزيع.',
+    id: 'hitl-admin-login',
+    probeIds: ['PRB-01'],
+    tier: 'hitl_mandatory',
+    severity: 'critical',
+    title: {
+      fr: 'Connexion admin suspecte (svc_ml / force brute root)',
+      en: 'Suspicious Admin Login (svc_ml / root brute-force)',
+      ar: 'تسجيل دخول إداري مشبوه (svc_ml / هجوم root)',
     },
+    riskReason: {
+      fr: '42 tentatives/s depuis 185.220.101.47 suivies d’une authentification par mot de passe sur svc_ml.',
+      en: '42 req/s burst from 185.220.101.47 followed by password login on svc_ml.',
+      ar: '42 محاولة/ثا من 185.220.101.47 متبوعة بدخول بكلمة مرور على svc_ml.',
+    },
+    target: 'svc_ml · 185.220.101.47',
+    command: 'iptables -I INPUT -s 185.220.101.47 -j DROP && usermod -L svc_ml',
+    timestamp: '08:14:22',
+    status: 'pending',
   },
   {
-    source: 'auditd',
-    severity: 'info',
-    rawLog:
-      'type=PROCTITLE msg=audit: comm="python3" cmd="/opt/aegis/ae_scorer.py --tau=0.720" uid=998 [PRB-28]',
-    anomalyScore: 0.11,
-    stage: 'nominal',
-    mitreTags: [],
-    shapFeatures: [
-      { feature: 'infer_qps_load', value: '142 req/s', weight: 0.03 },
-      { feature: 'ima_sha256_match', value: 'verified', weight: 0.01 },
-    ],
-    reasoning: {
-      fr: 'Inférence Autoencoder en temps réel conforme au budget de latence (< 50 ms).',
-      en: 'Real-time Autoencoder scoring operating well within < 50 ms SLA budget.',
-      ar: 'محرك الاستدلال Autoencoder يعمل بسلاسة ضمن سقف زمن الاستجابة (< 50 مللي ثانية).',
+    id: 'hitl-isolate-server',
+    probeIds: ['PRB-07', 'PRB-13', 'PRB-14', 'PRB-15'],
+    tier: 'hitl_mandatory',
+    severity: 'critical',
+    title: {
+      fr: 'Isolation du serveur critique (prod-ai-tissemsilt-01 · xmrig :3333)',
+      en: 'Critical Server Isolation (prod-ai-tissemsilt-01 · xmrig :3333)',
+      ar: 'عزل الخادم الحرج (prod-ai-tissemsilt-01 · xmrig :3333)',
     },
-  },
-  {
-    source: 'soar',
-    severity: 'action',
-    rawLog:
-      '[AI-SOAR] Policy check verified: PRB-04, PRB-10, PRB-17, PRB-22, PRB-26, PRB-33 rules enforced.',
-    anomalyScore: 0.12,
-    stage: 'nominal',
-    mitreTags: ['M1037 · Active Enforcement'],
-    shapFeatures: [
-      { feature: 'soar_rules_synced', value: '6/6 active', weight: 0.02 },
-    ],
-    reasoning: {
-      fr: 'Règles de confinement actives synchronisées sur iptables et Cilium eBPF.',
-      en: 'Active containment policies synchronized across kernel iptables and Cilium eBPF.',
-      ar: 'سياسات الاحتواء النشطة متزامنة عبر iptables ونواة Cilium eBPF.',
+    riskReason: {
+      fr: 'Exécution /tmp/.sysd/xmrig (CPU 98,4 %) avec socket sortant Stratum :3333.',
+      en: '/tmp/.sysd/xmrig execution (98.4% CPU) paired with outbound Stratum :3333 socket.',
+      ar: 'تشغيل /tmp/.sysd/xmrig (استهلاك 98.4% للمعالج) مع اتصال Stratum عبر المنفذ 3333.',
     },
+    target: 'prod-ai-tissemsilt-01 · PID 48219 (:3333)',
+    command:
+      'iptables -I OUTPUT -d 194.169.175.88 -p tcp --dport 3333 -j DROP && kill -9 48219 && rm -rf /tmp/.sysd',
+    timestamp: '08:14:31',
+    status: 'pending',
   },
 ];
+
+export const SCENARIO_HITL_ITEMS: Record<AttackScenarioId, HitlQueueItem[]> = {
+  ssh_cryptojack: INITIAL_HITL_QUEUE,
+  dns_c2: [
+    {
+      id: 'hitl-dns-c2-egress',
+      probeIds: ['PRB-09', 'PRB-12', 'PRB-17', 'PRB-35'],
+      tier: 'soar_auto_eligible',
+      severity: 'high',
+      title: {
+        fr: 'Blocage tunnel DNS & balise C2 (91.240.118.22)',
+        en: 'DNS Tunnel & C2 Beacon Egress Drop (91.240.118.22)',
+        ar: 'حظر نفق DNS وإشارة C2 الصادرة (91.240.118.22)',
+      },
+      riskReason: {
+        fr: 'Entropie TXT élevée (4,48 bits) et périodicité C2 déterministe détectée par LSTM.',
+        en: 'High TXT subdomain entropy (4.48 bits) paired with deterministic C2 beacon.',
+        ar: 'إنتروبيا TXT مرتفعة (4.48 بت) مقترنة بإشارة C2 دورية.',
+      },
+      target: 'coredns-01 · 91.240.118.22',
+      command: 'iptables -I OUTPUT -d 91.240.118.22 -j DROP && rndc flush',
+      timestamp: '08:15:10',
+      status: 'pending',
+    },
+    {
+      id: 'hitl-ssrf-pod-isolate',
+      probeIds: ['PRB-10', 'PRB-33'],
+      tier: 'hitl_mandatory',
+      severity: 'critical',
+      title: {
+        fr: 'Isolation Pod API critique (SSRF 169.254.169.254)',
+        en: 'Critical API Pod Isolation (SSRF 169.254.169.254)',
+        ar: 'عزل حاوية API الحرجة (هجوم SSRF 169.254.169.254)',
+      },
+      riskReason: {
+        fr: 'Sonde IMDS métadonnées cloud depuis un pod applicatif en production.',
+        en: 'Cloud metadata IMDS probe originating from production API workload.',
+        ar: 'محاولة استعلام بيانات التعريف السحابية من حاوية تطبيق إنتاجية.',
+      },
+      target: 'api-pod:egress · 169.254.169.254',
+      command: 'cilium policy enforce strict-egress --pod api-pod',
+      timestamp: '08:15:12',
+      status: 'pending',
+    },
+  ],
+  priv_esc: [
+    {
+      id: 'hitl-priv-esc-lock',
+      probeIds: ['PRB-03', 'PRB-16', 'PRB-19'],
+      tier: 'hitl_mandatory',
+      severity: 'critical',
+      title: {
+        fr: 'Verrouillage compte privilégié (sudo / ptrace sur sshd)',
+        en: 'Privileged Account Lockout (sudo / ptrace on sshd)',
+        ar: 'قفل حساب الامتيازات المشبوه (sudo / ptrace على sshd)',
+      },
+      riskReason: {
+        fr: 'Lecture /etc/shadow et tentative PTRACE_ATTACH sur le démon sshd.',
+        en: '/etc/shadow read probe paired with PTRACE_ATTACH targeting sshd.',
+        ar: 'محاولة قراءة /etc/shadow مقترنة بحقن PTRACE_ATTACH نحو sshd.',
+      },
+      target: 'svc_ml (uid=1004) · PID 50112',
+      command: 'usermod -L svc_ml && kill -9 50112',
+      timestamp: '08:15:20',
+      status: 'pending',
+    },
+    {
+      id: 'hitl-kernel-quarantine',
+      probeIds: ['PRB-20', 'PRB-21', 'PRB-24', 'PRB-31', 'PRB-36'],
+      tier: 'hitl_mandatory',
+      severity: 'critical',
+      title: {
+        fr: 'Quarantaine intégrité noyau (tentative LD_PRELOAD)',
+        en: 'Kernel Integrity Quarantine (LD_PRELOAD Attempt)',
+        ar: 'حجر سلامة النواة (محاولة اختطاف LD_PRELOAD)',
+      },
+      riskReason: {
+        fr: 'Détournement LD_PRELOAD détecté dans /tmp/.libhook.so sur l’hôte critique.',
+        en: 'LD_PRELOAD shared-library hijack detected via /tmp/.libhook.so on core node.',
+        ar: 'رصد محاولة حقن مكتبة عبر LD_PRELOAD من /tmp/.libhook.so على العقدة الرئيسية.',
+      },
+      target: 'prod-ai-tissemsilt-01 · /tmp/.libhook.so',
+      command: 'rm -f /tmp/.libhook.so && quarantine prod-ai-tissemsilt-01',
+      timestamp: '08:15:23',
+      status: 'pending',
+    },
+  ],
+};
