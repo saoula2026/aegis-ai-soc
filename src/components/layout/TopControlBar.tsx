@@ -50,7 +50,7 @@ export function TopControlBar() {
               {t.meta.brand}
             </span>
             <span className="hidden sm:inline-block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-0.5 truncate">
-              {t.meta.university}
+              {t.meta.universityShort}
             </span>
           </div>
         </Link>

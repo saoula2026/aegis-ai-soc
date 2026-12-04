@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, BrainCircuit, CheckCircle2, Clock, Info, Layers, Sparkles } from 'lucide-react';
+import { ArrowRight, BarChart3, BrainCircuit, CheckCircle2, Clock, Layers, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export function Slide4_Pipeline() {
@@ -24,7 +24,7 @@ export function Slide4_Pipeline() {
         </p>
       </div>
 
-      {/* Unified Horizontal Connected 4-Stage Pipeline Chain */}
+      {/* Unified Horizontal Connected 4-Stage Pipeline Flow */}
       <div className="space-y-2">
         <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
           {t.slide4.pipelineTitle}
@@ -86,7 +86,7 @@ export function Slide4_Pipeline() {
         </div>
       </div>
 
-      {/* Stage Deep-Dive + Explainability Scope Clarification */}
+      {/* Stage Deep-Dive + Visual SHAP Feature Attribution Diagram */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-7">
           <AnimatePresence mode="wait">
@@ -151,9 +151,52 @@ export function Slide4_Pipeline() {
           </AnimatePresence>
         </div>
 
-        {/* Right 5 cols: XAI Forensic Value + Methodological Clarification */}
+        {/* Right 5 cols: Visual SHAP Attribution Mini-Diagram + XAI Trust Note */}
         <div className="lg:col-span-5 flex flex-col gap-4">
-          <div className="flex-1 rounded-xl border border-emerald-500/35 bg-emerald-500/6 dark:bg-emerald-500/12 p-4 sm:p-5">
+          <div className="rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 p-4 shadow-sm space-y-3">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h4 className="font-display text-sm font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
+                  <BarChart3 className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true" />
+                  <span>{t.slide4.shapVisualTitle}</span>
+                </h4>
+                <p className="mt-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  {t.slide4.shapVisualSubtitle}
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              {t.slide4.shapExampleDrivers.map((driver, i) => {
+                const pct = Math.min((driver.weight / 0.5) * 100, 100);
+                return (
+                  <div key={driver.feature} className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span dir="ltr" className="font-mono text-[11px] font-semibold text-slate-800 dark:text-slate-100 truncate">
+                        {driver.feature} <span className="text-slate-500 dark:text-slate-400">({driver.tag})</span>
+                      </span>
+                      <span
+                        dir="ltr"
+                        className={`font-mono text-[11px] font-bold tabular-nums shrink-0 ${
+                          i === 0 ? 'text-rose-700 dark:text-rose-400' : 'text-sky-700 dark:text-sky-300'
+                        }`}
+                      >
+                        +{driver.weight.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-porcelain-200 dark:bg-obsidian-800 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${i === 0 ? 'bg-rose-500' : 'bg-sky-500'}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex-1 rounded-xl border border-emerald-500/35 bg-emerald-500/6 dark:bg-emerald-500/12 p-4">
             <div className="flex items-start gap-3">
               <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <div>
@@ -161,22 +204,8 @@ export function Slide4_Pipeline() {
                   <span>{t.slide4.xaiNoteTitle}</span>
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                 </h4>
-                <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-200 sm:text-sm">
+                <p className="mt-1 text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-200 sm:text-sm">
                   {t.slide4.xaiNoteBody}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex-1 rounded-xl border border-sky-500/35 bg-sky-500/6 dark:bg-sky-500/12 p-4 sm:p-5">
-            <div className="flex items-start gap-3">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-              <div>
-                <h4 className="font-display text-sm font-bold text-slate-900 dark:text-slate-50">
-                  {t.slide4.xaiScopeTitle}
-                </h4>
-                <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-200 sm:text-sm">
-                  {t.slide4.xaiScopeBody}
                 </p>
               </div>
             </div>

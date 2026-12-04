@@ -62,7 +62,7 @@ export const SIMULATION_LOGS: LogEvent[] = [
     shapFeatures: [
       { feature: 'cron_schedule_match', value: '08:14 UTC+1', weight: 0.04 },
       { feature: 'parent_pid_systemd', value: 'PID 1', weight: 0.03 },
-      { feature: 'outbound_stratum_port', value: 'none', weight: 0.01 },
+      { feature: 'outbound_c2_channel', value: 'none', weight: 0.01 },
     ],
     reasoning: {
       fr: 'Tâche planifiée systemd conforme à la ligne de base temporelle du serveur Ubuntu 24.04.',
@@ -199,26 +199,26 @@ export const SIMULATION_LOGS: LogEvent[] = [
     source: 'auditd',
     severity: 'critical',
     rawLog:
-      'type=EXECVE msg=audit(1733040868.904:924): argc=5 a0="/tmp/.sysd/xmrig" a1="-o" a2="pool.minexmr.com:3333" a3="--donate-level=0" a4="--background"',
+      'type=EXECVE msg=audit(1733040868.904:924): argc=4 a0="/tmp/.sysd/poly_agent" a1="--obfuscate=aes" a2="--c2=194.169.175.88:8443" a3="--daemon"',
     anomalyScore: 0.96,
     stage: 'critical',
-    mitreTags: ['T1496 · Resource Hijacking', 'T1059.004 · Unix Shell'],
+    mitreTags: ['T1027 · Polymorphic Payload', 'T1059.004 · Unix Shell'],
     shapFeatures: [
-      { feature: 'outbound_stratum_port', value: ':3333', weight: 0.43 },
-      { feature: 'exec_from_tmp_hidden', value: '/tmp/.sysd/xmrig', weight: 0.31 },
+      { feature: 'polymorphic_elf_entropy', value: '7.84 bits/B', weight: 0.43 },
+      { feature: 'exec_from_tmp_hidden', value: '/tmp/.sysd/poly_agent', weight: 0.31 },
       { feature: 'syscall_entropy_shift', value: '3.92σ', weight: 0.19 },
     ],
     reasoning: {
-      fr: 'Détection confirmée de Cryptojacking : exécution en arrière-plan du binaire /tmp/.sysd/xmrig avec connexion Stratum (:3333).',
-      en: 'Confirmed Cryptojacking execution: hidden binary /tmp/.sysd/xmrig spawned in background targeting mining pool port 3333.',
-      ar: 'تأكيد هجوم تعدين خفي: تشغيل الملف /tmp/.sysd/xmrig في الخلفية والاتصال بمجمع تعدين عبر المنفذ 3333.',
+      fr: 'Détection comportementale d’une charge polymorphe Zero-Day : exécution de /tmp/.sysd/poly_agent avec canal C2 chiffré (:8443).',
+      en: 'Behavioral detection of zero-signature polymorphic payload: hidden /tmp/.sysd/poly_agent spawning encrypted C2 channel (:8443).',
+      ar: 'رصد سلوكي لحمولة متعددة الأشكال (Zero-Day): تشغيل /tmp/.sysd/poly_agent وفتح قناة تحكم مشفرة (:8443).',
     },
     playbook: {
       command:
         'iptables -I INPUT -s 185.220.101.47 -j DROP && kill -9 48219 && rm -rf /tmp/.sysd',
       targetIp: '185.220.101.47',
       targetPid: '48219',
-      targetBinary: '/tmp/.sysd/xmrig',
+      targetBinary: '/tmp/.sysd/poly_agent',
     },
   },
   {
@@ -227,26 +227,26 @@ export const SIMULATION_LOGS: LogEvent[] = [
     source: 'kernel',
     severity: 'critical',
     rawLog:
-      'Dec  1 08:14:31 prod-ai-tissemsilt-01 kernel: [eBPF-probe] pid=48219 comm="xmrig" cpu_util=98.4% nice=19 dst=194.169.175.88:3333',
+      'Dec  1 08:14:31 prod-ai-tissemsilt-01 kernel: [eBPF-probe] pid=48219 comm="kworker" exe="/tmp/.sysd/poly_agent" dst=194.169.175.88:8443',
     anomalyScore: 0.98,
     stage: 'critical',
-    mitreTags: ['T1496 · Resource Hijacking', 'T1036 · Masquerading'],
+    mitreTags: ['T1027 · Polymorphic Zero-Day', 'T1036 · Masquerading'],
     shapFeatures: [
-      { feature: 'cpu_saturation_nice19', value: '98.4%', weight: 0.44 },
-      { feature: 'outbound_stratum_port', value: ':3333', weight: 0.33 },
+      { feature: 'argv0_comm_mismatch', value: 'poly_agent!=kworker', weight: 0.44 },
+      { feature: 'outbound_c2_tls_beacon', value: '194.169.175.88:8443', weight: 0.33 },
       { feature: 'exec_from_tmp_hidden', value: 'PID 48219', weight: 0.19 },
     ],
     reasoning: {
-      fr: 'Saturation CPU à 98,4 % (priorité nice=19) et flux TCP sortant persistant vers pool Stratum. Confinement SOAR immédiat recommandé.',
-      en: 'CPU saturation at 98.4% (nice=19) coupled with active Stratum socket from PID 48219. Immediate SOAR containment recommended.',
-      ar: 'تشبع المعالج بنسبة 98.4% مع اتصال Stratum نشط من العملية PID 48219. يوصى بالاحتواء الفوري عبر SOAR.',
+      fr: 'Processus polymorphe masqué en thread noyau kworker avec canal C2 actif (:8443) sur PID 48219. Isolation critique HITL requise.',
+      en: 'Polymorphic payload masquerading as kworker with active C2 egress (:8443) from PID 48219. HITL isolation approval required.',
+      ar: 'عملية متغيرة الشكل تنتحل اسم النواة kworker مع اتصال تحكم نشط (:8443) من PID 48219. يتطلب موافقة HITL للعزل.',
     },
     playbook: {
       command:
         'iptables -I INPUT -s 185.220.101.47 -j DROP && kill -9 48219 && rm -rf /tmp/.sysd',
       targetIp: '185.220.101.47',
       targetPid: '48219',
-      targetBinary: '/tmp/.sysd/xmrig',
+      targetBinary: '/tmp/.sysd/poly_agent',
     },
   },
 ];
@@ -256,31 +256,31 @@ export const CONTAINMENT_LOGS: Omit<LogEvent, 'id' | 'timestamp'>[] = [
     source: 'soar',
     severity: 'action',
     rawLog:
-      '[AEGIS-SOAR] Playbook #PB-1496 executed: iptables -I INPUT -s 185.220.101.47 -j DROP && iptables -I OUTPUT -d 194.169.175.88 -j DROP',
+      '[AEGIS-SOAR] Playbook #PB-1027 executed: iptables -I INPUT -s 185.220.101.47 -j DROP && iptables -I OUTPUT -d 194.169.175.88 -j DROP',
     anomalyScore: 0.32,
     stage: 'contained',
     mitreTags: ['M1037 · Filter Network Traffic'],
     shapFeatures: [
       { feature: 'ssh_fail_velocity_30s', value: '0 (blocked)', weight: 0.05 },
-      { feature: 'outbound_stratum_port', value: 'dropped', weight: 0.04 },
-      { feature: 'cpu_saturation_nice19', value: 'terminating', weight: 0.06 },
+      { feature: 'outbound_c2_tls_beacon', value: 'dropped', weight: 0.04 },
+      { feature: 'polymorphic_elf_entropy', value: 'terminating', weight: 0.06 },
     ],
     reasoning: {
-      fr: 'Règles pare-feu noyau injectées : trafic entrant de 185.220.101.47 et flux Stratum sortant bloqués en moins de 180 ms.',
-      en: 'Kernel firewall rules enforced: inbound attacker IP and outbound Stratum pool socket dropped in under 180 ms.',
-      ar: 'تم تطبيق قواعد الجدار الناري على مستوى النواة: حظر عنوان المهاجم وإسقاط اتصال التعدين خلال أقل من 180 مللي ثانية.',
+      fr: 'Règles pare-feu noyau injectées : trafic entrant de 185.220.101.47 et flux C2 sortant bloqués en moins de 180 ms.',
+      en: 'Kernel firewall rules enforced: inbound attacker IP and outbound C2 socket dropped in under 180 ms.',
+      ar: 'تم تطبيق قواعد الجدار الناري: حظر عنوان المهاجم وإسقاط قناة التحكم الصادرة خلال أقل من 180 مللي ثانية.',
     },
   },
   {
     source: 'soar',
     severity: 'action',
     rawLog:
-      '[AEGIS-SOAR] Process PID 48219 (/tmp/.sysd/xmrig) terminated via SIGKILL; artifact purged; svc_ml locked. CPU restored to 4.1%.',
+      '[AEGIS-SOAR] Process PID 48219 (/tmp/.sysd/poly_agent) terminated via SIGKILL; artifact purged; svc_ml locked.',
     anomalyScore: 0.09,
     stage: 'contained',
     mitreTags: ['Containment Verified'],
     shapFeatures: [
-      { feature: 'cpu_saturation_nice19', value: '4.1% nominal', weight: 0.02 },
+      { feature: 'argv0_comm_mismatch', value: 'resolved', weight: 0.02 },
       { feature: 'exec_from_tmp_hidden', value: 'purged', weight: 0.01 },
       { feature: 'auth_method_ed25519', value: 'enforced', weight: 0.01 },
     ],
