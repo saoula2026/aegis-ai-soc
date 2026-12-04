@@ -42,8 +42,6 @@ export interface TranslationContent {
     title: string;
     subtitle: string;
     teamLabel: string;
-    problematiqueLabel: string;
-    problematiqueText: string;
     startDeckBtn: string;
     openSocBtn: string;
     archStackTitle: string;
@@ -51,26 +49,25 @@ export interface TranslationContent {
     archLayers: Array<{
       layer: string;
       title: string;
-      detail: string;
+      signalTag: string;
       metricValue: string;
-      metricLabel: string;
     }>;
   };
   slide2: {
     kicker: string;
     title: string;
     subtitle: string;
-    whyLabel: string;
-    whyText: string;
-    goalLabel: string;
-    goalText: string;
-    timelineTitle: string;
-    horizonLabel: string;
+    objectivesTitle: string;
+    objectives: Array<{
+      step: string;
+      title: string;
+      tags: string[];
+    }>;
+    roadmapTitle: string;
     stages: Array<{
       stage: string;
-      tag: string;
       title: string;
-      desc: string;
+      tag: string;
       metric: string;
     }>;
     ctaNext: string;
@@ -80,27 +77,22 @@ export interface TranslationContent {
     kicker: string;
     title: string;
     subtitle: string;
-    compareAriaLabel: string;
-    modeLegacy: string;
-    modeAi: string;
-    metrics: Array<{
-      label: string;
-      legacyValue: string;
-      aiValue: string;
-      delta: string;
+    treeRootLabel: string;
+    treeBranches: Array<{
+      threat: string;
+      legacyGap: string;
+      aiFix: string;
     }>;
-    vectorsTitle: string;
+    tableTitle: string;
     tableHeaders: {
-      id: string;
-      vector: string;
+      dimension: string;
       legacy: string;
       ai: string;
     };
-    vectors: Array<{
-      code: string;
-      name: string;
-      legacyGap: string;
-      aiAdvantage: string;
+    comparisonRows: Array<{
+      dimension: string;
+      legacy: string;
+      ai: string;
     }>;
   };
   slide4: {
@@ -113,9 +105,9 @@ export interface TranslationContent {
     stages: Array<{
       step: string;
       name: string;
-      model: string;
+      subNodes: string[];
       formula: string;
-      detail: string;
+      inputTag: string;
       outputTag: string;
       latency: string;
     }>;
@@ -126,8 +118,6 @@ export interface TranslationContent {
       weight: number;
       tag: string;
     }>;
-    xaiNoteTitle: string;
-    xaiNoteBody: string;
   };
   slide5: {
     kicker: string;
@@ -136,55 +126,47 @@ export interface TranslationContent {
     definitions: Array<{
       acronym: string;
       fullName: string;
-      role: string;
     }>;
-    loopTitle: string;
-    loopSteps: Array<{
-      phase: string;
-      title: string;
-      detail: string;
-    }>;
-    policyTitle: string;
-    policyBadge: string;
-    tiers: Array<{
-      tier: string;
-      confidence: string;
-      blastRadius: string;
-      mode: string;
-      example: string;
+    inputNodeLabel: string;
+    inputNodeTag: string;
+    gateQuestion: string;
+    soarBranch: {
+      condition: string;
+      action: string;
+      examples: string[];
       command: string;
-    }>;
+      latency: string;
+    };
+    hitlBranch: {
+      condition: string;
+      gate: string;
+      examples: string[];
+      outcomes: [string, string];
+      command: string;
+    };
   };
   slide6: {
     kicker: string;
     title: string;
     subtitle: string;
+    soarBadge: string;
+    hitlBadge: string;
     expandBtn: string;
   };
   slide7: {
     kicker: string;
     title: string;
     subtitle: string;
-    topTierLabel: string;
-    attackSurfaceLabel: string;
-    countermeasureLabel: string;
-    topRisks: Array<{
+    riskHeader: string;
+    safeguardHeader: string;
+    matrixRows: Array<{
       id: string;
-      category: string;
-      title: string;
-      riskLevel: string;
-      threat: string;
-      distinctionNote: string;
-      defense: string;
+      riskTitle: string;
+      riskTag: string;
+      safeguardTitle: string;
+      safeguardTag: string;
     }>;
-    foundationLabel: string;
-    foundationTitle: string;
-    foundationSubtitle: string;
-    foundationPillars: Array<{
-      title: string;
-      badge: string;
-      desc: string;
-    }>;
+    anchorPill: string;
   };
   soc: {
     headerTitle: string;
@@ -275,6 +257,7 @@ export interface TranslationContent {
     matrix: {
       title: string;
       subtitle: string;
+      probeCounterUnit: string;
       searchPlaceholder: string;
       resetFilters: string;
       filters: {
@@ -286,12 +269,11 @@ export interface TranslationContent {
       };
       domains: {
         all: string;
-        auth: string;
-        network: string;
-        process: string;
-        integrity: string;
-        ai_sec: string;
-        cloud: string;
+        nlp_logs: string;
+        entropy_auth: string;
+        dl_malware: string;
+        lstm_chains: string;
+        soar_governance: string;
       };
       columns: {
         id: string;
@@ -329,13 +311,13 @@ export const translations: Record<Language, TranslationContent> = {
       universityShort: 'Université de Tissemsilt',
       faculty: 'Faculté des Sciences et de la Technologie',
       degree: 'Master 1 Intelligence Artificielle',
-      course: 'Module : Technologies émergentes',
+      course: 'Technologies émergentes · Sujet 2',
       professorLabel: 'Encadré par',
       professorName: 'M. Safa',
       teamMembers: ['Saoula Youcef Abderrazak', 'Hallali IzzeDdine', 'Boughna Samir'],
       presentationTitle: 'Systèmes de cybersécurité améliorés par l’IA',
       presentationSubtitle:
-        'Détection comportementale temps réel, explicabilité SHAP (XAI) et réponse SOAR encadrée par HITL.',
+        'Détection comportementale temps réel, XAI (SHAP) et réponse SOAR + HITL.',
       academicYear: 'Année Universitaire 2025 / 2026',
     },
     nav: {
@@ -354,455 +336,386 @@ export const translations: Record<Language, TranslationContent> = {
       keyboardHint: 'Flèches ← →, Espace ou F (plein écran)',
     },
     slidesMeta: [
-      { id: 1, shortTitle: 'Titre & Contexte' },
-      { id: 2, shortTitle: 'Objectif & Feuille de Route' },
-      { id: 3, shortTitle: 'Limites & Tableau Comparatif' },
-      { id: 4, shortTitle: 'Pipeline Unifié IA & XAI' },
-      { id: 5, shortTitle: 'SOAR & Supervision HITL' },
-      { id: 6, shortTitle: 'Labo AI-SOC en Direct' },
-      { id: 7, shortTitle: 'Défis & Gouvernance' },
+      { id: 1, shortTitle: 'Titre & Équipe' },
+      { id: 2, shortTitle: 'Objectifs & Trajectoire' },
+      { id: 3, shortTitle: 'Arbre Menaces & Comparatif' },
+      { id: 4, shortTitle: 'Pipeline Unifié IA / XAI' },
+      { id: 5, shortTitle: 'Routeur SOAR vs HITL' },
+      { id: 6, shortTitle: 'Labo Live (35 Sondes)' },
+      { id: 7, shortTitle: 'Défis & Garde-Fous' },
     ],
     slide1: {
-      kicker: 'Sujet 2 • Master 1 Intelligence Artificielle',
+      kicker: 'Master 1 IA • Technologies émergentes — Sujet 2',
       title: 'Systèmes de cybersécurité améliorés par l’IA',
-      subtitle:
-        'Détection comportementale en temps réel (Zero-Day & malwares polymorphes), couche explicable XAI (SHAP) et réponse automatisée SOAR gouvernée par HITL.',
-      teamLabel: 'Équipe',
-      problematiqueLabel: 'Problématique',
-      problematiqueText:
-        'Comment détecter les attaques Zero-Day et réduire ~70 % de faux positifs des SOC statiques tout en gardant le contrôle humain sur les décisions critiques ?',
+      subtitle: 'Détection temps réel · Explicabilité XAI (SHAP) · Réponse SOAR & HITL',
+      teamLabel: 'Équipe de recherche',
       startDeckBtn: 'Explorer la présentation',
       openSocBtn: 'Ouvrir le Labo SOC',
-      archStackTitle: 'Architecture unifiée en 3 couches',
-      archStackSubtitle: 'Télémétrie temps réel · Ubuntu 24.04 LTS',
+      archStackTitle: 'Architecture en 3 niveaux',
+      archStackSubtitle: 'Flux temps réel · Ubuntu 24.04 LTS',
       archLayers: [
         {
-          layer: 'C1',
-          title: 'Télémétrie & Journaux',
-          detail: 'Flux auth.log, auditd & sondes noyau eBPF',
+          layer: '01',
+          title: 'Journaux & Télémétrie',
+          signalTag: 'auth.log · NLP · Entropie',
           metricValue: '1,2 ms',
-          metricLabel: 'ingestion',
         },
         {
-          layer: 'C2',
-          title: 'IA Comportementale + XAI (SHAP)',
-          detail: 'Autoencoder (MSE > τ), LSTM & attribution SHAP',
+          layer: '02',
+          title: 'IA + XAI (SHAP)',
+          signalTag: 'Autoencoder · LSTM · SHAP',
           metricValue: 'τ = 0,720',
-          metricLabel: 'seuil',
         },
         {
-          layer: 'C3',
+          layer: '03',
           title: 'Réponse SOAR + HITL',
-          detail: 'Confinement gradué sous validation humaine',
+          signalTag: 'Playbooks · Porte Humaine',
           metricValue: '< 200 ms',
-          metricLabel: 'action',
         },
       ],
     },
     slide2: {
-      kicker: 'Objectif & Trajectoire • Sujet 2',
-      title: 'Pourquoi l’IA & Feuille de Route',
-      subtitle:
-        'Passer d’un tri manuel saturé d’alertes à une défense comportementale rapide, explicable et maîtrisée.',
-      whyLabel: 'Constat initial',
-      whyText:
-        'Les règles statiques laissent passer les charges polymorphes et saturent les analystes de faux positifs.',
-      goalLabel: 'Objectif clé',
-      goalText:
-        'Détecter les menaces Zero-Day en temps réel, réduire la fatigue d’alerte et encadrer l’automatisation par HITL.',
-      timelineTitle: 'Évolution stratégique en 3 horizons',
-      horizonLabel: 'Horizon',
+      kicker: 'Objectifs du Rapport & Feuille de Route',
+      title: 'Progression Stratégique en 3 Objectifs',
+      subtitle: 'De la limite des règles statiques à la défense autonome gouvernée.',
+      objectivesTitle: 'Enchaînement des 3 objectifs (Sujet 2)',
+      objectives: [
+        {
+          step: '01',
+          title: 'Limites Statiques',
+          tags: ['Zero-Day', 'Malware Polymorphe'],
+        },
+        {
+          step: '02',
+          title: 'Pipeline IA Unifié',
+          tags: ['DL · Autoencoder', 'NLP + LSTM + XAI'],
+        },
+        {
+          step: '03',
+          title: 'SOAR + Gouvernance HITL',
+          tags: ['Confinement Rapide', 'Validation Humaine'],
+        },
+      ],
+      roadmapTitle: 'Trajectoire d’évolution',
       stages: [
         {
           stage: 'Phase 01',
-          tag: 'SOC Augmenté',
-          title: 'Filtrage & Vitesse IA',
-          desc: 'Réduction massive des faux positifs et compression du confinement de plusieurs heures à quelques millisecondes.',
+          title: 'SOC Augmenté',
+          tag: 'Filtrage IA',
           metric: '4,5 h → 180 ms',
         },
         {
           stage: 'Phase 02',
-          tag: 'Symétrie IA',
           title: 'Contrer l’IA par l’IA',
-          desc: 'Face aux logiciels générés par IA et aux attaques automatisées, la défense à vitesse machine devient indispensable.',
-          metric: 'Défense temps réel',
+          tag: 'Symétrie Offensive',
+          metric: 'Vitesse Machine',
         },
         {
           stage: 'Phase 03',
-          tag: 'Prochaine Étape',
-          title: 'SOC Agentique & Résilience',
-          desc: 'Apprentissage fédéré inter-sites, sondes eBPF légères et télémétrie signée résistante au post-quantique.',
+          title: 'SOC Agentique & PQC',
+          tag: 'Résilience Future',
           metric: 'Fédéré + PQC',
         },
       ],
-      ctaNext: 'Voir les limites & comparatif',
-      ctaDashboard: 'Accéder au Labo SOC',
+      ctaNext: 'Voir l’arbre des menaces',
+      ctaDashboard: 'Ouvrir le Labo SOC',
     },
     slide3: {
-      kicker: 'Analyse Comparative • Limites des SOC Traditionnels',
-      title: 'Limites Classiques, Zero-Day & Tableau Comparatif',
-      subtitle:
-        'Les SIEM/IDS basés sur des signatures fixes échouent face aux malwares polymorphes et aux attaques inédites (Zero-Day).',
-      compareAriaLabel: 'Mode de comparaison SOC',
-      modeLegacy: 'SOC Traditionnel (Règles & Signatures)',
-      modeAi: 'SOC Augmenté par l’IA (AEGIS)',
-      metrics: [
+      kicker: 'Axe 1 • Limites Classiques vs Défense IA',
+      title: 'Arbre des Menaces & Comparatif Opérationnel',
+      subtitle: 'Pourquoi les signatures fixes échouent face aux charges inédites.',
+      treeRootLabel: 'Menaces Avancées',
+      treeBranches: [
         {
-          label: 'Taux de faux positifs',
-          legacyValue: '68 % – 74 %',
-          aiValue: '4,2 %',
-          delta: '-93 % de bruit d’alerte',
+          threat: 'Exploits Zero-Day',
+          legacyGap: 'Signatures Statiques (Angle Mort)',
+          aiFix: 'Autoencoder (Déviation)',
         },
         {
-          label: 'Temps moyen de détection (MTTD)',
-          legacyValue: '19,4 heures',
-          aiValue: '1,8 sec',
-          delta: 'Corrélation temps réel',
+          threat: 'Malwares Polymorphes',
+          legacyGap: 'Hachage SHA-256 Obsolète',
+          aiFix: 'Analyse Comportementale DL',
         },
         {
-          label: 'Temps moyen de réponse (MTTR)',
-          legacyValue: '4,5 heures',
-          aiValue: '180 ms',
-          delta: 'Confinement SOAR',
-        },
-        {
-          label: 'Couverture Zero-Day',
-          legacyValue: '~12 %',
-          aiValue: '94,6 %',
-          delta: 'Ligne de base comportementale',
+          threat: 'Force Brute & LotL',
+          legacyGap: 'Seuils Fixes (Faux Positifs)',
+          aiFix: 'Entropie Temporelle + LSTM',
         },
       ],
-      vectorsTitle: 'Vecteurs avancés : Signatures Statiques vs Défense IA',
+      tableTitle: 'Comparaison : Règles Statiques vs SOC Amélioré par l’IA',
       tableHeaders: {
-        id: 'ID',
-        vector: 'Vecteur de menace',
-        legacy: 'SOC Traditionnel (Règles & Signatures)',
+        dimension: 'Critère',
+        legacy: 'Règles Statiques (Legacy)',
         ai: 'SOC Augmenté par l’IA (AEGIS)',
       },
-      vectors: [
+      comparisonRows: [
         {
-          code: 'T1027',
-          name: 'Zero-Day & Malwares Polymorphes',
-          legacyGap: 'Les empreintes SHA-256 et règles YARA échouent sur toute charge mutée ou inédite.',
-          aiAdvantage: 'Autoencoder + Isolation Forest repèrent la déviation comportementale (L(x, x̂) > τ).',
+          dimension: 'Couverture Zero-Day / Polymorphe',
+          legacy: '~12 % (Signatures)',
+          ai: '94,6 % (Comportemental)',
         },
         {
-          code: 'T1110',
-          name: 'Force Brute SSH & Bourrage d’Identifiants',
-          legacyGap: 'Les seuils fixes sont contournés par des sondes lentes distribuées et créent des faux positifs.',
-          aiAdvantage: 'L’entropie temporelle isole la cadence des robots de la variabilité humaine.',
+          dimension: 'Latence d’investigation',
+          legacy: 'Heures (19,4 h / 4,5 h)',
+          ai: 'Secondes (1,8 s / 180 ms)',
         },
         {
-          code: 'T1059',
-          name: 'Living-off-the-Land (LotL) & Scripts',
-          legacyGap: 'L’usage légitime de curl, bash ou systemd génère peu d’alertes isolées.',
-          aiAdvantage: 'Corrélation séquentielle LSTM sur les chaînes d’appels parent-enfant.',
+          dimension: 'Bruit de faux positifs',
+          legacy: 'Élevé (68 % – 74 %)',
+          ai: 'Filtré (4,2 % · -93 %)',
+        },
+        {
+          dimension: 'Adaptabilité',
+          legacy: 'Mise à jour manuelle',
+          ai: 'Apprentissage continu',
         },
       ],
     },
     slide4: {
-      kicker: 'Pipeline Unifié • Détection & Explicabilité',
-      title: 'Pipeline Unifié IA & XAI (SHAP)',
-      subtitle:
-        'Quatre étapes couplées dans une chaîne unique — des journaux bruts jusqu’à l’attribution explicable en moins de 30 ms.',
-      pipelineTitle: 'Flux unifié de bout en bout (sélectionnez une étape)',
-      budgetLabel: 'Latence totale du pipeline',
+      kicker: 'Axe 2 • Architecture de Détection Unifiée',
+      title: 'Pipeline Unifié : Journaux, Deep Learning & XAI',
+      subtitle: 'Quatre étapes couplées de la télémétrie brute à l’attribution SHAP.',
+      pipelineTitle: 'Flux unifié bout en bout',
+      budgetLabel: 'Budget de latence total',
       budgetSla: '28,4 ms < 50 ms SLA',
       stages: [
         {
           step: '01',
-          name: 'Journaux & Entropie Temporelle',
-          model: 'Parseur Syslog / Auditd + Fenêtres',
+          name: 'Journaux & Télémétrie',
+          subNodes: ['Parsing NLP', 'Entropie Temporelle'],
           formula: 'H(Δt) = -Σ p(Δtᵢ)·log₂ p(Δtᵢ)',
-          detail:
-            'Normalise les journaux et mesure la régularité temporelle des événements pour distinguer les automates du trafic humain.',
-          outputTag: 'Signaux encodés',
+          inputTag: 'auth.log · auditd',
+          outputTag: 'Vecteurs encodés',
           latency: '1,2 ms',
         },
         {
           step: '02',
-          name: 'Détection Non Supervisée & Zero-Day',
-          model: 'Autoencoder + Isolation Forest',
+          name: 'Deep Learning (Autoencoder)',
+          subNodes: ['Anomalies Zero-Day', 'Malware Comportemental'],
           formula: 'L(x, x̂) = ||x − Dec(Enc(x))||₂² > τ',
-          detail:
-            'Entraîné sur le trafic nominal : l’erreur de reconstruction signale toute déviation structurelle inconnue (Zero-Day / polymorphe).',
-          outputTag: 'Score d’anomalie',
+          inputTag: 'Vecteurs encodés',
+          outputTag: 'Score MSE',
           latency: '6,8 ms',
         },
         {
           step: '03',
-          name: 'Corrélation Séquentielle',
-          model: 'Encodeur Séquentiel LSTM',
+          name: 'Modèle Séquentiel (LSTM)',
+          subNodes: ['Corrélation Temporelle', 'Chaîne d’Attaque'],
           formula: 'P(aₜ | e₁…eₜ₋₁) = softmax(W·hₜ)',
-          detail:
-            'Relie l’ordre temporel des signaux faibles (échecs SSH → session → charge en /tmp → canal C2) en une séquence cohérente.',
-          outputTag: 'Chaîne d’attaque',
+          inputTag: 'Événements ordonnés',
+          outputTag: 'Séquence MITRE',
           latency: '9,4 ms',
         },
         {
           step: '04',
-          name: 'Explicabilité (XAI & SHAP)',
-          model: 'Couche XAI · Attribution SHAP',
+          name: 'Explicabilité (XAI / SHAP)',
+          subNodes: ['Barres d’Attribution', 'Preuve Analyste'],
           formula: 'f(x) = φ₀ + Σ φᵢ (attribution)',
-          detail:
-            'Quantifie la contribution de chaque variable à la hausse du score d’anomalie pour offrir une justification lisible à l’analyste.',
-          outputTag: 'Preuve auditable',
+          inputTag: 'Score & Séquence',
+          outputTag: 'Poids φᵢ lisibles',
           latency: '11,0 ms',
         },
       ],
-      shapVisualTitle: 'Exemple d’attribution SHAP (pourquoi le score a augmenté)',
-      shapVisualSubtitle: 'Contributions positives au score d’anomalie',
+      shapVisualTitle: 'Attribution XAI / SHAP',
+      shapVisualSubtitle: 'Signaux explicatifs dominants',
       shapExampleDrivers: [
         { feature: 'polymorphic_elf_entropy', weight: 0.43, tag: '7,84 bits/B' },
         { feature: 'exec_from_tmp_hidden', weight: 0.31, tag: '/tmp/.sysd/' },
-        { feature: 'outbound_c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
+        { feature: 'c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
       ],
-      xaiNoteTitle: 'Confiance & Auditabilité',
-      xaiNoteBody:
-        'XAI et SHAP expliquent chaque alerte par des preuves techniques concrètes avant toute action de confinement.',
     },
     slide5: {
-      kicker: 'Gouvernance de Réponse • Vitesse & Contrôle Humain',
-      title: 'SOAR & Supervision HITL',
-      subtitle:
-        'Unifier l’exécution rapide de SOAR (Security Orchestration, Automation, and Response) et la validation HITL (Human-in-the-Loop).',
+      kicker: 'Axe 3 • Orchestration & Contrôle Humain',
+      title: 'Routeur Décisionnel SOAR & HITL',
+      subtitle: 'Arbitrage dynamique entre automatisation rapide et validation humaine.',
       definitions: [
         {
           acronym: 'SOAR',
           fullName: 'SOAR (Security Orchestration, Automation, and Response)',
-          role: 'Automatise les actions de confinement rapides et sûres (blocage IP, arrêt de processus isolé) en millisecondes.',
         },
         {
           acronym: 'HITL',
           fullName: 'HITL (Human-in-the-Loop)',
-          role: 'Maintient la validation humaine pour les cas sensibles ou ambigus : connexion administrateur suspecte ou isolation d’un serveur critique.',
         },
       ],
-      loopTitle: 'Boucle décisionnelle OODA',
-      loopSteps: [
-        {
-          phase: '01 · Observer',
-          title: 'Télémétrie continue',
-          detail: 'Flux auth.log, appels système eBPF et métriques réseau.',
-        },
-        {
-          phase: '02 · Expliquer',
-          title: 'Diagnostic XAI',
-          detail: 'Score d’anomalie couplé aux variables SHAP dominantes.',
-        },
-        {
-          phase: '03 · Arbitrer',
-          title: 'Seuil d’impact',
-          detail: 'Exécution SOAR rapide ou mise en attente HITL.',
-        },
-        {
-          phase: '04 · Contenir',
-          title: 'Action & Audit',
-          detail: 'Remédiation réversible avec journalisation immuable.',
-        },
-      ],
-      policyTitle: 'Arbre d’arbitrage : SOAR Automatique vs Porte HITL',
-      policyBadge: 'Matrice d’impact',
-      tiers: [
-        {
-          tier: 'Niveau 1 · Impact Faible',
-          confidence: 'Confiance ≥ 0,92',
-          blastRadius: 'IP externe non critique',
-          mode: 'SOAR Automatique (< 200 ms)',
-          example: 'Blocage immédiat d’une source externe de force brute SSH.',
-          command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
-        },
-        {
-          tier: 'Niveau 2 · Impact Modéré',
-          confidence: 'Confiance 0,75 – 0,91',
-          blastRadius: 'Binaire isolé en /tmp',
-          mode: 'SOAR Automatique + Alerte',
-          example: 'Arrêt de la charge polymorphe non signée et suppression du dossier caché.',
-          command: 'kill -9 48219 && rm -rf /tmp/.sysd',
-        },
-        {
-          tier: 'Niveau 3 · Sensible / Ambigu (HITL)',
-          confidence: 'Enjeu Production Élevé',
-          blastRadius: 'Connexion admin suspecte / Serveur critique',
-          mode: 'Validation HITL Obligatoire',
-          example: 'Vérifier une session administrateur suspecte ou isoler le serveur critique.',
-          command: 'usermod -L svc_ml && quarantine prod-ai-tissemsilt-01',
-        },
-      ],
+      inputNodeLabel: 'Score de Menace Priorisé',
+      inputNodeTag: 'Vérifié par XAI / SHAP',
+      gateQuestion: 'Impact & Confiance ?',
+      soarBranch: {
+        condition: 'Confiance Élevée · Risque Faible',
+        action: 'Auto-Confinement SOAR',
+        examples: ['Bloquer IP Brute-Force', 'Isoler Hôte Compromis'],
+        command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
+        latency: '< 200 ms',
+      },
+      hitlBranch: {
+        condition: 'Ambigu · Actif Critique',
+        gate: 'Porte d’Approbation Analyste (HITL)',
+        examples: ['Connexion Admin Inhabituelle', 'Isolation Serveur Critique'],
+        outcomes: ['Exécuter', 'Rejeter'],
+        command: 'usermod -L svc_ml && quarantine prod-ai-01',
+      },
     },
     slide6: {
-      kicker: 'Démonstration Live • Labo AI-SOC',
-      title: 'Console Interactive AEGIS AI-SOC',
-      subtitle:
-        'Flux temps réel, attribution SHAP, matrice de 36 sondes, playbooks SOAR et file d’attente HITL en action.',
-      expandBtn: 'Ouvrir le Labo SOC complet (/dashboard)',
+      kicker: 'Démonstration Interactive • /dashboard',
+      title: 'Labo Live AEGIS AI-SOC',
+      subtitle: '35 sondes de sécurité · Terminal temps réel · XAI/SHAP · File HITL',
+      soarBadge: 'SOAR Actif',
+      hitlBadge: 'Porte HITL',
+      expandBtn: 'Ouvrir /dashboard',
     },
     slide7: {
-      kicker: 'Défis Adversariaux & Gouvernance',
-      title: 'Risques, Limites & Garde-Fous',
-      subtitle:
-        'L’IA réduit la fatigue d’alerte et accélère l’analyse sans jamais remplacer le jugement humain.',
-      topTierLabel: 'Menaces émergentes → Contre-mesures dédiées',
-      attackSurfaceLabel: 'Risque',
-      countermeasureLabel: 'Défense',
-      topRisks: [
+      kicker: 'Axe 4 • Risques Adversariaux & Gouvernance',
+      title: 'Matrice Risques vs Garde-Fous',
+      subtitle: 'Réduire la charge analyste tout en préservant la responsabilité humaine.',
+      riskHeader: 'Risque / Menace',
+      safeguardHeader: 'Garde-Fou / Défense',
+      matrixRows: [
         {
-          id: 'R-01',
-          category: 'Sécurité des modèles de télémétrie',
-          title: 'Empoisonnement des Données & Évasion',
-          riskLevel: 'Critique',
-          threat:
-            'Altération des journaux de base (Data Poisoning) ou perturbation calibrée des variables (Evasion) sous le seuil τ.',
-          distinctionNote:
-            'Distinct de l’injection de prompt (Prompt Injection), qui cible les LLM textuels plutôt que les modèles numériques.',
-          defense:
-            'Signature HMAC des journaux, surveillance de dérive PSI et entraînement adversarial.',
+          id: '01',
+          riskTitle: 'IA Offensive (Usage Dual)',
+          riskTag: 'Attaques adaptatives',
+          safeguardTitle: 'Défense Comportementale Adaptative',
+          safeguardTag: 'Autoencoder + LSTM',
         },
         {
-          id: 'R-02',
-          category: 'Menace offensive',
-          title: 'Cyberattaques Pilotées par l’IA',
-          riskLevel: 'Élevé',
-          threat:
-            'Découverte automatisée de vulnérabilités et génération de malwares polymorphes adaptatifs.',
-          distinctionNote:
-            'Les signatures statiques deviennent obsolètes dès la première mutation de la charge.',
-          defense:
-            'Détection comportementale agnostique à la syntaxe (eBPF + Autoencoder + LSTM).',
-        },
-      ],
-      foundationLabel: 'Socle de Gouvernance Humaine',
-      foundationTitle: 'Supervision HITL & Transparence XAI / SHAP',
-      foundationSubtitle:
-        'Réduction de la charge analytique tout en préservant la responsabilité humaine.',
-      foundationPillars: [
-        {
-          title: 'Validation HITL sur les actions critiques',
-          badge: 'Décision humaine',
-          desc: 'Toute action sensible (compte privilégié, isolation de serveur) exige l’approbation explicite de l’analyste.',
+          id: '02',
+          riskTitle: 'Empoisonnement & Évasion',
+          riskTag: 'Altération de seuil τ',
+          safeguardTitle: 'Intégrité Modèle & Audit XAI/SHAP',
+          safeguardTag: 'Signature HMAC + PSI',
         },
         {
-          title: 'Transparence XAI / SHAP',
-          badge: 'Audit complet',
-          desc: 'Chaque score expose ses variables déterminantes afin de vérifier l’alerte plutôt que subir une boîte noire.',
+          id: '03',
+          riskTitle: 'Prompt Injection (Entrées Texte/Agent)',
+          riskTag: 'Distinct de la télémétrie',
+          safeguardTitle: 'Assainissement & Isolation Télémétrie',
+          safeguardTag: 'Cloisonnement NLP',
+        },
+        {
+          id: '04',
+          riskTitle: 'Surveillance & Vie Privée',
+          riskTag: 'Exposition PII',
+          safeguardTitle: 'Minimisation & Responsabilité HITL',
+          safeguardTag: 'Pseudonymisation + Audit',
         },
       ],
+      anchorPill: 'L’IA filtre le bruit · L’humain garde l’autorité',
     },
     soc: {
-      headerTitle: 'AEGIS AI-SOC • Console Opérationnelle',
-      headerSubtitle: 'Nœud surveillé : prod-ai-tissemsilt-01 (Ubuntu 24.04 LTS • Noyau 6.8)',
-      backToDeck: 'Voir la présentation',
-      exportSnapshot: 'Exporter l’état JSON',
-      exportedToast: 'Instantané forensique exporté (JSON)',
-      scenarioTitle: 'Labo Télémétrie 36 Sondes • SSH Brute-Force, Polymorphe Zero-Day & C2',
+      headerTitle: 'AEGIS AI-SOC • Laboratoire Opérationnel',
+      headerSubtitle: 'Nœud : prod-ai-tissemsilt-01 (Ubuntu 24.04 LTS · Noyau 6.8)',
+      backToDeck: 'Présentation',
+      exportSnapshot: 'Exporter JSON',
+      exportedToast: 'Instantané JSON exporté',
+      scenarioTitle: 'Labo 35 Sondes • NLP Logs, Entropie Auth, Malware DL, LSTM & SOAR/HITL',
       controls: {
         play: 'Démarrer',
         pause: 'Pause',
         replay: 'Rejouer',
-        step: 'Pas suivant',
+        step: 'Pas',
         reset: 'Réinitialiser',
         speed: 'Vitesse',
-        injectAttack: 'Injecter Pic d’Attaque',
+        injectAttack: 'Injecter Attaque',
         scenariosLabel: 'Scénarios :',
         scenarios: {
-          ssh_polymorphic: 'SSH + Charge Polymorphe',
-          dns_c2: 'Tunnel DNS + Balise C2',
-          priv_esc: 'Escalade de Privilèges',
+          ssh_polymorphic: 'SSH + Polymorphe Zero-Day',
+          dns_c2: 'Tunnel DNS + C2',
+          priv_esc: 'Escalade Privilèges',
         },
       },
       kpis: {
-        anomalyScore: 'Score d’anomalie Autoencoder',
-        anomalySub: 'Seuil critique τ = 0,720',
-        eventsAnalyzed: 'Événements analysés',
-        eventsSub: 'Flux /var/log/auth.log · auditd',
-        activeThreats: 'Menaces actives non isolées',
-        activeThreatsSubCont: 'Toutes les menaces actives sont confinées',
-        activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1055',
-        mttr: 'Latence détection → action',
-        mttrSubCont: 'Actions SOAR journalisées',
-        mttrSubWatch: 'SLA d’inférence < 50 ms',
-        modelThreshold: 'Seuil décisionnel τ',
+        anomalyScore: 'Score Autoencoder',
+        anomalySub: 'Seuil τ = 0,720',
+        eventsAnalyzed: 'Événements Analysés',
+        eventsSub: 'auth.log · auditd · eBPF',
+        activeThreats: 'Menaces Actives Non Isolées',
+        activeThreatsSubCont: 'Toutes confinées / isolées',
+        activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1071',
+        mttr: 'Latence Détection → Action',
+        mttrSubCont: 'Audit SOAR / HITL vérifié',
+        mttrSubWatch: 'SLA < 50 ms',
+        modelThreshold: 'Seuil τ',
       },
       terminal: {
         title: 'Flux Télémétrie Temps Réel',
         source: '/var/log/auth.log + auditd',
-        liveBadge: 'FLUX ACTIF',
-        pausedBadge: 'EN PAUSE',
+        liveBadge: 'ACTIF',
+        pausedBadge: 'PAUSE',
         completedBadge: 'TERMINÉ',
-        completedNotice: 'Scénario terminé proprement — flux arrêté sans boucle infinie.',
-        waiting: 'En attente de télémétrie… Lancez la simulation.',
+        completedNotice: 'Scénario terminé proprement — flux arrêté.',
+        waiting: 'En attente de télémétrie…',
         linesUnit: 'lignes',
       },
       xai: {
-        title: 'Moteur d’Inférence & XAI (SHAP)',
-        subtitle: 'Reconstruction Autoencoder + Attribution locale SHAP',
-        autoencoderLabel: 'Erreur de reconstruction (MSE normalisée)',
+        title: 'Moteur XAI (SHAP)',
+        subtitle: 'Autoencoder + Attribution SHAP',
+        autoencoderLabel: 'Erreur MSE normalisée',
         thresholdLabel: 'Seuil τ',
         sparklineLabel: 'Trajectoire MSE',
-        classificationLabel: 'État comportemental',
-        mitreLabel: 'Techniques MITRE ATT&CK',
-        shapTitle: 'Attribution SHAP (Contribution au score)',
-        reasoningTitle: 'Synthèse forensique pour l’analyste',
-        normalState: 'Comportement Nominal',
-        suspiciousState: 'Anomalie Détectée',
-        criticalState: 'Menace Active Critique',
+        classificationLabel: 'État',
+        mitreLabel: 'MITRE ATT&CK',
+        shapTitle: 'Poids d’attribution SHAP',
+        reasoningTitle: 'Diagnostic analytique',
+        normalState: 'Nominal',
+        suspiciousState: 'Surveillance',
+        criticalState: 'Menace Active',
         containedState: 'Confiné / Isolé',
-        severityBadgePrefix: 'Sévérité initiale',
-        fallbackDiagnostic:
-          'Système nominal. L’Autoencoder analyse les journaux entrants en temps réel.',
+        severityBadgePrefix: 'Sévérité',
+        fallbackDiagnostic: 'Comportement nominal sous le seuil τ.',
       },
       soar: {
         title: 'Orchestration SOAR & File HITL',
-        governanceAriaLabel: 'Mode de gouvernance SOAR',
-        modeAuto: 'SOAR Autonome',
+        governanceAriaLabel: 'Mode SOAR',
+        modeAuto: 'SOAR Auto',
         modeHitl: 'HITL',
         statusIdle: 'Surveillance active — aucune action en attente.',
-        statusPending: 'Éléments HITL en attente de décision de l’analyste.',
-        statusExecuting: 'Exécution du confinement SOAR en cours…',
-        statusContained: 'Menaces ciblées confinées et isolées avec journal d’audit.',
+        statusPending: 'File HITL : validations en attente.',
+        statusExecuting: 'Exécution SOAR…',
+        statusContained: 'Menaces confinées et isolées.',
         queueTitle: 'File d’attente HITL',
         queueEmpty: 'Aucune validation HITL en attente.',
         pendingBadge: 'en attente',
-        hitlGateTag: 'HITL Requis',
-        soarAutoTag: 'SOAR Prêt',
+        hitlGateTag: 'HITL',
+        soarAutoTag: 'SOAR',
         approveBtn: 'Approuver',
         dismissBtn: 'Ignorer',
         executeManualBtn: 'Exécuter SOAR',
-        playbookLabel: 'Playbook SOAR sélectionné',
-        targetLabel: 'Cibles identifiées',
+        playbookLabel: 'Playbook SOAR',
+        targetLabel: 'Cible',
         auditLogTitle: 'Journal d’audit SOAR / HITL',
-        dismissAuditMsg: 'Alerte classée comme faux positif par l’analyste',
+        dismissAuditMsg: 'Ignoré par l’analyste',
         approvedOutcome: 'Confiné / Isolé',
         dismissedOutcome: 'Ignoré',
       },
       matrix: {
-        title: 'Matrice de Télémétrie SOC (36 Sondes)',
-        subtitle: 'Cliquez sur une sonde pour inspecter ses poids SHAP dans le moteur XAI',
-        searchPlaceholder: 'Filtrer par ID, sonde, cible ou MITRE…',
+        title: 'Matrice de Télémétrie SOC (35 Sondes)',
+        subtitle: 'Sélectionnez une sonde pour inspecter ses poids SHAP',
+        probeCounterUnit: 'Sondes Labo',
+        searchPlaceholder: 'Filtrer ID, sonde, cible ou MITRE…',
         resetFilters: 'Réinitialiser',
         filters: {
           all: 'Toutes',
           activeThreat: 'Menaces Actives',
-          contained: 'Confinées / Isolées',
+          contained: 'Confiné / Isolé',
           watch: 'Surveillance',
           nominal: 'Nominales',
         },
         domains: {
-          all: 'Tous Domaines',
-          auth: 'Auth & Identité',
-          network: 'Réseau & Périmètre',
-          process: 'Processus & Syscalls',
-          integrity: 'Intégrité Noyau',
-          ai_sec: 'Sécurité de l’IA',
-          cloud: 'Conteneurs & Cloud',
+          all: 'Tous Domaines (35)',
+          nlp_logs: 'Parsing Log & NLP',
+          entropy_auth: 'Entropie & Auth',
+          dl_malware: 'DL & Malware Polymorphe',
+          lstm_chains: 'Chaînes LSTM',
+          soar_governance: 'SOAR, HITL & Intégrité',
         },
         columns: {
           id: 'ID',
-          domain: 'Domaine',
+          domain: 'Catégorie',
           probe: 'Sonde de Sécurité',
-          target: 'Cible / Port',
+          target: 'Cible',
           severity: 'Sévérité',
-          score: 'Score AE',
+          score: 'Score',
           status: 'Statut',
           latency: 'Latence',
         },
@@ -818,7 +731,7 @@ export const translations: Record<Language, TranslationContent> = {
           watch: 'SURVEILLANCE',
           nominal: 'NOMINAL',
         },
-        emptyState: 'Aucune sonde ne correspond aux filtres sélectionnés.',
+        emptyState: 'Aucune sonde trouvée pour ce filtre.',
       },
     },
   },
@@ -830,13 +743,13 @@ export const translations: Record<Language, TranslationContent> = {
       universityShort: 'University of Tissemsilt',
       faculty: 'Faculty of Science and Technology',
       degree: 'Master 1 Artificial Intelligence',
-      course: 'Course: Emerging Technologies',
+      course: 'Emerging Technologies · Topic 2',
       professorLabel: 'Supervised by',
       professorName: 'Mr. Safa',
       teamMembers: ['Saoula Youcef Abderrazak', 'Hallali IzzeDdine', 'Boughna Samir'],
       presentationTitle: 'AI-Enhanced Cybersecurity Systems',
       presentationSubtitle:
-        'Real-time behavioral detection, SHAP explainability (XAI), and SOAR response governed by HITL.',
+        'Real-time behavioral detection, XAI (SHAP) attribution, and SOAR + HITL response.',
       academicYear: 'Academic Year 2025 / 2026',
     },
     nav: {
@@ -855,455 +768,386 @@ export const translations: Record<Language, TranslationContent> = {
       keyboardHint: 'Use ← → arrows, Space, or F (Fullscreen)',
     },
     slidesMeta: [
-      { id: 1, shortTitle: 'Title & Context' },
-      { id: 2, shortTitle: 'Goal & Strategic Roadmap' },
-      { id: 3, shortTitle: 'Legacy Limits & Comparison' },
-      { id: 4, shortTitle: 'Unified AI & XAI Pipeline' },
-      { id: 5, shortTitle: 'SOAR & HITL Governance' },
-      { id: 6, shortTitle: 'Live AI-SOC Lab' },
-      { id: 7, shortTitle: 'Challenges & Governance' },
+      { id: 1, shortTitle: 'Title & Team' },
+      { id: 2, shortTitle: 'Objectives & Roadmap' },
+      { id: 3, shortTitle: 'Threat Tree & Benchmark' },
+      { id: 4, shortTitle: 'Unified AI / XAI Pipeline' },
+      { id: 5, shortTitle: 'SOAR vs HITL Router' },
+      { id: 6, shortTitle: 'Live Lab (35 Probes)' },
+      { id: 7, shortTitle: 'Challenges & Safeguards' },
     ],
     slide1: {
-      kicker: 'Topic 2 • Master 1 Artificial Intelligence',
+      kicker: 'Master 1 AI • Emerging Technologies — Topic 2',
       title: 'AI-Enhanced Cybersecurity Systems',
-      subtitle:
-        'Real-time behavioral detection (Zero-Day & polymorphic malware), XAI explainability (SHAP), and automated SOAR containment under HITL oversight.',
-      teamLabel: 'Team',
-      problematiqueLabel: 'Core Research Question',
-      problematiqueText:
-        'How can we catch Zero-Day threats and eliminate ~70% false-positive alert fatigue in static SOCs while preserving human authority over critical actions?',
+      subtitle: 'Real-Time Detection · XAI (SHAP) Explainability · SOAR & HITL Governance',
+      teamLabel: 'Research Team',
       startDeckBtn: 'Explore Presentation',
       openSocBtn: 'Launch SOC Lab',
-      archStackTitle: '3-Layer Unified Architecture',
-      archStackSubtitle: 'Real-time Telemetry · Ubuntu 24.04 LTS',
+      archStackTitle: '3-Tier System Flow',
+      archStackSubtitle: 'Real-Time Pipeline · Ubuntu 24.04 LTS',
       archLayers: [
         {
-          layer: 'L1',
-          title: 'Telemetry & Logs',
-          detail: 'Live auth.log, auditd & eBPF kernel probes',
+          layer: '01',
+          title: 'Logs & Telemetry',
+          signalTag: 'auth.log · NLP · Entropy',
           metricValue: '1.2 ms',
-          metricLabel: 'ingest',
         },
         {
-          layer: 'L2',
-          title: 'Behavioral AI + XAI (SHAP)',
-          detail: 'Autoencoder (MSE > τ), LSTM & SHAP attribution',
+          layer: '02',
+          title: 'AI + XAI (SHAP)',
+          signalTag: 'Autoencoder · LSTM · SHAP',
           metricValue: 'τ = 0.720',
-          metricLabel: 'threshold',
         },
         {
-          layer: 'L3',
-          title: 'SOAR Containment + HITL',
-          detail: 'Risk-tiered playbooks under human approval',
+          layer: '03',
+          title: 'SOAR + HITL Response',
+          signalTag: 'Playbooks · Human Gate',
           metricValue: '< 200 ms',
-          metricLabel: 'action',
         },
       ],
     },
     slide2: {
-      kicker: 'Objective & Direction • Topic 2',
-      title: 'Why AI Defense & Strategic Roadmap',
-      subtitle:
-        'Shifting from alert-fatigued manual triage to fast, explainable, human-governed cyber defense.',
-      whyLabel: 'Core Problem',
-      whyText:
-        'Static signature rules miss polymorphic exploits and bury analysts under repetitive false positives.',
-      goalLabel: 'Target Outcome',
-      goalText:
-        'Detect Zero-Day deviations in real time, cut alert fatigue, and pair automated containment with HITL oversight.',
-      timelineTitle: '3-Phase Strategic Progression',
-      horizonLabel: 'Horizon',
+      kicker: 'Report Objectives & Strategic Trajectory',
+      title: '3-Stage Strategic Progression',
+      subtitle: 'Moving from static signature gaps to governed autonomous defense.',
+      objectivesTitle: 'Report Objectives Flow (Topic 2)',
+      objectives: [
+        {
+          step: '01',
+          title: 'Legacy Limits',
+          tags: ['Zero-Day', 'Polymorphic Malware'],
+        },
+        {
+          step: '02',
+          title: 'Unified AI Pipeline',
+          tags: ['DL + NLP', 'LSTM + XAI'],
+        },
+        {
+          step: '03',
+          title: 'SOAR + HITL Governance',
+          tags: ['Auto Containment', 'Human Gate'],
+        },
+      ],
+      roadmapTitle: 'Evolution Horizon',
       stages: [
         {
           stage: 'Phase 01',
-          tag: 'AI-Augmented SOC',
-          title: 'Noise Reduction & Speed',
-          desc: 'Behavioral filtering slashes false positives and shrinks containment from hours to milliseconds.',
+          title: 'AI-Augmented SOC',
+          tag: 'Noise Filtering',
           metric: '4.5 h → 180 ms',
         },
         {
           stage: 'Phase 02',
-          tag: 'AI Symmetry',
           title: 'Fighting AI with AI',
-          desc: 'As AI-built software and automated attacks accelerate, machine-speed defense is mandatory to keep pace.',
-          metric: 'Machine-Speed Defense',
+          tag: 'Adversarial Symmetry',
+          metric: 'Machine Speed',
         },
         {
           stage: 'Phase 03',
-          tag: 'Next Frontier',
-          title: 'Agentic SOC & Resilience',
-          desc: 'Federated threat learning, lightweight eBPF kernel sensors, and post-quantum signed telemetry.',
+          title: 'Agentic SOC & PQC',
+          tag: 'Future Resilience',
           metric: 'Federated + PQC',
         },
       ],
-      ctaNext: 'Inspect Limits & Comparison',
+      ctaNext: 'Inspect Threat Tree',
       ctaDashboard: 'Open Live SOC Lab',
     },
     slide3: {
-      kicker: 'Comparative Benchmark • Legacy SOC Limits',
-      title: 'Traditional Limits, Zero-Day & Comparison Table',
-      subtitle:
-        'Rule-based SIEM and signature IDS/IPS stacks fail against polymorphic malware and unseen Zero-Day threats.',
-      compareAriaLabel: 'SOC comparison mode',
-      modeLegacy: 'Traditional SOC (Rules & Signatures)',
-      modeAi: 'AI-Augmented SOC (AEGIS)',
-      metrics: [
+      kicker: 'Axis 1 • Legacy Limits vs. Behavioral AI',
+      title: 'Threat Tree & Numeric Comparison',
+      subtitle: 'Static signatures fail where behavioral Deep Learning adapts.',
+      treeRootLabel: 'Advanced Threats',
+      treeBranches: [
         {
-          label: 'False positive rate',
-          legacyValue: '68% – 74%',
-          aiValue: '4.2%',
-          delta: '-93% analyst alert noise',
+          threat: 'Zero-Day Exploits',
+          legacyGap: 'Static Signatures (Blind Spot)',
+          aiFix: 'Autoencoder Deviation',
         },
         {
-          label: 'Mean Time to Detect (MTTD)',
-          legacyValue: '19.4 hours',
-          aiValue: '1.8 sec',
-          delta: 'Real-time log correlation',
+          threat: 'Polymorphic Malware',
+          legacyGap: 'Hash Blocklists Obsolete',
+          aiFix: 'DL Behavioral Detection',
         },
         {
-          label: 'Mean Time to Respond (MTTR)',
-          legacyValue: '4.5 hours',
-          aiValue: '180 ms',
-          delta: 'Automated SOAR playbook',
-        },
-        {
-          label: 'Zero-Day recall coverage',
-          legacyValue: '~12%',
-          aiValue: '94.6%',
-          delta: 'Behavioral baseline',
+          threat: 'Brute-Force & LotL',
+          legacyGap: 'Fixed Rules (High Noise)',
+          aiFix: 'Temporal Entropy + LSTM',
         },
       ],
-      vectorsTitle: 'Advanced Threat Vectors: Static Rules vs. AI Defense',
+      tableTitle: 'Comparison: Legacy Static Rules vs. AI-Enhanced SOC',
       tableHeaders: {
-        id: 'ID',
-        vector: 'Threat Vector',
-        legacy: 'Traditional SOC (Rules & Signatures)',
-        ai: 'AI-Augmented SOC (AEGIS)',
+        dimension: 'Dimension',
+        legacy: 'Legacy Static Rules',
+        ai: 'AI-Enhanced SOC (AEGIS)',
       },
-      vectors: [
+      comparisonRows: [
         {
-          code: 'T1027',
-          name: 'Zero-Day & Polymorphic Malware',
-          legacyGap: 'Static SHA-256 hashes and YARA rules fail on mutated or previously unseen payloads.',
-          aiAdvantage: 'Autoencoder + Isolation Forest detect behavioral deviation (L(x, x̂) > τ).',
+          dimension: 'Zero-Day / Polymorphic Coverage',
+          legacy: '~12% (Signatures)',
+          ai: '94.6% (Behavioral)',
         },
         {
-          code: 'T1110',
-          name: 'Distributed SSH Brute-Force & Credential Stuffing',
-          legacyGap: 'Fixed thresholds are evaded by low-and-slow probes and create high false positives.',
-          aiAdvantage: 'Temporal entropy separates automated bot cadence from human variability.',
+          dimension: 'Investigation Latency',
+          legacy: 'Hours (19.4h / 4.5h)',
+          ai: 'Seconds (1.8s / 180ms)',
         },
         {
-          code: 'T1059',
-          name: 'Living-off-the-Land (LotL) & Fileless Scripts',
-          legacyGap: 'Legitimate binaries (curl, bash, systemd) trigger few isolated signature alerts.',
-          aiAdvantage: 'LSTM sequence correlation tracks parent-child execution chains across time.',
+          dimension: 'False-Positive Noise',
+          legacy: 'High (68% – 74%)',
+          ai: 'Filtered (4.2% · -93%)',
+        },
+        {
+          dimension: 'Adaptability',
+          legacy: 'Manual Rules',
+          ai: 'Continuous Learning',
         },
       ],
     },
     slide4: {
-      kicker: 'Unified Architecture • Detection & Explainability',
-      title: 'Unified AI & XAI (SHAP) Pipeline',
-      subtitle:
-        'Four tightly connected stages under one system umbrella—from raw Linux logs to verifiable decisions under 30 ms.',
-      pipelineTitle: 'Unified End-to-End Flow (select any stage)',
-      budgetLabel: 'Total End-to-End Pipeline Latency',
+      kicker: 'Axis 2 • Unified Detection Architecture',
+      title: 'Unified Pipeline: Logs, Deep Learning & XAI',
+      subtitle: 'Four coupled stages from raw telemetry to verifiable SHAP attribution.',
+      pipelineTitle: 'End-to-End Pipeline Flow',
+      budgetLabel: 'Total Pipeline Latency',
       budgetSla: '28.4 ms < 50 ms SLA',
       stages: [
         {
           step: '01',
-          name: 'Log & Temporal Entropy Encoding',
-          model: 'Syslog / Auditd Parser + Sliding Windows',
+          name: 'Logs & Telemetry',
+          subNodes: ['NLP Parsing', 'Temporal Entropy'],
           formula: 'H(Δt) = -Σ p(Δtᵢ)·log₂ p(Δtᵢ)',
-          detail:
-            'Normalizes system logs and quantifies inter-arrival timing regularity to separate bot bursts from human behavior.',
-          outputTag: 'Encoded vectors',
+          inputTag: 'auth.log · auditd',
+          outputTag: 'Encoded Vectors',
           latency: '1.2 ms',
         },
         {
           step: '02',
-          name: 'Unsupervised Anomaly & Zero-Day Detection',
-          model: 'Autoencoder + Isolation Forest',
+          name: 'Deep Learning (Autoencoder)',
+          subNodes: ['Anomaly Detection', 'Behavioral Malware'],
           formula: 'L(x, x̂) = ||x − Dec(Enc(x))||₂² > τ',
-          detail:
-            'Trained exclusively on normal baselines so reconstruction error flags unseen Zero-Day and polymorphic deviations.',
-          outputTag: 'Anomaly score',
+          inputTag: 'Encoded Vectors',
+          outputTag: 'MSE Score',
           latency: '6.8 ms',
         },
         {
           step: '03',
-          name: 'Temporal Sequence Correlation',
-          model: 'LSTM Sequence Encoder',
+          name: 'Sequential Model (LSTM)',
+          subNodes: ['Temporal Order', 'Attack Chain Correlation'],
           formula: 'P(aₜ | e₁…eₜ₋₁) = softmax(W·hₜ)',
-          detail:
-            'Tracks event order over time (SSH failures → session → /tmp payload → C2 beacon) to expose multi-step attacks.',
-          outputTag: 'Attack chain',
+          inputTag: 'Ordered Events',
+          outputTag: 'MITRE Chain',
           latency: '9.4 ms',
         },
         {
           step: '04',
-          name: 'Explainability (XAI & SHAP)',
-          model: 'XAI Layer · Local SHAP Attribution',
+          name: 'Explainability (XAI / SHAP)',
+          subNodes: ['Feature Attribution', 'Analyst Proof'],
           formula: 'f(x) = φ₀ + Σ φᵢ (attribution)',
-          detail:
-            'Attributes exact feature contributions explaining why an alert score spiked for forensic clarity and operator trust.',
-          outputTag: 'Auditable proof',
+          inputTag: 'Score & Chain',
+          outputTag: 'SHAP Weights φᵢ',
           latency: '11.0 ms',
         },
       ],
-      shapVisualTitle: 'Sample SHAP Feature Attribution (Why the score rose)',
-      shapVisualSubtitle: 'Positive risk contributions to anomaly score',
+      shapVisualTitle: 'XAI / SHAP Attribution',
+      shapVisualSubtitle: 'Top contributing risk signals',
       shapExampleDrivers: [
         { feature: 'polymorphic_elf_entropy', weight: 0.43, tag: '7.84 bits/B' },
         { feature: 'exec_from_tmp_hidden', weight: 0.31, tag: '/tmp/.sysd/' },
-        { feature: 'outbound_c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
+        { feature: 'c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
       ],
-      xaiNoteTitle: 'Forensic Clarity & Trust',
-      xaiNoteBody:
-        'XAI and SHAP turn opaque anomaly scores into transparent feature evidence before containment runs.',
     },
     slide5: {
-      kicker: 'Response Governance • Speed with Accountability',
-      title: 'SOAR & Human-in-the-Loop (HITL)',
-      subtitle:
-        'Pairing SOAR (Security Orchestration, Automation, and Response) speed with HITL (Human-in-the-Loop) supervision.',
+      kicker: 'Axis 3 • Response & Governance Router',
+      title: 'SOAR & HITL Decision Flowchart',
+      subtitle: 'Balancing automated containment speed against critical human control.',
       definitions: [
         {
           acronym: 'SOAR',
           fullName: 'SOAR (Security Orchestration, Automation, and Response)',
-          role: 'Automates rapid, low-risk containment actions (firewall IP blocks, isolated process termination) in milliseconds.',
         },
         {
           acronym: 'HITL',
           fullName: 'HITL (Human-in-the-Loop)',
-          role: 'Preserves explicit human approval for sensitive or ambiguous events, such as a suspicious admin login or isolating a critical server.',
         },
       ],
-      loopTitle: 'OODA Decision Loop',
-      loopSteps: [
-        {
-          phase: '01 · Observe',
-          title: 'Live telemetry',
-          detail: 'auth.log streams, eBPF syscalls, and socket counters.',
-        },
-        {
-          phase: '02 · Explain',
-          title: 'XAI diagnostics',
-          detail: 'Autoencoder score paired with top SHAP drivers.',
-        },
-        {
-          phase: '03 · Arbitrate',
-          title: 'Risk gate',
-          detail: 'Routes low-risk containment to SOAR and critical actions to HITL.',
-        },
-        {
-          phase: '04 · Contain',
-          title: 'Enforce & Audit',
-          detail: 'Reversible containment logged to immutable audit trail.',
-        },
-      ],
-      policyTitle: 'Decision Flow: Automated SOAR vs. HITL Approval Gate',
-      policyBadge: 'Blast-radius matrix',
-      tiers: [
-        {
-          tier: 'Tier 1 · Low Impact',
-          confidence: 'Confidence ≥ 0.92',
-          blastRadius: 'External untrusted IP',
-          mode: 'Automated SOAR (< 200 ms)',
-          example: 'Immediately block external SSH brute-force IP at host firewall.',
-          command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
-        },
-        {
-          tier: 'Tier 2 · Moderate Impact',
-          confidence: 'Confidence 0.75 – 0.91',
-          blastRadius: 'Isolated /tmp payload',
-          mode: 'Automated SOAR + Alert',
-          example: 'Terminate unsigned polymorphic payload and purge staging folder.',
-          command: 'kill -9 48219 && rm -rf /tmp/.sysd',
-        },
-        {
-          tier: 'Tier 3 · Sensitive / Ambiguous (HITL)',
-          confidence: 'High Production Stakes',
-          blastRadius: 'Suspicious admin login / Critical server',
-          mode: 'HITL Approval Required',
-          example: 'Review suspicious admin login or isolate critical server before execution.',
-          command: 'usermod -L svc_ml && quarantine prod-ai-tissemsilt-01',
-        },
-      ],
+      inputNodeLabel: 'Prioritized Threat Score',
+      inputNodeTag: 'XAI Verified',
+      gateQuestion: 'Impact & Confidence Level?',
+      soarBranch: {
+        condition: 'High Confidence · Low Systemic Risk',
+        action: 'SOAR Auto-Containment',
+        examples: ['Block Brute-Force IP', 'Isolate Compromised Host'],
+        command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
+        latency: '< 200 ms',
+      },
+      hitlBranch: {
+        condition: 'Ambiguous · Critical Asset',
+        gate: 'Analyst Approval Gate (HITL)',
+        examples: ['Unusual Admin Login', 'Critical Server Isolation'],
+        outcomes: ['Execute', 'Reject'],
+        command: 'usermod -L svc_ml && quarantine prod-ai-01',
+      },
     },
     slide6: {
-      kicker: 'Live Demonstration • AI-SOC Lab',
-      title: 'AEGIS AI-SOC Operational Console',
-      subtitle:
-        'Live telemetry stream, SHAP attributions, 36 security probes, SOAR playbooks, and the HITL approval queue.',
-      expandBtn: 'Open Full SOC Console (/dashboard)',
+      kicker: 'Live Interactive Preview • /dashboard',
+      title: 'AEGIS AI-SOC Live Lab',
+      subtitle: '35 Lab Probes · Real-Time Terminal · XAI/SHAP · Persistent HITL Queue',
+      soarBadge: 'SOAR Active',
+      hitlBadge: 'HITL Gate',
+      expandBtn: 'Open /dashboard',
     },
     slide7: {
-      kicker: 'Adversarial Risks & Governance',
-      title: 'Challenges & Safeguard Matrix',
-      subtitle:
-        'AI compresses analyst workload and alert fatigue without ever replacing human judgment.',
-      topTierLabel: 'Emerging Risks → Targeted Safeguards',
-      attackSurfaceLabel: 'Risk',
-      countermeasureLabel: 'Defense',
-      topRisks: [
+      kicker: 'Axis 4 • Adversarial Risks & Governance',
+      title: 'Threat vs. Safeguard Matrix',
+      subtitle: 'Reducing analyst fatigue while keeping human accountability intact.',
+      riskHeader: 'Risk / Threat',
+      safeguardHeader: 'Safeguard / Defense',
+      matrixRows: [
         {
-          id: 'R-01',
-          category: 'Telemetry ML Security',
-          title: 'Data Poisoning & Adversarial Evasion',
-          riskLevel: 'Critical',
-          threat:
-            'Corrupting baseline training logs (Data Poisoning) or crafting padded inputs (Evasion) below threshold τ.',
-          distinctionNote:
-            'Distinct from Prompt Injection, which targets text/instruction LLMs rather than numeric telemetry detectors.',
-          defense:
-            'HMAC-signed telemetry logs, PSI drift checks, and adversarial hardening.',
+          id: '01',
+          riskTitle: 'Offensive AI (Dual-Use)',
+          riskTag: 'Adaptive exploits',
+          safeguardTitle: 'Adaptive Behavioral Defense',
+          safeguardTag: 'Autoencoder + LSTM',
         },
         {
-          id: 'R-02',
-          category: 'Offensive AI',
-          title: 'AI-Driven & Polymorphic Attacks',
-          riskLevel: 'High',
-          threat:
-            'Automated exploit discovery and adaptive polymorphic payloads evolving at machine speed.',
-          distinctionNote:
-            'Static signatures fail as soon as payloads mutate per target.',
-          defense:
-            'Syntax-agnostic behavioral detection (eBPF + Autoencoder + LSTM).',
-        },
-      ],
-      foundationLabel: 'Governance Foundation',
-      foundationTitle: 'HITL Oversight & XAI / SHAP Transparency',
-      foundationSubtitle:
-        'Cutting noise and response latency while keeping humans accountable for critical actions.',
-      foundationPillars: [
-        {
-          title: 'HITL Validation on High-Stakes Actions',
-          badge: 'Human Judgment',
-          desc: 'Sensitive decisions—locking admin accounts or isolating core servers—always require operator approval.',
+          id: '02',
+          riskTitle: 'Data Poisoning & Evasion',
+          riskTag: 'Threshold τ shift',
+          safeguardTitle: 'Model Integrity & XAI/SHAP Audit',
+          safeguardTag: 'HMAC Log Sig + PSI',
         },
         {
-          title: 'XAI / SHAP Auditability',
-          badge: 'Full Traceability',
-          desc: 'Every score surfaces clear SHAP drivers so analysts inspect evidence rather than trusting a black box.',
+          id: '03',
+          riskTitle: 'Prompt Injection (Text/Agent Inputs)',
+          riskTag: 'Distinct from telemetry',
+          safeguardTitle: 'Input Sanitization & Telemetry Isolation',
+          safeguardTag: 'NLP Boundary Gate',
+        },
+        {
+          id: '04',
+          riskTitle: 'Surveillance & Privacy Risk',
+          riskTag: 'PII exposure',
+          safeguardTitle: 'Data Minimization & HITL Accountability',
+          safeguardTag: 'Pseudonymization + Audit',
         },
       ],
+      anchorPill: 'AI Filters Noise · Human Retains Authority',
     },
     soc: {
-      headerTitle: 'AEGIS AI-SOC • Autonomous Response Console',
-      headerSubtitle: 'Monitored host: prod-ai-tissemsilt-01 (Ubuntu 24.04 LTS • Kernel 6.8)',
-      backToDeck: 'Presentation Slides',
-      exportSnapshot: 'Export JSON Snapshot',
-      exportedToast: 'Forensic state snapshot exported (JSON)',
-      scenarioTitle: '36-Probe Telemetry Lab • SSH Brute-Force, Polymorphic Zero-Day & C2',
+      headerTitle: 'AEGIS AI-SOC • Autonomous Lab Console',
+      headerSubtitle: 'Host: prod-ai-tissemsilt-01 (Ubuntu 24.04 LTS · Kernel 6.8)',
+      backToDeck: 'Presentation',
+      exportSnapshot: 'Export JSON',
+      exportedToast: 'JSON snapshot exported',
+      scenarioTitle: '35-Probe Lab • NLP Logs, Entropy Auth, DL Malware, LSTM & SOAR/HITL',
       controls: {
-        play: 'Play Stream',
+        play: 'Play',
         pause: 'Pause',
         replay: 'Replay',
-        step: 'Step Event',
+        step: 'Step',
         reset: 'Reset',
         speed: 'Speed',
-        injectAttack: 'Inject Attack Spike',
+        injectAttack: 'Inject Attack',
         scenariosLabel: 'Scenarios:',
         scenarios: {
           ssh_polymorphic: 'SSH + Polymorphic Zero-Day',
-          dns_c2: 'DNS Tunnel + C2 Beacon',
+          dns_c2: 'DNS Tunnel + C2',
           priv_esc: 'Privilege Escalation',
         },
       },
       kpis: {
-        anomalyScore: 'Autoencoder Anomaly Score',
-        anomalySub: 'Critical threshold τ = 0.720',
+        anomalyScore: 'Autoencoder Score',
+        anomalySub: 'Threshold τ = 0.720',
         eventsAnalyzed: 'Events Analyzed',
-        eventsSub: '/var/log/auth.log · auditd stream',
-        activeThreats: 'Uncontained Active Threats',
-        activeThreatsSubCont: 'All critical threats contained',
-        activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1055',
+        eventsSub: 'auth.log · auditd · eBPF',
+        activeThreats: 'Uncontained Threats',
+        activeThreatsSubCont: 'All mitigated threats isolated',
+        activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1071',
         mttr: 'Detect → Contain Latency',
-        mttrSubCont: 'SOAR actions verified in audit trail',
-        mttrSubWatch: 'Inference SLA < 50 ms',
-        modelThreshold: 'Decision Threshold τ',
+        mttrSubCont: 'SOAR / HITL audit verified',
+        mttrSubWatch: 'SLA < 50 ms',
+        modelThreshold: 'Threshold τ',
       },
       terminal: {
-        title: 'Live Telemetry Stream',
+        title: 'Live Telemetry Terminal',
         source: '/var/log/auth.log + auditd',
         liveBadge: 'STREAMING',
         pausedBadge: 'PAUSED',
         completedBadge: 'COMPLETED',
-        completedNotice: 'Scenario finished cleanly — terminal stream halted.',
-        waiting: 'Awaiting telemetry… Press Play or Step to begin.',
+        completedNotice: 'Scenario finished cleanly — stream halted.',
+        waiting: 'Awaiting telemetry…',
         linesUnit: 'lines',
       },
       xai: {
-        title: 'Inference & XAI (SHAP) Engine',
-        subtitle: 'Autoencoder Reconstruction Error + Local SHAP Weights',
-        autoencoderLabel: 'Reconstruction Error (Normalized MSE)',
+        title: 'XAI (SHAP) Engine',
+        subtitle: 'Autoencoder + SHAP Attribution',
+        autoencoderLabel: 'Normalized MSE Error',
         thresholdLabel: 'Threshold τ',
         sparklineLabel: 'MSE Trajectory',
-        classificationLabel: 'Behavioral State',
-        mitreLabel: 'MITRE ATT&CK Mapping',
-        shapTitle: 'SHAP Feature Attribution Weights',
-        reasoningTitle: 'Analyst Forensic Diagnostic',
-        normalState: 'Nominal Baseline',
-        suspiciousState: 'Anomaly Flagged',
-        criticalState: 'Active Critical Threat',
+        classificationLabel: 'State',
+        mitreLabel: 'MITRE ATT&CK',
+        shapTitle: 'SHAP Feature Attributions',
+        reasoningTitle: 'Analyst Diagnostic',
+        normalState: 'Nominal',
+        suspiciousState: 'Watch',
+        criticalState: 'Active Threat',
         containedState: 'Contained / Isolated',
-        severityBadgePrefix: 'Initial Severity',
-        fallbackDiagnostic:
-          'System operating within nominal baseline. Autoencoder scores every incoming event.',
+        severityBadgePrefix: 'Severity',
+        fallbackDiagnostic: 'Nominal baseline below threshold τ.',
       },
       soar: {
-        title: 'SOAR Orchestration & HITL Queue',
+        title: 'SOAR & Persistent HITL Queue',
         governanceAriaLabel: 'SOAR governance mode',
         modeAuto: 'Auto SOAR',
         modeHitl: 'HITL',
-        statusIdle: 'Monitoring active — no pending approvals.',
-        statusPending: 'HITL approvals awaiting operator decision.',
-        statusExecuting: 'Executing SOAR containment playbook…',
-        statusContained: 'Targeted threats contained and isolated with audit verification.',
+        statusIdle: 'Active monitoring — no pending approvals.',
+        statusPending: 'HITL Queue: approvals pending.',
+        statusExecuting: 'Executing SOAR…',
+        statusContained: 'Targeted threats contained and isolated.',
         queueTitle: 'Pending HITL Queue',
         queueEmpty: 'No pending HITL items remaining.',
         pendingBadge: 'pending',
-        hitlGateTag: 'HITL Required',
-        soarAutoTag: 'SOAR Staged',
+        hitlGateTag: 'HITL',
+        soarAutoTag: 'SOAR',
         approveBtn: 'Approve',
-        dismissBtn: 'Dismiss',
+        dismissBtn: 'Reject',
         executeManualBtn: 'Execute SOAR',
-        playbookLabel: 'Selected SOAR Playbook',
-        targetLabel: 'Identified Targets',
+        playbookLabel: 'SOAR Playbook',
+        targetLabel: 'Target',
         auditLogTitle: 'SOAR / HITL Audit Trail',
-        dismissAuditMsg: 'Operator dismissed alert as false positive',
+        dismissAuditMsg: 'Rejected by analyst',
         approvedOutcome: 'Contained / Isolated',
-        dismissedOutcome: 'Dismissed',
+        dismissedOutcome: 'Rejected',
       },
       matrix: {
-        title: 'Live SOC Telemetry Matrix (36 Probes)',
-        subtitle: 'Click any probe row to inspect its live SHAP breakdown in the XAI engine',
-        searchPlaceholder: 'Filter by ID, probe, target, or MITRE…',
-        resetFilters: 'Reset filters',
+        title: 'SOC Telemetry Matrix (35 Security Probes)',
+        subtitle: 'Click any probe to inspect live SHAP attributions',
+        probeCounterUnit: 'Lab Probes',
+        searchPlaceholder: 'Filter ID, probe, target, or MITRE…',
+        resetFilters: 'Reset',
         filters: {
           all: 'All',
           activeThreat: 'Active Threats',
           contained: 'Contained / Isolated',
-          watch: 'Monitoring',
+          watch: 'Watch',
           nominal: 'Nominal',
         },
         domains: {
-          all: 'All Domains',
-          auth: 'Auth & Identity',
-          network: 'Network & Perimeter',
-          process: 'Process & Syscall',
-          integrity: 'File & Kernel Integrity',
-          ai_sec: 'AI & Model Security',
-          cloud: 'Container & Cloud',
+          all: 'All Domains (35)',
+          nlp_logs: 'Log Parsing & NLP',
+          entropy_auth: 'Entropy & Auth',
+          dl_malware: 'DL & Polymorphic Malware',
+          lstm_chains: 'LSTM Chains',
+          soar_governance: 'SOAR, HITL & Integrity',
         },
         columns: {
           id: 'ID',
-          domain: 'Domain',
+          domain: 'Category',
           probe: 'Security Probe',
-          target: 'Target / Port',
+          target: 'Target',
           severity: 'Severity',
-          score: 'AE Score',
+          score: 'Score',
           status: 'Status',
           latency: 'Latency',
         },
@@ -1319,7 +1163,7 @@ export const translations: Record<Language, TranslationContent> = {
           watch: 'ANOMALY WATCH',
           nominal: 'NOMINAL',
         },
-        emptyState: 'No telemetry probes match the selected filter.',
+        emptyState: 'No probes match the selected filter.',
       },
     },
   },
@@ -1331,13 +1175,12 @@ export const translations: Record<Language, TranslationContent> = {
       universityShort: 'جامعة تيسمسيلت',
       faculty: 'كلية العلوم والتكنولوجيا',
       degree: 'ماستر 1 ذكاء اصطناعي',
-      course: 'المقياس: التكنولوجيات الناشئة',
+      course: 'التكنولوجيات الناشئة · الموضوع 2',
       professorLabel: 'إشراف',
       professorName: 'مستر صافا',
       teamMembers: ['صولة يوسف عبد الرزاق', 'حلالي عز الدين', 'بوغنة سمير'],
       presentationTitle: 'أنظمة الأمن السيبراني المعززة بالذكاء الاصطناعي',
-      presentationSubtitle:
-        'كشف سلوكي لحظي، وتفسير SHAP ضمن طبقة XAI، واستجابة SOAR بإشراف HITL.',
+      presentationSubtitle: 'كشف لحظي · تفسير XAI (SHAP) · استجابة SOAR و HITL',
       academicYear: 'السنة الجامعية 2025 / 2026',
     },
     nav: {
@@ -1353,458 +1196,389 @@ export const translations: Record<Language, TranslationContent> = {
       prevSlide: 'الشريحة السابقة',
       nextSlide: 'الشريحة التالية',
       slideLabel: 'الشريحة',
-      keyboardHint: 'استخدم الأسهم ← → أو مسافة أو F لملء الشاشة',
+      keyboardHint: 'الأسهم ← → أو مسافة أو F لملء الشاشة',
     },
     slidesMeta: [
-      { id: 1, shortTitle: 'العنوان والسياق' },
-      { id: 2, shortTitle: 'الهدف وخارطة الطريق' },
-      { id: 3, shortTitle: 'القيود والجدول المقارن' },
+      { id: 1, shortTitle: 'العنوان والفريق' },
+      { id: 2, shortTitle: 'الأهداف والمسار' },
+      { id: 3, shortTitle: 'شجرة التهديدات والمقارنة' },
       { id: 4, shortTitle: 'خط المعالجة الموحد' },
-      { id: 5, shortTitle: 'SOAR وحوكمة HITL' },
-      { id: 6, shortTitle: 'المختبر الحي AI-SOC' },
-      { id: 7, shortTitle: 'التحديات والحوكمة' },
+      { id: 5, shortTitle: 'موجّه SOAR و HITL' },
+      { id: 6, shortTitle: 'المختبر الحي (35 مجساً)' },
+      { id: 7, shortTitle: 'التحديات والضمانات' },
     ],
     slide1: {
-      kicker: 'الموضوع 2 • ماستر 1 ذكاء اصطناعي',
+      kicker: 'ماستر 1 ذكاء اصطناعي • التكنولوجيات الناشئة — الموضوع 2',
       title: 'أنظمة الأمن السيبراني المعززة بالذكاء الاصطناعي',
-      subtitle:
-        'رصد سلوكي لحظي (هجمات اليوم الصفر والبرمجيات متعددة الأشكال)، وتفسير XAI (SHAP)، واحتواء SOAR تحت رقابة HITL.',
-      teamLabel: 'فريق العمل',
-      problematiqueLabel: 'الإشكالية',
-      problematiqueText:
-        'كيف نكتشف هجمات اليوم الصفر ونخفض ~70% من الإنذارات الكاذبة للأنظمة التقليدية مع إبقاء القرار الحساس بيد الإنسان؟',
+      subtitle: 'كشف لحظي · تفسير XAI (SHAP) · استجابة SOAR وحوكمة HITL',
+      teamLabel: 'فريق البحث',
       startDeckBtn: 'استعراض العرض',
       openSocBtn: 'تشغيل مختبر SOC',
-      archStackTitle: 'معمارية موحدة من 3 طبقات',
-      archStackSubtitle: 'قياس لحظي · Ubuntu 24.04 LTS',
+      archStackTitle: 'معمارية من 3 مستويات',
+      archStackSubtitle: 'معالجة لحظية · Ubuntu 24.04 LTS',
       archLayers: [
         {
-          layer: 'ط1',
-          title: 'القياس والسجلات',
-          detail: 'تدفق auth.log و auditd ومجسات eBPF',
+          layer: '01',
+          title: 'السجلات والقياس',
+          signalTag: 'auth.log · NLP · إنتروبيا',
           metricValue: '1.2 ms',
-          metricLabel: 'استيعاب',
         },
         {
-          layer: 'ط2',
-          title: 'ذكاء سلوكي + XAI (SHAP)',
-          detail: 'Autoencoder (MSE > τ) و LSTM وإسناد SHAP',
+          layer: '02',
+          title: 'الذكاء + XAI (SHAP)',
+          signalTag: 'Autoencoder · LSTM · SHAP',
           metricValue: 'τ = 0.720',
-          metricLabel: 'عتبة',
         },
         {
-          layer: 'ط3',
+          layer: '03',
           title: 'الاحتواء SOAR + HITL',
-          detail: 'استجابة متدرجة تحت الموافقة البشرية',
+          signalTag: 'استجابة · بوابة بشرية',
           metricValue: '< 200 ms',
-          metricLabel: 'استجابة',
         },
       ],
     },
     slide2: {
-      kicker: 'الهدف والمسار • الموضوع 2',
-      title: 'لماذا الدفاع الذكي وخارطة الطريق',
-      subtitle:
-        'الانتقال من الفرز اليدوي المرهق إلى دفاع سلوكي سريع قابل للتفسير وخاضع لحوكمة الإنسان.',
-      whyLabel: 'المشكلة الراهنة',
-      whyText:
-        'القواعد الثابتة تعجز عن صد البرمجيات متعددة الأشكال وتُغرق المحللين بالإنذارات الكاذبة.',
-      goalLabel: 'الهدف الرئيسي',
-      goalText:
-        'رصد هجمات اليوم الصفر لحظياً، وتقليص ضوضاء التنبيهات، وتأطير الاستجابة الآلية عبر HITL.',
-      timelineTitle: 'مسار التطور الاستراتيجي عبر 3 مراحل',
-      horizonLabel: 'الأفق',
+      kicker: 'أهداف التقرير وخارطة الطريق',
+      title: 'المسار الاستراتيجي عبر 3 أهداف',
+      subtitle: 'من قصور التواقيع الثابتة إلى دفاع ذكي خاضع للإشراف البشري.',
+      objectivesTitle: 'ترابط أهداف الموضوع 2',
+      objectives: [
+        {
+          step: '01',
+          title: 'القيود التقليدية',
+          tags: ['Zero-Day', 'برمجيات متعددة الأشكال'],
+        },
+        {
+          step: '02',
+          title: 'خط معالجة AI موحد',
+          tags: ['DL + NLP', 'LSTM + XAI'],
+        },
+        {
+          step: '03',
+          title: 'أتمتة SOAR وحوكمة HITL',
+          tags: ['عزل فوري', 'موافقة المحلل'],
+        },
+      ],
+      roadmapTitle: 'مراحل التطور',
       stages: [
         {
           stage: 'المرحلة 01',
-          tag: 'SOC معزز',
-          title: 'الفرز السلوكي والسرعة',
-          desc: 'تقليص الإنذارات الكاذبة وضغط زمن الاحتواء من ساعات طويلة إلى أجزاء من الثانية.',
+          title: 'SOC معزز بالذكاء',
+          tag: 'تقليص الضوضاء',
           metric: '4.5 h → 180 ms',
         },
         {
           stage: 'المرحلة 02',
-          tag: 'توازن القوى',
           title: 'مواجهة الذكاء بالذكاء',
-          desc: 'مع تسارع البرمجيات والهجمات المولدة بالذكاء الاصطناعي يصبح الدفاع بسرعة الآلة ضرورة حتمية.',
-          metric: 'دفاع بسرعة الآلة',
+          tag: 'توازن القوى',
+          metric: 'سرعة الآلة',
         },
         {
           stage: 'المرحلة 03',
-          tag: 'الأفق المستقبلي',
           title: 'SOC الوكيل والصمود',
-          desc: 'تعلم فيدرالي آمن، ومجسات eBPF خفيفة، وسجلات جنائية مقاومة للحوسبة الكمومية.',
+          tag: 'الآفاق المستقبلية',
           metric: 'فيدرالي + PQC',
         },
       ],
-      ctaNext: 'استعراض القيود والمقارنة',
-      ctaDashboard: 'فتح مختبر SOC الحي',
+      ctaNext: 'استعراض شجرة التهديدات',
+      ctaDashboard: 'فتح مختبر SOC',
     },
     slide3: {
-      kicker: 'تحليل مقارن • قصور الأنظمة التقليدية',
-      title: 'حدود الأنظمة التقليدية، اليوم الصفر والجدول المقارن',
-      subtitle:
-        'تفشل أنظمة SIEM و IDS القائمة على التواقيع أمام البرمجيات متعددة الأشكال وهجمات اليوم الصفر (Zero-Day).',
-      compareAriaLabel: 'وضع مقارنة SOC',
-      modeLegacy: 'SOC تقليدي (قواعد وتواقيع)',
-      modeAi: 'SOC معزز بالذكاء الاصطناعي (AEGIS)',
-      metrics: [
+      kicker: 'المحور 1 • حدود التواقيع الثابتة مقابل الذكاء',
+      title: 'شجرة التهديدات والجدول المقارن',
+      subtitle: 'تفشل التواقيع الثابتة حيث يتفوق التعلم العميق السلوكي.',
+      treeRootLabel: 'التهديدات المتقدمة',
+      treeBranches: [
         {
-          label: 'معدل الإنذارات الكاذبة',
-          legacyValue: '68% – 74%',
-          aiValue: '4.2%',
-          delta: 'خفض الضوضاء بنسبة 93%',
+          threat: 'هجمات اليوم الصفر',
+          legacyGap: 'التواقيع الثابتة (نقطة عمياء)',
+          aiFix: 'Autoencoder (رصد الانحراف)',
         },
         {
-          label: 'متوسط زمن الكشف (MTTD)',
-          legacyValue: '19.4 ساعة',
-          aiValue: '1.8 ثانية',
-          delta: 'ربط لحظي للسجلات',
+          threat: 'برمجيات متعددة الأشكال',
+          legacyGap: 'بصمات SHA-256 عاجزة',
+          aiFix: 'كشف سلوكي بالذكاء',
         },
         {
-          label: 'متوسط زمن الاستجابة (MTTR)',
-          legacyValue: '4.5 ساعة',
-          aiValue: '180 ms',
-          delta: 'تنفيذ آلي عبر SOAR',
-        },
-        {
-          label: 'تغطية هجمات Zero-Day',
-          legacyValue: '~12%',
-          aiValue: '94.6%',
-          delta: 'خط أساس سلوكي',
+          threat: 'القوة الغاشمة و LotL',
+          legacyGap: 'عتبات ثابتة (إنذارات كاذبة)',
+          aiFix: 'الإنتروبيا الزمنية + LSTM',
         },
       ],
-      vectorsTitle: 'نواقل الهجوم المتقدمة: التواقيع الثابتة مقابل الدفاع الذكي',
+      tableTitle: 'مقارنة: القواعد الثابتة مقابل SOC المعزز بالذكاء',
       tableHeaders: {
-        id: 'الرمز',
-        vector: 'ناقل التهديد',
-        legacy: 'SOC تقليدي (قواعد وتواقيع)',
-        ai: 'SOC معزز بالذكاء (AEGIS)',
+        dimension: 'المعيار',
+        legacy: 'القواعد الثابتة (التقليدي)',
+        ai: 'SOC المعزز بالذكاء (AEGIS)',
       },
-      vectors: [
+      comparisonRows: [
         {
-          code: 'T1027',
-          name: 'اليوم الصفر والبرمجيات متعددة الأشكال',
-          legacyGap: 'بصمات SHA-256 وقواعد YARA تفشل أمام أي حمولة متغيرة أو غير معروفة مسبقاً.',
-          aiAdvantage: 'يرصد Autoencoder و Isolation Forest الانحراف السلوكي دون تواقيع.',
+          dimension: 'تغطية Zero-Day / متعدد الأشكال',
+          legacy: '~12% (تواقيع)',
+          ai: '94.6% (سلوكي)',
         },
         {
-          code: 'T1110',
-          name: 'القوة الغاشمة الموزعة على SSH',
-          legacyGap: 'العتبات الثابتة تُتجاوز بالهجمات البطيئة وتُنتج إنذارات كاذبة متكررة.',
-          aiAdvantage: 'تميز الإنتروبيا الزمنية وتيرة الروبوتات الآلية عن السلوك البشري.',
+          dimension: 'زمن التحقيق والاستجابة',
+          legacy: 'ساعات (19.4h / 4.5h)',
+          ai: 'ثوانٍ (1.8s / 180ms)',
         },
         {
-          code: 'T1059',
-          name: 'استغلال أدوات النظام (LotL)',
-          legacyGap: 'استخدام أدوات شرعية مثل curl و bash لا يثير قواعد التواقيع المنفردة.',
-          aiAdvantage: 'يتتبع نموذج LSTM تسلسل تنفيذ العمليات عبر الزمن.',
+          dimension: 'ضوضاء الإنذارات الكاذبة',
+          legacy: 'مرتفعة (68% – 74%)',
+          ai: 'مصفّاة (4.2% · -93%)',
+        },
+        {
+          dimension: 'القدرة على التكيف',
+          legacy: 'تحديث يدوي',
+          ai: 'تعلم مستمر',
         },
       ],
     },
     slide4: {
-      kicker: 'المعمارية الموحدة • الكشف والتفسير',
-      title: 'خط المعالجة الموحد IA و XAI (SHAP)',
-      subtitle:
-        'أربع مراحل مترابطة في مسار واحد يحوّل السجلات الخام إلى أدلة مفسرة في أقل من 30 مللي ثانية.',
-      pipelineTitle: 'المسار الموحد من البداية للنهاية (اختر مرحلة)',
-      budgetLabel: 'الكمون الإجمالي لمسار المعالجة',
+      kicker: 'المحور 2 • معمارية الكشف الموحدة',
+      title: 'المسار الموحد: السجلات، التعلم العميق و XAI',
+      subtitle: 'أربع مراحل مترابطة من السجل الخام حتى إسناد الخصائص SHAP.',
+      pipelineTitle: 'تدفق المعالجة الموحد',
+      budgetLabel: 'ميزانية الكمون الكلي',
       budgetSla: '28.4 ms < 50 ms SLA',
       stages: [
         {
           step: '01',
-          name: 'السجلات والإنتروبيا الزمنية',
-          model: 'محلل Syslog / Auditd + النوافذ الزمنية',
+          name: 'السجلات والقياس',
+          subNodes: ['تحليل NLP', 'الإنتروبيا الزمنية'],
           formula: 'H(Δt) = -Σ p(Δtᵢ)·log₂ p(Δtᵢ)',
-          detail:
-            'توحيد السجلات وحساب انتظام التوقيت الزمني لتمييز الأتمتة الخبيثة عن السلوك البشري.',
-          outputTag: 'إشارات مرمّزة',
+          inputTag: 'auth.log · auditd',
+          outputTag: 'متجهات مرمّزة',
           latency: '1.2 ms',
         },
         {
           step: '02',
-          name: 'الكشف غير المُشرف و Zero-Day',
-          model: 'Autoencoder + Isolation Forest',
+          name: 'التعلم العميق (Autoencoder)',
+          subNodes: ['شذوذ Zero-Day', 'سلوك البرمجيات'],
           formula: 'L(x, x̂) = ||x − Dec(Enc(x))||₂² > τ',
-          detail:
-            'يتعلم السلوك الطبيعي فقط؛ فيكشف خطأ إعادة البناء أي انحراف غير مسبوق أو حمولة متعددة الأشكال.',
-          outputTag: 'درجة الشذوذ',
+          inputTag: 'متجهات مرمّزة',
+          outputTag: 'درجة MSE',
           latency: '6.8 ms',
         },
         {
           step: '03',
-          name: 'الربط التسلسلي الزمني',
-          model: 'نموذج التسلسل LSTM',
+          name: 'النموذج التسلسلي (LSTM)',
+          subNodes: ['الربط الزمني', 'سلسلة الهجوم'],
           formula: 'P(aₜ | e₁…eₜ₋₁) = softmax(W·hₜ)',
-          detail:
-            'يربط الترتيب الزمني للأحداث (فشل SSH ثم دخول ثم تحميل في /tmp ثم قناة C2) لكشف مسار الهجوم.',
-          outputTag: 'سلسلة الهجوم',
+          inputTag: 'أحداث متتابعة',
+          outputTag: 'مسار MITRE',
           latency: '9.4 ms',
         },
         {
           step: '04',
-          name: 'التفسير (XAI و SHAP)',
-          model: 'طبقة XAI · إسناد SHAP',
-          formula: 'f(x) = φ₀ + Σ φᵢ (إسناد)',
-          detail:
-            'يحدد مساهمة كل متغير في ارتفاع درجة الشذوذ لتقديم تبرير جنائي واضح يبني ثقة المحلل.',
-          outputTag: 'دليل قابل للتدقيق',
+          name: 'التفسير (XAI / SHAP)',
+          subNodes: ['أوزان الخصائص', 'دليل المحلل'],
+          formula: 'f(x) = φ₀ + Σ φᵢ (attribution)',
+          inputTag: 'الدرجة والتسلسل',
+          outputTag: 'أوزان φᵢ واضحة',
           latency: '11.0 ms',
         },
       ],
-      shapVisualTitle: 'نموذج إسناد SHAP (لماذا ارتفعت درجة الخطر)',
-      shapVisualSubtitle: 'المساهمات الإيجابية في درجة الشذوذ',
+      shapVisualTitle: 'إسناد XAI / SHAP',
+      shapVisualSubtitle: 'أبرز الإشارات المسببة للخطر',
       shapExampleDrivers: [
         { feature: 'polymorphic_elf_entropy', weight: 0.43, tag: '7.84 bits/B' },
         { feature: 'exec_from_tmp_hidden', weight: 0.31, tag: '/tmp/.sysd/' },
-        { feature: 'outbound_c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
+        { feature: 'c2_tls_beacon', weight: 0.22, tag: ':8443 C2' },
       ],
-      xaiNoteTitle: 'الوضوح الجنائي والثقة',
-      xaiNoteBody:
-        'يحوّل XAI و SHAP درجات الشذوذ إلى أدلة تقنية واضحة قبل تنفيذ أي إجراء عزل.',
     },
     slide5: {
-      kicker: 'حوكمة الاستجابة • السرعة مع المساءلة',
-      title: 'أتمتة SOAR والإشراف البشري (HITL)',
-      subtitle:
-        'الجمع بين سرعة SOAR (Security Orchestration, Automation, and Response) ورقابة HITL (Human-in-the-Loop).',
+      kicker: 'المحور 3 • الاستجابة والحوكمة',
+      title: 'موجّه القرار SOAR مقابل HITL',
+      subtitle: 'توازن دقيق بين سرعة الاحتواء الآلي والرقابة البشرية.',
       definitions: [
         {
           acronym: 'SOAR',
           fullName: 'SOAR (Security Orchestration, Automation, and Response)',
-          role: 'ينسق وينفذ إجراءات الاحتواء السريعة منخفضة المخاطر (حظر IP، إيقاف عملية معزولة) في أجزاء من الثانية.',
         },
         {
           acronym: 'HITL',
           fullName: 'HITL (Human-in-the-Loop)',
-          role: 'يُبقي الموافقة البشرية إلزامية للحالات الحساسة أو الملتبسة مثل دخول إداري مشبوه أو عزل خادم حرج.',
         },
       ],
-      loopTitle: 'حلقة القرار OODA',
-      loopSteps: [
-        {
-          phase: '01 · الرصد',
-          title: 'قياس مستمر',
-          detail: 'تدفق auth.log ونداءات eBPF ومقاييس الشبكة.',
-        },
-        {
-          phase: '02 · التفسير',
-          title: 'تشخيص XAI',
-          detail: 'درجة Autoencoder مرفقة بأبرز مؤشرات SHAP.',
-        },
-        {
-          phase: '03 · التحكيم',
-          title: 'بوابة المخاطر',
-          detail: 'توجيه الحالات البسيطة إلى SOAR والحرجة إلى HITL.',
-        },
-        {
-          phase: '04 · الاحتواء',
-          title: 'التنفيذ والتدقيق',
-          detail: 'احتواء قابل للتراجع مع سجل تدقيق ثابت.',
-        },
-      ],
-      policyTitle: 'مسار التحكيم: SOAR التلقائي مقابل بوابة HITL',
-      policyBadge: 'مصفوفة التأثير',
-      tiers: [
-        {
-          tier: 'المستوى 1 · تأثير منخفض',
-          confidence: 'ثقة ≥ 0.92',
-          blastRadius: 'عنوان IP خارجي غير موثوق',
-          mode: 'SOAR تلقائي (< 200 ms)',
-          example: 'حظر مصدر هجوم القوة الغاشمة على SSH مباشرة عبر الجدار الناري.',
-          command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
-        },
-        {
-          tier: 'المستوى 2 · تأثير متوسط',
-          confidence: 'ثقة 0.75 – 0.91',
-          blastRadius: 'حمولة معزولة في /tmp',
-          mode: 'SOAR تلقائي + تنبيه',
-          example: 'إنهاء الحمولة متعددة الأشكال غير الموقعة وتنظيف المجلد المخفي.',
-          command: 'kill -9 48219 && rm -rf /tmp/.sysd',
-        },
-        {
-          tier: 'المستوى 3 · حساس أو ملتبس (HITL)',
-          confidence: 'رهان إنتاجي عالٍ',
-          blastRadius: 'دخول إداري مشبوه / خادم حرج',
-          mode: 'موافقة HITL إلزامية',
-          example: 'مراجعة دخول إداري مشبوه أو عزل الخادم الحرج قبل التنفيذ.',
-          command: 'usermod -L svc_ml && quarantine prod-ai-tissemsilt-01',
-        },
-      ],
+      inputNodeLabel: 'درجة تهديد ذات أولوية',
+      inputNodeTag: 'موثقة بـ XAI / SHAP',
+      gateQuestion: 'مستوى التأثير والثقة؟',
+      soarBranch: {
+        condition: 'ثقة عالية · خطر نظامي منخفض',
+        action: 'احتواء تلقائي SOAR',
+        examples: ['حظر IP القوة الغاشمة', 'عزل مضيف مخترق'],
+        command: 'iptables -I INPUT -s 185.220.101.47 -j DROP',
+        latency: '< 200 ms',
+      },
+      hitlBranch: {
+        condition: 'ملتبس · أصل حرج',
+        gate: 'بوابة موافقة المحلل (HITL)',
+        examples: ['دخول إداري غير معتاد', 'عزل خادم حرج'],
+        outcomes: ['تنفيذ', 'رفض'],
+        command: 'usermod -L svc_ml && quarantine prod-ai-01',
+      },
     },
     slide6: {
-      kicker: 'عرض حي • مختبر AI-SOC',
-      title: 'منصة عمليات الأمن السيبراني AEGIS AI-SOC',
-      subtitle:
-        'تدفق السجلات اللحظي، وإسناد SHAP، ومصفوفة 36 مجساً، واستجابة SOAR وقائمة انتظار HITL.',
-      expandBtn: 'فتح منصة SOC الكاملة (/dashboard)',
+      kicker: 'معاينة حية • /dashboard',
+      title: 'مختبر AEGIS AI-SOC المباشر',
+      subtitle: '35 مجساً مخبرياً · طرفية لحظية · XAI/SHAP · قائمة انتظار HITL',
+      soarBadge: 'SOAR نشط',
+      hitlBadge: 'بوابة HITL',
+      expandBtn: 'فتح /dashboard',
     },
     slide7: {
-      kicker: 'التحديات العدائية والحوكمة',
-      title: 'المخاطر والضمانات المعمارية',
-      subtitle:
-        'يقلص الذكاء الاصطناعي عبء العمل وإرهاق التنبيهات دون أن يحل محل الحكم البشري أبداً.',
-      topTierLabel: 'المخاطر الناشئة ← الضمانات الموجهة',
-      attackSurfaceLabel: 'الخطر',
-      countermeasureLabel: 'الحماية',
-      topRisks: [
+      kicker: 'المحور 4 • المخاطر العدائية والحوكمة',
+      title: 'مصفوفة المخاطر والضمانات',
+      subtitle: 'تقليص إرهاق المحلل مع إبقاء القرار والسلطة بيد الإنسان.',
+      riskHeader: 'الخطر / التهديد',
+      safeguardHeader: 'الضمان / الحماية',
+      matrixRows: [
         {
-          id: 'R-01',
-          category: 'أمن نماذج القياس',
-          title: 'تسميم البيانات والتهرب العدائي',
-          riskLevel: 'حرج',
-          threat:
-            'إفساد سجلات التدريب (Data Poisoning) أو تعديل المدخلات (Evasion) للبقاء تحت العتبة τ.',
-          distinctionNote:
-            'يختلف عن حقن الأوامر (Prompt Injection) الذي يستهدف النماذج اللغوية النصية لا نماذج القياس الرقمية.',
-          defense:
-            'توقيع السجلات بـ HMAC، ومراقبة الانحراف PSI، والتدريب العدائي.',
+          id: '01',
+          riskTitle: 'الذكاء الهجومي (الاستخدام المزدوج)',
+          riskTag: 'هجمات متكيفة',
+          safeguardTitle: 'دفاع سلوكي متكيف',
+          safeguardTag: 'Autoencoder + LSTM',
         },
         {
-          id: 'R-02',
-          category: 'التهديد الهجومي',
-          title: 'الهجمات المدعومة بالذكاء الاصطناعي',
-          riskLevel: 'عالٍ',
-          threat:
-            'اكتشاف الثغرات آلياً وتوليد برمجيات خبيثة متعددة الأشكال تتكيف بسرعة الآلة.',
-          distinctionNote:
-            'تفشل التواقيع الثابتة فور أول طفرة برمجية للحمولة الخبيثة.',
-          defense:
-            'كشف سلوكي مستقل عن النص يدمج مجسات eBPF و Autoencoder و LSTM.',
-        },
-      ],
-      foundationLabel: 'أساس الحوكمة البشرية',
-      foundationTitle: 'إشراف HITL وشفافية XAI / SHAP',
-      foundationSubtitle:
-        'تقليص الضوضاء وتسريع التحليل مع بقاء المسؤولية البشرية على القرارات الحساسة.',
-      foundationPillars: [
-        {
-          title: 'مصادقة HITL للقرارات الحرجة',
-          badge: 'حكم بشري',
-          desc: 'أي إجراء حساس مثل تعطيل حساب إداري أو عزل خادم رئيسي يتطلب موافقة المحلل.',
+          id: '02',
+          riskTitle: 'تسميم البيانات والتهرب',
+          riskTag: 'إزاحة العتبة τ',
+          safeguardTitle: 'سلامة النموذج وتدقيق XAI/SHAP',
+          safeguardTag: 'توقيع HMAC + PSI',
         },
         {
-          title: 'شفافية XAI و SHAP',
-          badge: 'تدقيق كامل',
-          desc: 'يعرض كل تنبيه أوزان SHAP المفسّرة ليتحقق المحلل من الدليل بدل الثقة بصندوق أسود.',
+          id: '03',
+          riskTitle: 'حقن الأوامر النصية (Prompt Injection)',
+          riskTag: 'منفصل عن القياس الرقمي',
+          safeguardTitle: 'تعقيم المدخلات وعزل القياسات',
+          safeguardTag: 'حاجز NLP',
+        },
+        {
+          id: '04',
+          riskTitle: 'مخاطر المراقبة والخصوصية',
+          riskTag: 'انكشاف البيانات PII',
+          safeguardTitle: 'تقليص البيانات ومساءلة HITL',
+          safeguardTag: 'تعمية + سجل تدقيق',
         },
       ],
+      anchorPill: 'الذكاء يصفي الضوضاء · والإنسان يحتفظ بالقرار',
     },
     soc: {
-      headerTitle: 'AEGIS AI-SOC • منصة العمليات الأمنية',
-      headerSubtitle: 'العقدة المراقبة: prod-ai-tissemsilt-01 (Ubuntu 24.04 LTS • Kernel 6.8)',
+      headerTitle: 'AEGIS AI-SOC • مختبر العمليات الأمنية',
+      headerSubtitle: 'العقدة: prod-ai-tissemsilt-01 (Ubuntu 24.04 LTS · Kernel 6.8)',
       backToDeck: 'العرض التقديمي',
-      exportSnapshot: 'تصدير الحالة (JSON)',
-      exportedToast: 'تم تصدير اللقطة الجنائية بنجاح (JSON)',
-      scenarioTitle: 'مختبر القياس الأمني (36 مجساً) • SSH Brute-Force واليوم الصفر متعدد الأشكال و C2',
+      exportSnapshot: 'تصدير JSON',
+      exportedToast: 'تم تصدير اللقطة JSON',
+      scenarioTitle: 'مختبر 35 مجساً • NLP و إنتروبيا Auth و DL Malware و LSTM و SOAR/HITL',
       controls: {
         play: 'تشغيل',
         pause: 'إيقاف مؤقت',
         replay: 'إعادة العرض',
-        step: 'خطوة واحدة',
+        step: 'خطوة',
         reset: 'إعادة ضبط',
         speed: 'السرعة',
-        injectAttack: 'حقن ذروة هجوم',
+        injectAttack: 'حقن هجوم',
         scenariosLabel: 'السيناريوهات:',
         scenarios: {
           ssh_polymorphic: 'SSH + حمولة متعددة الأشكال',
-          dns_c2: 'نفق DNS + إشارة C2',
+          dns_c2: 'نفق DNS + C2',
           priv_esc: 'تصعيد الصلاحيات',
         },
       },
       kpis: {
-        anomalyScore: 'درجة شذوذ Autoencoder',
-        anomalySub: 'العتبة الحرجة τ = 0.720',
+        anomalyScore: 'درجة Autoencoder',
+        anomalySub: 'العتبة τ = 0.720',
         eventsAnalyzed: 'الأحداث المحللة',
-        eventsSub: 'تدفق /var/log/auth.log · auditd',
-        activeThreats: 'التهديدات النشطة غير المعزولة',
-        activeThreatsSubCont: 'تم احتواء جميع التهديدات الحرجة',
-        activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1055',
+        eventsSub: 'auth.log · auditd · eBPF',
+        activeThreats: 'تهديدات نشطة غير معزولة',
+        activeThreatsSubCont: 'تم احتواء جميع التهديدات',
+        activeThreatsSubWatch: 'MITRE T1110 / T1027 / T1071',
         mttr: 'زمن الكشف ← الاحتواء',
-        mttrSubCont: 'إجراءات SOAR موثقة في سجل التدقيق',
-        mttrSubWatch: 'سقف الاستدلال < 50 ms',
-        modelThreshold: 'عتبة القرار τ',
+        mttrSubCont: 'تدقيق SOAR / HITL موثق',
+        mttrSubWatch: 'سقف < 50 ms',
+        modelThreshold: 'العتبة τ',
       },
       terminal: {
         title: 'تدفق السجلات اللحظي',
         source: '/var/log/auth.log + auditd',
         liveBadge: 'بث مباشر',
-        pausedBadge: 'متوقف مؤقتاً',
+        pausedBadge: 'متوقف',
         completedBadge: 'مكتمل',
-        completedNotice: 'انتهى السيناريو بنجاح — توقف البث تلقائياً دون تكرار.',
-        waiting: 'في انتظار تدفق السجلات… اضغط تشغيل أو خطوة للبدء.',
+        completedNotice: 'انتهى السيناريو بنجاح — توقف البث تلقائياً.',
+        waiting: 'في انتظار السجلات…',
         linesUnit: 'سطر',
       },
       xai: {
-        title: 'محرك الاستدلال و XAI (SHAP)',
-        subtitle: 'خطأ إعادة البناء Autoencoder + أوزان SHAP المحلية',
-        autoencoderLabel: 'خطأ إعادة البناء (MSE المعياري)',
+        title: 'محرك XAI (SHAP)',
+        subtitle: 'Autoencoder + أوزان SHAP',
+        autoencoderLabel: 'خطأ MSE المعياري',
         thresholdLabel: 'العتبة τ',
-        sparklineLabel: 'مسار خطأ MSE',
-        classificationLabel: 'الحالة السلوكية',
-        mitreLabel: 'تصنيف MITRE ATT&CK',
-        shapTitle: 'أوزان إسناد الخصائص SHAP',
-        reasoningTitle: 'التشخيص الجنائي للمحلل',
-        normalState: 'سلوك طبيعي',
-        suspiciousState: 'شذوذ مرصود',
-        criticalState: 'تهديد نشط حرج',
+        sparklineLabel: 'مسار MSE',
+        classificationLabel: 'الحالة',
+        mitreLabel: 'MITRE ATT&CK',
+        shapTitle: 'أوزان إسناد SHAP',
+        reasoningTitle: 'التشخيص التحليلي',
+        normalState: 'طبيعي',
+        suspiciousState: 'مراقبة',
+        criticalState: 'تهديد نشط',
         containedState: 'مُحتوى / معزول',
-        severityBadgePrefix: 'الخطورة الأولية',
-        fallbackDiagnostic:
-          'النظام ضمن السلوك الطبيعي. يحلل نموذج Autoencoder كل سجل وارد لحظياً.',
+        severityBadgePrefix: 'الخطورة',
+        fallbackDiagnostic: 'سلوك طبيعي دون العتبة τ.',
       },
       soar: {
-        title: 'أتمتة SOAR وقائمة انتظار HITL',
+        title: 'أتمتة SOAR وقائمة HITL',
         governanceAriaLabel: 'وضع حوكمة SOAR',
         modeAuto: 'SOAR تلقائي',
         modeHitl: 'HITL',
-        statusIdle: 'المراقبة نشطة — لا توجد موافقات معلقة.',
-        statusPending: 'عناصر HITL بانتظار قرار المحلل البشري.',
-        statusExecuting: 'جارٍ تنفيذ إجراء الاحتواء عبر SOAR…',
-        statusContained: 'تم احتواء التهديدات المستهدفة وعزلها مع توثيق التدقيق.',
+        statusIdle: 'مراقبة نشطة — لا توجد موافقات معلقة.',
+        statusPending: 'قائمة HITL: عناصر بانتظار القرار.',
+        statusExecuting: 'جارٍ تنفيذ SOAR…',
+        statusContained: 'تم احتواء التهديدات وعزلها.',
         queueTitle: 'قائمة انتظار موافقات HITL',
         queueEmpty: 'لا توجد عناصر HITL معلقة.',
         pendingBadge: 'قيد الانتظار',
-        hitlGateTag: 'يتطلب HITL',
-        soarAutoTag: 'SOAR جاهز',
+        hitlGateTag: 'HITL',
+        soarAutoTag: 'SOAR',
         approveBtn: 'اعتماد',
-        dismissBtn: 'تجاهل',
+        dismissBtn: 'رفض',
         executeManualBtn: 'تنفيذ SOAR',
-        playbookLabel: 'إجراء SOAR المحدد',
-        targetLabel: 'الأهداف المرصودة',
+        playbookLabel: 'إجراء SOAR',
+        targetLabel: 'الهدف',
         auditLogTitle: 'سجل تدقيق SOAR / HITL',
-        dismissAuditMsg: 'تجاهل المحلل التنبيه باعتباره إنذاراً كاذباً',
+        dismissAuditMsg: 'مرفوض من المحلل',
         approvedOutcome: 'مُحتوى / معزول',
-        dismissedOutcome: 'تم التجاهل',
+        dismissedOutcome: 'مرفوض',
       },
       matrix: {
-        title: 'مصفوفة القياس الأمني (36 مجساً)',
-        subtitle: 'انقر على أي مجسّ لعرض أوزان SHAP الخاصة به في محرك XAI',
-        searchPlaceholder: 'تصفية حسب المعرّف، المجس، الهدف أو MITRE…',
-        resetFilters: 'إعادة ضبط التصفية',
+        title: 'مصفوفة القياس الأمني (35 مجساً)',
+        subtitle: 'انقر على أي مجسّ لعرض أوزان SHAP الخاصة به',
+        probeCounterUnit: 'مجساً مخبرياً',
+        searchPlaceholder: 'تصفية ID أو المجس أو الهدف أو MITRE…',
+        resetFilters: 'إعادة ضبط',
         filters: {
           all: 'الكل',
           activeThreat: 'تهديدات نشطة',
           contained: 'مُحتوى / معزول',
-          watch: 'قيد المراقبة',
+          watch: 'مراقبة',
           nominal: 'طبيعية',
         },
         domains: {
-          all: 'كل المجالات',
-          auth: 'المصادقة والهوية',
-          network: 'الشبكة والمحيط',
-          process: 'العمليات ونداءات النظام',
-          integrity: 'سلامة الملفات والنواة',
-          ai_sec: 'أمن نماذج الذكاء',
-          cloud: 'الحاويات والسحابة',
+          all: 'كل الفئات (35)',
+          nlp_logs: 'تحليل السجلات و NLP',
+          entropy_auth: 'الإنتروبيا والمصادقة',
+          dl_malware: 'DL والبرمجيات متعددة الأشكال',
+          lstm_chains: 'سلاسل الهجوم LSTM',
+          soar_governance: 'SOAR و HITL والسلامة',
         },
         columns: {
           id: 'المعرّف',
-          domain: 'المجال',
+          domain: 'الفئة',
           probe: 'المجسّ الأمني',
-          target: 'الهدف / المنفذ',
+          target: 'الهدف',
           severity: 'الخطورة',
-          score: 'درجة AE',
+          score: 'الدرجة',
           status: 'الحالة',
           latency: 'الكمون',
         },
@@ -1820,7 +1594,7 @@ export const translations: Record<Language, TranslationContent> = {
           watch: 'مراقبة شذوذ',
           nominal: 'طبيعي',
         },
-        emptyState: 'لا توجد مجسات مطابقة لمعايير التصفية الحالية.',
+        emptyState: 'لا توجد مجسات مطابقة للتصفية الحالية.',
       },
     },
   },

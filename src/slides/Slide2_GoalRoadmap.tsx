@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Compass, Target, Terminal } from 'lucide-react';
+import { ArrowRight, Cpu, ShieldCheck, Target, Terminal } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+
+const OBJ_ICONS = [Target, Cpu, ShieldCheck] as const;
 
 export function Slide2_GoalRoadmap() {
   const { t, nextSlide } = useApp();
@@ -10,134 +12,146 @@ export function Slide2_GoalRoadmap() {
   return (
     <div className="mx-auto flex h-full w-full max-w-[1340px] flex-col justify-center gap-6 px-4 py-5 sm:px-8">
       {/* Header */}
-      <div className="max-w-3xl space-y-1.5">
+      <div className="max-w-3xl space-y-1">
         <p className="font-mono text-xs font-semibold tracking-wider text-sky-700 dark:text-sky-400">
           {t.slide2.kicker}
         </p>
         <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
           {t.slide2.title}
         </h2>
-        <p className="text-sm font-medium leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base">
+        <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
           {t.slide2.subtitle}
         </p>
       </div>
 
-      {/* Why We Are Here -> Target Objective Flow */}
-      <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-11">
-        <div className="lg:col-span-5 rounded-xl border border-amber-500/35 bg-amber-500/6 dark:bg-amber-500/10 p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-300">
-            <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{t.slide2.whyLabel}</span>
-          </div>
-          <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-100 sm:text-sm">
-            {t.slide2.whyText}
-          </p>
-        </div>
+      {/* Horizontal 3-Stage Objectives Arrow Diagram */}
+      <section aria-label={t.slide2.objectivesTitle} className="space-y-2.5">
+        <p className="font-mono text-xs font-bold text-slate-700 dark:text-slate-300">
+          {t.slide2.objectivesTitle}
+        </p>
 
-        <div className="lg:col-span-1 flex items-center justify-center py-1 lg:py-0">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-sky-600 dark:text-sky-400 shadow-sm">
-            <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-          </span>
-        </div>
-
-        <div className="lg:col-span-5 rounded-xl border border-sky-500/40 bg-sky-500/6 dark:bg-sky-500/12 p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-sky-300">
-            <Target className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{t.slide2.goalLabel}</span>
-          </div>
-          <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-100 sm:text-sm">
-            {t.slide2.goalText}
-          </p>
-        </div>
-      </div>
-
-      {/* Connected 3-Horizon Strategic Trajectory */}
-      <section aria-label={t.slide2.timelineTitle} className="space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
-            {t.slide2.timelineTitle}
-          </span>
-        </div>
-
-        <div className="relative">
-          {/* Connecting progression rail */}
-          <div className="hidden lg:block absolute top-8 left-6 right-6 h-0.5 bg-gradient-to-r from-sky-500/40 via-sky-500/80 to-emerald-500/80 rtl:bg-gradient-to-l" />
-
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-end">
-            {t.slide2.stages.map((item, idx) => {
-              const elevationPadding =
-                idx === 0 ? 'lg:mt-8' : idx === 1 ? 'lg:mt-4' : 'lg:mt-0';
-              const isFinalStage = idx === 2;
-
-              return (
+        <div className="grid grid-cols-1 gap-2 lg:grid-cols-11 items-center">
+          {t.slide2.objectives.map((obj, idx) => {
+            const Icon = OBJ_ICONS[idx] ?? Target;
+            const isMiddle = idx === 1;
+            return (
+              <div
+                key={obj.step}
+                className={`${idx < 2 ? 'lg:col-span-4 flex items-center gap-2' : 'lg:col-span-3 flex items-center'}`}
+              >
                 <motion.div
-                  key={item.stage}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: shouldReduceMotion ? 0.01 : 0.25, delay: idx * 0.06 }}
-                  className={`relative flex flex-col justify-between gap-3 rounded-xl border p-5 shadow-sm ${elevationPadding} ${
-                    isFinalStage
-                      ? 'border-emerald-500/45 bg-emerald-500/6 dark:bg-emerald-500/12'
-                      : idx === 1
-                        ? 'border-sky-500/45 bg-sky-500/6 dark:bg-sky-500/12'
-                        : 'border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900'
+                  transition={{ duration: shouldReduceMotion ? 0.01 : 0.2, delay: idx * 0.05 }}
+                  className={`flex-1 rounded-xl border p-4 shadow-sm ${
+                    isMiddle
+                      ? 'border-sky-500/55 bg-sky-500/10 dark:bg-sky-500/15'
+                      : idx === 2
+                        ? 'border-emerald-500/45 bg-emerald-500/8 dark:bg-emerald-500/12'
+                        : 'border-amber-500/45 bg-amber-500/8 dark:bg-amber-500/12'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
+                    <span
+                      dir="ltr"
+                      className={`inline-flex h-6 w-6 items-center justify-center rounded-md font-mono text-xs font-bold ${
+                        isMiddle
+                          ? 'bg-sky-600 text-white'
+                          : idx === 2
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-amber-600 text-white'
+                      }`}
+                    >
+                      {obj.step}
+                    </span>
+                    <Icon
+                      className={`h-4 w-4 ${
+                        isMiddle
+                          ? 'text-sky-600 dark:text-sky-400'
+                          : idx === 2
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : 'text-amber-600 dark:text-amber-400'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3 className="mt-2.5 font-display text-base font-bold text-slate-900 dark:text-slate-50">
+                    {obj.title}
+                  </h3>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {obj.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-slate-300/80 dark:border-slate-700 bg-white/90 dark:bg-obsidian-900 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+
+                {idx < 2 && (
+                  <ArrowRight
+                    className="hidden lg:block h-5 w-5 shrink-0 text-sky-600 dark:text-sky-400 rtl:rotate-180"
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Connected 3-Phase Evolution Horizon Rail */}
+      <section aria-label={t.slide2.roadmapTitle} className="space-y-2.5">
+        <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-300">
+          {t.slide2.roadmapTitle}
+        </span>
+
+        <div className="relative rounded-2xl border border-slate-300/90 dark:border-slate-700 bg-white/95 dark:bg-obsidian-900/95 p-4 shadow-sm">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+            {t.slide2.stages.map((item, idx) => {
+              const isFinal = idx === 2;
+              return (
+                <div
+                  key={item.stage}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-porcelain-50 dark:bg-obsidian-850/80 px-4 py-3"
+                >
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`inline-flex h-6 items-center rounded-md px-2 font-mono text-[11px] font-bold ${
-                          isFinalStage
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-sky-600 text-white'
+                        className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold text-white ${
+                          isFinal ? 'bg-emerald-600' : 'bg-sky-600'
                         }`}
                       >
                         {item.stage}
                       </span>
-                      <span className="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                      <span className="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                         {item.tag}
                       </span>
                     </div>
-
-                    {idx < 2 && (
-                      <ArrowRight
-                        className="hidden lg:block h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0 rtl:rotate-180"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-50 sm:text-lg">
+                    <p className="mt-1 font-display text-sm font-bold text-slate-900 dark:text-slate-50">
                       {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm">
-                      {item.desc}
                     </p>
                   </div>
 
-                  <div className="border-t border-slate-200 dark:border-slate-800 pt-2.5 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                      {t.slide2.horizonLabel} {idx + 1}/3
-                    </span>
-                    <span
-                      className={`font-mono text-xs font-bold tabular-nums ${
-                        isFinalStage
-                          ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-sky-700 dark:text-sky-300'
-                      }`}
-                    >
-                      {item.metric}
-                    </span>
-                  </div>
-                </motion.div>
+                  <span
+                    className={`font-mono text-xs font-bold tabular-nums shrink-0 ${
+                      isFinal
+                        ? 'text-emerald-700 dark:text-emerald-400'
+                        : 'text-sky-700 dark:text-sky-300'
+                    }`}
+                  >
+                    {item.metric}
+                  </span>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Clean Forward Navigation (No cluttered footer/badges) */}
+      {/* Clean Forward Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button
           type="button"
