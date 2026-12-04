@@ -2,24 +2,31 @@
 
 > **Academic Research Presentation & Autonomous AI-Driven Security Operations Center (SOC)**  
 > **University of Tissemsilt** • Faculty of Science and Technology • **Master 1 Artificial Intelligence**  
-> **Course (*Module*):** Technologies Émergentes (*Emerging Technologies*)  
-> **Author:** Saoula Youcef Abderrazak (صولة يوسف عبد الرزاق)
+> **Module:** Technologies Émergentes (*Emerging Technologies*)  
+> **Team:** Saoula Youcef Abderrazak · Hallali IzzeDdine · Boughna Samir
 
 ---
 
 ## 1. Project Overview
 
-**AEGIS AI-SOC** is a dual-purpose engineering and academic showcase built with **React 18, TypeScript, Tailwind CSS, and Framer Motion**:
+**AEGIS AI-SOC** is a dual-purpose academic showcase and live SOC laboratory built with **React 18, TypeScript, Vite, Tailwind CSS, and Framer Motion**:
 
-1. **Academic Defense Deck (`/`)** — A 7-slide interactive presentation titled *"Systèmes de Cybersécurité Améliorés par l'IA"* featuring:
-   - Full trilingual support (**French**, **English**, **Arabic**) with dynamic **LTR / RTL** layout adaptation (`dir="rtl"` for Arabic, while preserving strictly `dir="ltr"` for Linux logs, commands, and mathematical equations).
-   - Dual **Dark / Light** theme architecture (`Obsidian` dark & `Porcelain` light) and **Fullscreen** presentation mode with keyboard navigation (`←`, `→`, `Space`, `Home`, `End`).
-   - Interactive comparative benchmarks (Legacy Rule-Based SOC vs. AEGIS AI-SOC), an interactive 4-stage ML/XAI inference pipeline explorer, a risk-tiered SOAR Human-in-the-Loop (HITL) arbitration matrix, and an embedded live SOC simulator on Slide 5.
-2. **Standalone Portfolio AI-SOC Console (`/dashboard`)** — A dense operator-grade workspace simulating a real-world Ubuntu 24.04 LTS intrusion (`SSH Brute-Force → Payload Drop → xmrig Cryptojacking`):
-   - **Live Telemetry Terminal**: Always-dark (`#0B1120`), always-LTR `/var/log/auth.log` + `auditd` + kernel eBPF log stream with Play/Pause, Step, Speed (`1x`/`2x`), Attack Spike Injection, and Reset controls.
-   - **Explainable AI (XAI) Reasoning Engine**: Real-time Autoencoder normalized reconstruction error gauge ($\tau = 0.720$), inline SVG MSE trajectory sparkline, MITRE ATT&CK mapping (`T1110`, `T1059.004`, `T1496`), and local **SHAP** feature attribution horizontal bars.
-   - **SOAR Orchestration & HITL Gate**: Switch between **Human-in-the-Loop (HITL)** approval and **Autonomous Mode**, stage remediation playbooks (`iptables DROP` + `SIGKILL PID`), maintain an immutable audit trail, and export forensic incident snapshots as **JSON**.
-3. **Forensic & Academic Reports Module (`/reports`)** — Extensible roadmap surface previewing planned `PDF/A-2b`, `LaTeX (.tex)`, and `STIX 2.1` signed export pipelines.
+1. **Standalone AI-SOC Laboratory (`/dashboard`, default Vercel entry via `/`)** — A high-density operator workspace simulating a multi-vector Linux intrusion (`SSH Brute-Force → Payload Drop → xmrig Cryptojacking`, `DNS Tunnel + C2 Beacon`, and `Privilege Escalation`) across **36 live security probes**:
+   - **Live Telemetry Terminal**: Always-dark (`#0B1120`), strictly LTR (`/var/log/auth.log` + `auditd` + kernel `eBPF`) stream with Play/Pause/Replay, Step, Speed (`1x`/`2x`), Scenario triggers, and **clean stop-on-completion** (no infinite looping).
+   - **Explainable AI (`XAI`) & `SHAP` Reasoning Engine**: Real-time Autoencoder normalized reconstruction error gauge ($\tau = 0.720$), inline SVG MSE trajectory sparkline, MITRE ATT&CK mapping, and local **SHAP** feature attribution horizontal bars.
+   - **`SOAR` Orchestration & Persistent `HITL` Gate**: Independent per-item **`HITL` Pending Approval Queue** (suspicious admin login verification, critical server isolation, etc.) where unapproved items remain visible in the queue until individually resolved, paired with an immutable audit trail and JSON snapshot export.
+   - **36-Probe Security Matrix**: Filterable by status (`Active Threat`, `Contained / Isolated`, `Anomaly Watch`, `Nominal`), domain, severity, or keyword search—clearly displaying **`Contained / Isolated`** remediation status even on high-severity mitigated alerts.
+2. **Academic Presentation Deck (`/presentation`)** — A 7-slide projector-optimized deck titled *"Systèmes de Cybersécurité Améliorés par l'IA"* featuring:
+   - **Strict Single-Language Trilingual Mode** (`FR` / `EN` / `AR`) with dynamic **LTR / RTL** layout isolation (`dir="rtl"` for Arabic, `dir="ltr"` preserved for terminal logs, commands, and equations).
+   - **Projector-Grade Dark / Light Themes** (`Obsidian` / `Porcelain`) and native **Fullscreen** mode (`F` key + header button).
+   - **7-Slide Structure**:
+     1. **Title & Context** (University of Tissemsilt crest, team attribution, Core *Problématique*, 3-layer stack)
+     2. **Early Goal, Value & Strategic Roadmap** (Why we are here, objective, and 3-phase trajectory: AI-Augmented SOC → Fighting AI with AI → Autonomous Agentic SOC & Post-Quantum resilience)
+     3. **Causal Threat-to-AI-Fix Tree** (Zero-Day Autoencoder, SSH brute-force temporal entropy, Port 3333 Cryptojacking LSTM+SHAP, Traditional vs. AI comparison)
+     4. **Unified AI & Cybersecurity Pipeline** (4 coupled stages: Ingestion/Temporal Entropy → Unsupervised Autoencoder + Isolation Forest → LSTM Sequence Correlation → XAI/SHAP interpretability & methodological boundary)
+     5. **`SOAR (Security Orchestration, Automation, and Response)` & `HITL (Human-in-the-Loop)`** (OODA loop and risk-tiered arbitration matrix)
+     6. **Live AI-SOC Embedded Preview** (Interactive workspace entry into `/dashboard`)
+     7. **Challenges & Governance Matrix** (Data Poisoning & Adversarial Evasion vs. Prompt Injection distinction, Dual-Use offensive AI, anchored in `HITL` & `XAI`/`SHAP` human governance)
 
 ---
 
@@ -30,33 +37,35 @@ aegis-ai-soc/
 ├── public/
 │   └── assets/
 │       └── univ-tissemsilt-logo.png
+├── vercel.json                         # SPA rewrites for direct /dashboard & /presentation entry
 ├── src/
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── TopControlBar.tsx       # University crest, route switcher, FR/EN/AR, theme, fullscreen
-│   │   │   └── SlideNavigation.tsx     # Progress bar, slide counter (01/07), arrow & dot controls
+│   │   │   ├── TopControlBar.tsx       # University crest, /dashboard & /presentation nav, FR/EN/AR, theme, fullscreen (F)
+│   │   │   └── SlideNavigation.tsx     # Progress bar, slide counter (01/07), arrow & tab controls
 │   │   └── soc/
-│   │       ├── LiveTerminal.tsx        # Always-dark (#0B1120) & always-LTR Linux telemetry stream
+│   │       ├── LiveTerminal.tsx        # Always-dark (#0B1120), always-LTR finite telemetry terminal
 │   │       ├── XaiReasoningPanel.tsx   # Autoencoder gauge, sparkline & SHAP attribution bars
-│   │       ├── SoarActionBar.tsx       # Autonomous vs HITL containment gate & audit log
-│   │       └── SocWorkspace.tsx        # Shared simulation state controller
+│   │       ├── SoarActionBar.tsx       # Persistent multi-item HITL queue & SOAR audit trail
+│   │       ├── ProbeMatrix.tsx         # 36-probe filterable matrix with Contained / Isolated clarity
+│   │       └── SocWorkspace.tsx        # Finite simulation state & HITL queue controller
 │   ├── context/
-│   │   └── AppContext.tsx              # Language (FR/EN/AR), Dir (LTR/RTL), Theme, Active Slide
+│   │   └── AppContext.tsx              # Language (FR/EN/AR), Dir (LTR/RTL), Theme, Active Slide, Fullscreen ('F')
 │   ├── data/
-│   │   ├── translations.ts             # Complete trilingual academic & operational dictionary
-│   │   └── simulationLogs.ts           # Realistic Ubuntu SSH Brute-Force + xmrig attack scenario
+│   │   ├── translations.ts             # Strictly single-language trilingual dictionary
+│   │   ├── simulationLogs.ts           # Ubuntu SSH Brute-Force + xmrig intrusion sequence
+│   │   └── socTelemetry.ts             # 36 probes, attack scenarios & HITL queue definitions
 │   ├── slides/
 │   │   ├── Slide1_Title.tsx
-│   │   ├── Slide2_Threats.tsx
-│   │   ├── Slide3_Detection.tsx
-│   │   ├── Slide4_SOAR.tsx
-│   │   ├── Slide5_SOCDashboard.tsx
-│   │   ├── Slide6_Challenges.tsx
-│   │   └── Slide7_Conclusion.tsx
+│   │   ├── Slide2_GoalRoadmap.tsx
+│   │   ├── Slide3_ThreatsTree.tsx
+│   │   ├── Slide4_Pipeline.tsx
+│   │   ├── Slide5_SOAR.tsx
+│   │   ├── Slide6_SOCDashboard.tsx
+│   │   └── Slide7_ChallengesGovernance.tsx
 │   ├── pages/
 │   │   ├── PresentationPage.tsx
-│   │   ├── StandaloneDashboard.tsx
-│   │   └── ReportsPlaceholder.tsx
+│   │   └── StandaloneDashboard.tsx
 │   └── App.tsx
 └── package.json
 ```
@@ -64,12 +73,6 @@ aegis-ai-soc/
 ---
 
 ## 3. Local Development & Build
-
-### Prerequisites
-- Node.js `>= 18`
-- npm `>= 9`
-
-### Commands
 
 ```bash
 # Install dependencies
@@ -79,7 +82,7 @@ npm install
 npm run dev
 
 # Type-check & create production build
-npm run build
+npx tsc --noEmit && npm run build
 
 # Preview production bundle
 npm run preview
@@ -87,21 +90,12 @@ npm run preview
 
 ---
 
-## 4. Git Flow Strategy
-
-This repository follows a clean Git Flow topology:
-- `main`: Production-ready, build-verified release branch.
-- `develop`: Integration branch merging completed feature branches:
-  - `feat/core-setup-i18n-theme`
-  - `feat/slides-deck-1-to-4`
-  - `feat/ai-soc-dashboard-terminal`
-  - `feat/slides-deck-6-to-7-and-docs`
-
----
-
-## 5. Academic Attribution
+## 4. Academic Attribution
 
 - **Institution:** University of Tissemsilt (*Université de Tissemsilt / جامعة تيسمسيلت*)
 - **Program:** Master 1 Intelligence Artificielle
 - **Module:** Technologies Émergentes
-- **Author:** Saoula Youcef Abderrazak (صولة يوسف عبد الرزاق)
+- **Team:**
+  - Saoula Youcef Abderrazak (صولة يوسف عبد الرزاق)
+  - Hallali IzzeDdine (حلالي عز الدين)
+  - Boughna Samir (بوغنة سمير)
