@@ -4,7 +4,7 @@ import { TOTAL_SLIDES, useApp } from '../context/AppContext';
 import { SlideNavigation } from '../components/layout/SlideNavigation';
 import { Slide1_Title } from '../slides/Slide1_Title';
 import { Slide2_GoalRoadmap } from '../slides/Slide2_GoalRoadmap';
-import { Slide3_ThreatsTree } from '../slides/Slide3_ThreatsTree';
+import { Slide3_ThreatsComparison } from '../slides/Slide3_ThreatsComparison';
 import { Slide4_Pipeline } from '../slides/Slide4_Pipeline';
 import { Slide5_SOAR } from '../slides/Slide5_SOAR';
 import { Slide6_SOCDashboard } from '../slides/Slide6_SOCDashboard';
@@ -13,7 +13,7 @@ import { Slide7_ChallengesGovernance } from '../slides/Slide7_ChallengesGovernan
 const SLIDES = [
   Slide1_Title,
   Slide2_GoalRoadmap,
-  Slide3_ThreatsTree,
+  Slide3_ThreatsComparison,
   Slide4_Pipeline,
   Slide5_SOAR,
   Slide6_SOCDashboard,

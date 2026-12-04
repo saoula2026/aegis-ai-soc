@@ -6,6 +6,7 @@ import {
   BookOpen,
   Cpu,
   Database,
+  GraduationCap,
   HelpCircle,
   ShieldCheck,
   Terminal,
@@ -29,7 +30,7 @@ export function Slide1_Title() {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: shouldReduceMotion ? 0.01 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-8 space-y-5"
+          className="lg:col-span-8 space-y-4"
         >
           {/* University Header + High-Contrast Crest */}
           <div className="flex flex-wrap items-center gap-4">
@@ -50,14 +51,14 @@ export function Slide1_Title() {
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-50 sm:text-lg">
                 {t.meta.university}
               </h2>
-              <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {t.meta.faculty} · {t.meta.academicYear}
               </p>
             </div>
           </div>
 
           {/* Thesis Headline & Architecture Subtitle */}
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl lg:text-[48px] lg:leading-[1.1] text-balance">
               {t.slide1.title}
             </h1>
@@ -66,19 +67,29 @@ export function Slide1_Title() {
             </p>
           </div>
 
-          {/* Single-Language Team Members & Course Strip */}
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 px-3.5 py-2 shadow-sm">
+          {/* Single-Language Team, Professor & Course Strip */}
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 px-3 py-2 shadow-sm">
               <Users className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true" />
-              <span className="font-medium text-slate-600 dark:text-slate-300">
+              <span className="font-semibold text-slate-600 dark:text-slate-300">
                 {t.slide1.teamLabel}:
               </span>
-              <span className="font-semibold text-slate-900 dark:text-slate-50">
+              <span className="font-bold text-slate-900 dark:text-slate-50">
                 {teamFormatted}
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 px-3.5 py-2 shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/8 dark:bg-sky-500/12 px-3 py-2 shadow-sm">
+              <GraduationCap className="h-3.5 w-3.5 text-sky-700 dark:text-sky-400 shrink-0" aria-hidden="true" />
+              <span className="font-semibold text-slate-700 dark:text-slate-200">
+                {t.meta.professorLabel}:
+              </span>
+              <span className="font-bold text-sky-800 dark:text-sky-300">
+                {t.meta.professorName}
+              </span>
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 px-3 py-2 shadow-sm">
               <BookOpen className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true" />
               <span className="font-semibold text-slate-800 dark:text-slate-100">
                 {t.meta.course}
@@ -86,13 +97,13 @@ export function Slide1_Title() {
             </div>
           </div>
 
-          {/* Core Problématique Callout */}
-          <div className="rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white/95 dark:bg-obsidian-900/90 p-4 border-s-4 border-s-sky-600 dark:border-s-sky-500 shadow-sm">
+          {/* Concise Problématique Callout */}
+          <div className="rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white/95 dark:bg-obsidian-900/90 p-3.5 border-s-4 border-s-sky-600 dark:border-s-sky-500 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-sky-400">
               <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{t.slide1.problematiqueLabel}</span>
             </div>
-            <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-200 sm:text-sm">
+            <p className="mt-1 text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-200 sm:text-sm">
               {t.slide1.problematiqueText}
             </p>
           </div>
@@ -118,14 +129,14 @@ export function Slide1_Title() {
           </div>
         </motion.div>
 
-        {/* Right Zone (4 cols): Vertical 3-Layer System Architecture Stack */}
+        {/* Right Zone (4 cols): Vertical 3-Layer Visual Flow */}
         <motion.aside
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: shouldReduceMotion ? 0.01 : 0.3, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-4 rounded-2xl border border-slate-300/90 dark:border-slate-700 bg-white/95 dark:bg-obsidian-900/95 p-5 shadow-sm"
         >
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-3.5">
+          <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-50">
               {t.slide1.archStackTitle}
             </h3>
@@ -141,7 +152,7 @@ export function Slide1_Title() {
               return (
                 <div key={layer.layer} className="flex flex-col items-center">
                   <div
-                    className={`w-full rounded-xl border p-4 transition-colors ${
+                    className={`w-full rounded-xl border p-3.5 transition-colors ${
                       isMiddle
                         ? 'border-sky-500/50 bg-sky-500/8 dark:bg-sky-500/12'
                         : 'border-slate-300/80 dark:border-slate-800 bg-porcelain-50 dark:bg-obsidian-850/85'
@@ -175,17 +186,17 @@ export function Slide1_Title() {
                         <span>{layer.metricLabel}</span>
                       </span>
                     </div>
-                    <p className="mt-2 text-xs font-medium leading-relaxed text-slate-700 dark:text-slate-200">
+                    <p className="mt-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
                       {layer.detail}
                     </p>
                   </div>
 
                   {idx < t.slide1.archLayers.length - 1 && (
-                    <div className="relative flex h-7 w-full items-center justify-center">
+                    <div className="relative flex h-6 w-full items-center justify-center">
                       <div className="h-full w-px bg-slate-300 dark:bg-slate-700" />
                       {!shouldReduceMotion && (
                         <motion.span
-                          animate={{ y: [-8, 8], opacity: [0.35, 1, 0.35] }}
+                          animate={{ y: [-7, 7], opacity: [0.35, 1, 0.35] }}
                           transition={{
                             duration: 1.6,
                             repeat: Infinity,
