@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Activity, Search, ShieldCheck } from 'lucide-react';
+import { Activity, Search, ShieldCheck, UserCheck, Zap } from 'lucide-react';
 import {
   getProbeSeverity,
   ProbeDomain,
@@ -54,7 +54,8 @@ export function ProbeMatrix({
         probe.id.toLowerCase().includes(q) ||
         probe.name[language].toLowerCase().includes(q) ||
         probe.target.toLowerCase().includes(q) ||
-        probe.mitre.toLowerCase().includes(q)
+        probe.mitre.toLowerCase().includes(q) ||
+        (probe.governanceTag?.toLowerCase().includes(q) ?? false)
       );
     });
   }, [probes, statusFilter, domainFilter, query, language]);
@@ -137,12 +138,11 @@ export function ProbeMatrix({
 
   const domainKeys: DomainFilter[] = [
     'ALL',
-    'auth',
-    'network',
-    'process',
-    'integrity',
-    'ai_sec',
-    'cloud',
+    'nlp_logs',
+    'entropy_auth',
+    'dl_malware',
+    'lstm_chains',
+    'soar_governance',
   ];
 
   return (
@@ -150,20 +150,29 @@ export function ProbeMatrix({
       aria-label={t.soc.matrix.title}
       className="rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 shadow-sm overflow-hidden"
     >
-      {/* Matrix Header & Filter Bar */}
+      {/* Matrix Header, Live Counter Badge & Search */}
       <div className="border-b border-slate-200 dark:border-slate-800 p-4 space-y-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
-              <Activity className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true" />
-              <span>{t.soc.matrix.title}</span>
-            </h3>
-            <p className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-              {t.soc.matrix.subtitle}
-            </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div>
+              <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
+                <Activity className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true" />
+                <span>{t.soc.matrix.title}</span>
+              </h3>
+              <p className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+                {t.soc.matrix.subtitle}
+              </p>
+            </div>
+
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-sky-500/45 bg-sky-500/10 px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-sky-800 dark:text-sky-300">
+              <span dir="ltr">
+                {filtered.length} / {probes.length}
+              </span>
+              <span>{t.soc.matrix.probeCounterUnit}</span>
+            </span>
           </div>
 
-          {/* Search & Domain Select */}
+          {/* Search & Reset */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 sm:w-64 sm:flex-none">
               <Search
@@ -180,19 +189,6 @@ export function ProbeMatrix({
               />
             </div>
 
-            <select
-              value={domainFilter}
-              onChange={(e) => setDomainFilter(e.target.value as DomainFilter)}
-              aria-label={t.soc.matrix.columns.domain}
-              className="h-8 rounded-md border border-slate-300 dark:border-slate-700 bg-porcelain-50 dark:bg-obsidian-850 px-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
-            >
-              {domainKeys.map((dk) => (
-                <option key={dk} value={dk}>
-                  {dk === 'ALL' ? t.soc.matrix.domains.all : domainLabel(dk)}
-                </option>
-              ))}
-            </select>
-
             {hasActiveFilters && (
               <button
                 type="button"
@@ -203,6 +199,30 @@ export function ProbeMatrix({
               </button>
             )}
           </div>
+        </div>
+
+        {/* Category Filter Tabs (5 Report-Aligned Domains) */}
+        <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label={t.soc.matrix.columns.domain}>
+          {domainKeys.map((dk) => {
+            const active = domainFilter === dk;
+            const label = dk === 'ALL' ? t.soc.matrix.domains.all : domainLabel(dk);
+            return (
+              <button
+                key={dk}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setDomainFilter(dk)}
+                className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                  active
+                    ? 'border-sky-600 bg-sky-600 text-white shadow-sm'
+                    : 'border-slate-300/80 dark:border-slate-700 bg-porcelain-50 dark:bg-obsidian-850 text-slate-700 dark:text-slate-200 hover:border-sky-500/50'
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Status Filter Pills */}
@@ -289,7 +309,26 @@ export function ProbeMatrix({
                       {domainLabel(probe.domain)}
                     </td>
                     <td className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-50 whitespace-nowrap">
-                      {probe.name[language]}
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>{probe.name[language]}</span>
+                        {probe.governanceTag && (
+                          <span
+                            dir="ltr"
+                            className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-mono text-[9px] font-bold ${
+                              probe.governanceTag === 'HITL'
+                                ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                                : 'bg-sky-500/15 text-sky-800 dark:text-sky-300'
+                            }`}
+                          >
+                            {probe.governanceTag === 'HITL' ? (
+                              <UserCheck className="h-2.5 w-2.5" aria-hidden="true" />
+                            ) : (
+                              <Zap className="h-2.5 w-2.5" aria-hidden="true" />
+                            )}
+                            {probe.governanceTag}
+                          </span>
+                        )}
+                      </span>
                     </td>
                     <td
                       dir="ltr"
