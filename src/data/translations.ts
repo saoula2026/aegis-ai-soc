@@ -358,7 +358,7 @@ export const translations: Record<Language, TranslationContent> = {
       degree: 'Master 1 Intelligence Artificielle',
       course: 'Technologies émergentes · Sujet 2',
       professorLabel: 'Encadré par',
-      professorName: 'M. Safa Benaïssa',
+      professorName: 'Mr. SAFA Benaïssa',
       teamMembers: ['Saoula Youcef Abderrazak', 'Hallali IzzeDdine', 'Boughna Samir'],
       presentationTitle: 'Systèmes de cybersécurité améliorés par l’IA',
       presentationSubtitle:
@@ -826,7 +826,7 @@ export const translations: Record<Language, TranslationContent> = {
       degree: 'Master 1 Artificial Intelligence',
       course: 'Emerging Technologies · Topic 2',
       professorLabel: 'Supervised by',
-      professorName: 'Mr. Safa Benaïssa',
+      professorName: 'Mr. SAFA Benaïssa',
       teamMembers: ['Saoula Youcef Abderrazak', 'Hallali IzzeDdine', 'Boughna Samir'],
       presentationTitle: 'AI-Enhanced Cybersecurity Systems',
       presentationSubtitle:
