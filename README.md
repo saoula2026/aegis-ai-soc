@@ -3,7 +3,7 @@
 > **Academic Research Presentation, Companion Reports & Interactive AI-SOC Laboratory**  
 > **University of Tissemsilt** (*Université Ahmed Ben Yahia El-Wancharissi — Tissemsilt*) • Faculty of Science and Technology • **Master 1 Artificial Intelligence**  
 > **Module:** *Technologies émergentes* (**Sujet 2** — *Systèmes de cybersécurité améliorés par l'IA*)  
-> **Supervisor:** Mr. Safa (*M. Safa* / مستر صافا)  
+> **Supervisor:** Mr. Safa Benaïssa (*M. Safa Benaïssa* / مستر صافا بن عيسى)  
 > **Team:** Saoula Youcef Abderrazak · Hallali IzzeDdine · Boughna Samir
 
 ---
@@ -27,7 +27,7 @@ High-density operator console executing live telemetry across **35 security prob
 
 ### 1.2 Visual-First Presentation Deck (`/presentation`)
 7 Data-Show slides titled *"Systèmes de cybersécurité améliorés par l'IA"* with strict single-language `FR` / `EN` / `AR` support, full `RTL` layout symmetry, Dark/Light themes, and `F`-key Fullscreen support:
-1. **Title & Academic Context**: University crest, Mr. Safa supervision, 3-column team attribution, and 3-tier system overview.
+1. **Title & Academic Context**: University crest, Mr. Safa Benaïssa supervision, 3-column team attribution, and 3-tier system overview.
 2. **Objectives & Strategic Progression**: Arrow-connected 3-objective diagram (`Legacy Limits` → `Unified AI Pipeline` → `SOAR + HITL`) paired with the 3-phase Evolution Horizon rail.
 3. **Axis 1 Quantitative Proof (`Legacy Rules vs. AI-Enhanced SOC`)**: 5-row comparison table covering *Zero-Day Exploits*, *Polymorphic Malware*, *Automated Brute-Force / Temporal Entropy*, *MTTD / MTTR*, and *False-Positive Alert Noise*.
 4. **Axis 2 Unified Detection & XAI Pipeline**: 4 coupled stages (`Logs + NLP + Entropy` → `Autoencoder` → `LSTM` → `XAI / SHAP`) with inline formulas, `28.4 ms < 50 ms SLA` latency waterfall, and animated SHAP attribution chart.
