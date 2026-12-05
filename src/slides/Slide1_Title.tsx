@@ -19,7 +19,7 @@ export function Slide1_Title() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[1340px] flex-col justify-center px-4 py-5 sm:px-8">
+    <div className="mx-auto flex h-full w-full max-w-[94vw] flex-col justify-center px-4 py-6 sm:px-8">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         {/* Left/Start Academic Cover (8 cols) */}
         <motion.div
@@ -80,20 +80,20 @@ export function Slide1_Title() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
               {t.meta.teamMembers.map((member, idx) => (
                 <div
                   key={member}
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 px-3.5 py-3 shadow-sm"
+                  className="flex items-center gap-3 rounded-xl border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-obsidian-900 px-4 py-3.5 shadow-sm"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-600/12 text-sky-700 dark:text-sky-300">
-                    <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-600/12 text-sky-700 dark:text-sky-300">
+                    <UserCheck className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                    <p className="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">
                       0{idx + 1}
                     </p>
-                    <p className="font-display text-xs font-bold text-slate-900 dark:text-slate-50 sm:text-sm leading-snug">
+                    <p className="font-display text-sm font-bold text-slate-900 dark:text-slate-50 sm:text-base leading-snug">
                       {member}
                     </p>
                   </div>
@@ -128,13 +128,13 @@ export function Slide1_Title() {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: shouldReduceMotion ? 0.01 : 0.28, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-4 rounded-2xl border border-slate-300/90 dark:border-slate-700 bg-white/95 dark:bg-obsidian-900/95 p-5 shadow-sm"
+          className="lg:col-span-4 rounded-2xl border border-slate-300/90 dark:border-slate-700 bg-white/95 dark:bg-obsidian-900/95 p-6 lg:p-7 shadow-sm"
         >
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-50">
+          <div className="border-b border-slate-200 dark:border-slate-800 pb-3.5">
+            <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-slate-50">
               {t.slide1.archStackTitle}
             </h3>
-            <p className="mt-0.5 font-mono text-[11px] font-medium text-slate-600 dark:text-slate-300">
+            <p className="mt-0.5 font-mono text-xs font-medium text-slate-600 dark:text-slate-300">
               {t.slide1.archStackSubtitle}
             </p>
           </div>
@@ -146,17 +146,17 @@ export function Slide1_Title() {
               return (
                 <div key={layer.layer} className="flex flex-col items-center">
                   <div
-                    className={`w-full rounded-xl border p-3.5 ${
+                    className={`w-full rounded-xl border p-4 ${
                       isMiddle
                         ? 'border-sky-500/50 bg-sky-500/10 dark:bg-sky-500/15'
                         : 'border-slate-300/80 dark:border-slate-800 bg-porcelain-50 dark:bg-obsidian-850/85'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <span
                           dir="ltr"
-                          className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold ${
+                          className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold ${
                             isMiddle
                               ? 'bg-sky-600 text-white'
                               : 'bg-slate-200 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200'
@@ -172,18 +172,18 @@ export function Slide1_Title() {
                           }`}
                           aria-hidden="true"
                         />
-                        <span className="font-display text-sm font-bold text-slate-900 dark:text-slate-50 truncate">
+                        <span className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-slate-50 truncate">
                           {layer.title}
                         </span>
                       </div>
                       <span
                         dir="ltr"
-                        className="font-mono text-[11px] font-bold tabular-nums text-sky-700 dark:text-sky-300 shrink-0"
+                        className="font-mono text-xs font-bold tabular-nums text-sky-700 dark:text-sky-300 shrink-0"
                       >
                         {layer.metricValue}
                       </span>
                     </div>
-                    <p className="mt-1.5 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                    <p className="mt-1.5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
                       {layer.signalTag}
                     </p>
                   </div>

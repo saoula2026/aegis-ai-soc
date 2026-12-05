@@ -7,9 +7,9 @@ export function Slide6_SOCDashboard() {
   const { t } = useApp();
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[1360px] flex-col justify-center gap-4 px-4 py-4 sm:px-8">
+    <div className="mx-auto flex h-full w-full max-w-[94vw] flex-col justify-center gap-4 px-4 py-4 sm:px-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-3xl space-y-1">
+        <div className="min-w-0 space-y-1">
           <p className="font-mono text-xs font-semibold tracking-wider text-sky-700 dark:text-sky-400">
             {t.slide6.kicker}
           </p>
