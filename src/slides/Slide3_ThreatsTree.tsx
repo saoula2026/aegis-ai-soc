@@ -17,13 +17,13 @@ export function Slide3_ThreatsTree() {
   const { t } = useApp();
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[1340px] flex-col justify-center gap-6 px-4 py-5 sm:px-8">
+    <div className="mx-auto flex h-full w-full max-w-[94vw] flex-col justify-center gap-6 px-4 py-5 sm:px-8">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="max-w-4xl space-y-1.5"
+        className="w-full space-y-1.5"
       >
         <p className="font-mono text-xs font-semibold tracking-wider text-sky-700 dark:text-sky-400">
           {t.slide3.kicker}
@@ -46,17 +46,17 @@ export function Slide3_ThreatsTree() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-start">
             <thead>
-              <tr className="border-b-2 border-slate-200 dark:border-slate-700/90 bg-porcelain-100/95 dark:bg-obsidian-950/75 text-xs sm:text-sm">
-                <th className="w-[32%] px-5 py-3.5 text-start font-display font-bold text-slate-800 dark:text-slate-100">
+              <tr className="border-b-2 border-slate-200 dark:border-slate-700/90 bg-porcelain-100/95 dark:bg-obsidian-950/75 text-sm sm:text-base">
+                <th className="w-[32%] px-6 py-4 text-start font-display font-bold text-slate-800 dark:text-slate-100">
                   {t.slide3.tableHeaders.vector}
                 </th>
-                <th className="w-[34%] px-5 py-3.5 text-start font-display font-bold text-amber-800 dark:text-amber-300">
+                <th className="w-[34%] px-6 py-4 text-start font-display font-bold text-amber-800 dark:text-amber-300">
                   <span className="inline-flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                     <span>{t.slide3.tableHeaders.legacy}</span>
                   </span>
                 </th>
-                <th className="w-[34%] px-5 py-3.5 text-start font-display font-bold text-emerald-800 dark:text-emerald-300">
+                <th className="w-[34%] px-6 py-4 text-start font-display font-bold text-emerald-800 dark:text-emerald-300">
                   <span className="inline-flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                     <span>{t.slide3.tableHeaders.ai}</span>
@@ -76,16 +76,16 @@ export function Slide3_ThreatsTree() {
                     className="transition-colors hover:bg-porcelain-50/90 dark:hover:bg-obsidian-850/70"
                   >
                     {/* Threat Vector / Metric Name */}
-                    <td className="px-5 py-3.5 align-middle">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-300/80 dark:border-slate-700 bg-porcelain-100 dark:bg-obsidian-850 text-sky-700 dark:text-sky-400">
-                          <VectorIcon className="h-4 w-4" aria-hidden="true" />
+                    <td className="px-6 py-4 align-middle">
+                      <div className="flex items-center gap-3.5">
+                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300/80 dark:border-slate-700 bg-porcelain-100 dark:bg-obsidian-850 text-sky-700 dark:text-sky-400">
+                          <VectorIcon className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <span
                               dir="ltr"
-                              className="font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500 tabular-nums"
+                              className="font-mono text-xs font-bold text-slate-400 dark:text-slate-500 tabular-nums"
                             >
                               {row.id}
                             </span>
@@ -98,30 +98,30 @@ export function Slide3_ThreatsTree() {
                     </td>
 
                     {/* Legacy Static Defense Cell + Numeric Badge */}
-                    <td className="px-5 py-3.5 align-middle">
-                      <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+                    <td className="px-6 py-4 align-middle">
+                      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3.5">
                         <span
                           dir="auto"
-                          className="inline-flex shrink-0 items-center rounded-full border border-rose-500/40 bg-rose-500/12 px-3 py-1 font-mono text-xs font-bold tabular-nums text-rose-800 dark:text-rose-300 sm:text-sm"
+                          className="inline-flex shrink-0 items-center rounded-full border border-rose-500/40 bg-rose-500/12 px-3.5 py-1 font-mono text-xs font-bold tabular-nums text-rose-800 dark:text-rose-300 sm:text-sm"
                         >
                           {row.legacyMetric}
                         </span>
-                        <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                        <span className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
                           {row.legacyNote}
                         </span>
                       </div>
                     </td>
 
                     {/* AI-Enhanced SOC Cell + Numeric Badge */}
-                    <td className="px-5 py-3.5 align-middle bg-emerald-500/[0.03] dark:bg-emerald-500/[0.04]">
-                      <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+                    <td className="px-6 py-4 align-middle bg-emerald-500/[0.03] dark:bg-emerald-500/[0.04]">
+                      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3.5">
                         <span
                           dir="auto"
-                          className="inline-flex shrink-0 items-center rounded-full border border-emerald-500/45 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold tabular-nums text-emerald-800 dark:text-emerald-300 sm:text-sm"
+                          className="inline-flex shrink-0 items-center rounded-full border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-1 font-mono text-xs font-bold tabular-nums text-emerald-800 dark:text-emerald-300 sm:text-sm"
                         >
                           {row.aiMetric}
                         </span>
-                        <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                        <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
                           {row.aiNote}
                         </span>
                       </div>

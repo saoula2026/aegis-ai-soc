@@ -70,8 +70,8 @@ export function PresentationPage() {
   const xOffset = shouldReduceMotion ? 0 : (dir === 'rtl' ? -1 : 1) * slideDirection * 24;
 
   return (
-    <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col justify-between aegis-grid-bg">
-      <main className="flex-1 flex items-center justify-center overflow-x-hidden">
+    <div className="flex min-h-[calc(100dvh-5rem)] flex-col justify-between aegis-grid-bg">
+      <main className="flex-1 flex w-full items-center justify-center overflow-x-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSlide}

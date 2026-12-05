@@ -358,7 +358,7 @@ export const translations: Record<Language, TranslationContent> = {
       degree: 'Master 1 Intelligence Artificielle',
       course: 'Technologies émergentes · Sujet 2',
       professorLabel: 'Encadré par',
-      professorName: 'M. Safa',
+      professorName: 'M. Safa Benaïssa',
       teamMembers: ['Saoula Youcef Abderrazak', 'Hallali IzzeDdine', 'Boughna Samir'],
       presentationTitle: 'Systèmes de cybersécurité améliorés par l’IA',
       presentationSubtitle:
@@ -826,7 +826,7 @@ export const translations: Record<Language, TranslationContent> = {
       degree: 'Master 1 Artificial Intelligence',
       course: 'Emerging Technologies · Topic 2',
       professorLabel: 'Supervised by',
-      professorName: 'Mr. Safa',
+      professorName: 'Mr. Safa Benaïssa',
       teamMembers: ['Saoula Youcef Abderrazak', 'Hallali IzzeDdine', 'Boughna Samir'],
       presentationTitle: 'AI-Enhanced Cybersecurity Systems',
       presentationSubtitle:
@@ -1294,7 +1294,7 @@ export const translations: Record<Language, TranslationContent> = {
       degree: 'ماستر 1 ذكاء اصطناعي',
       course: 'التكنولوجيات الناشئة · الموضوع 2',
       professorLabel: 'إشراف',
-      professorName: 'مستر صافا',
+      professorName: 'مستر صافا بن عيسى',
       teamMembers: ['صولة يوسف عبد الرزاق', 'حلالي عز الدين', 'بوغنة سمير'],
       presentationTitle: 'أنظمة الأمن السيبراني المعززة بالذكاء الاصطناعي',
       presentationSubtitle: 'كشف لحظي · تفسير XAI (SHAP) · استجابة SOAR و HITL',
